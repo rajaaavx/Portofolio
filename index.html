@@ -1182,9 +1182,10 @@
       var API_URL = 'https://api.github.com/users/' + GITHUB_USER + '/repos?sort=updated&per_page=100';
       var MAX_REPOS = 6;
       // Shown first, in this order; any other public repo follows by most recent push.
-      var PINNED = ['SecureChat', 'BINUS-Syahdan-Network-Topology', 'Network-Health-Checker', 'Smart-Waste-Detection', 'ICPC-problem-solving', 'python-Sciencetific-Learning'];
+      var PINNED = ['SentinelOps', 'SecureChat', 'BINUS-Syahdan-Network-Topology', 'Network-Health-Checker', 'Smart-Waste-Detection', 'ICPC-problem-solving', 'python-Sciencetific-Learning'];
       // GitHub descriptions that are missing or still drafts.
       var DESC = {
+        'SentinelOps': 'Home SOC lab with Wazuh, Suricata and file integrity monitoring. 4 attack scenarios mapped to MITRE ATT&CK, 4 custom detection rules, 1 incident report.',
         'SecureChat': 'Multi-client chat server in Go with TLS 1.3, bcrypt, login lockout and rate limiting. Load-tested at 2,000 concurrent sessions, 44/44 tests passed.',
         'Smart-Waste-Detection': 'Waste image classifier (MobileNetV2 transfer learning, Streamlit UI) for 4 categories, built for the BINUS Artificial Intelligence course.'
       };
