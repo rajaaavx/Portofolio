@@ -727,7 +727,7 @@
     <article class="work" aria-labelledby="p1-title">
       <div class="work-text">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="work-num">01 / 04</span>
+          <span class="work-num">01 / 05</span>
           <span class="pill" style="--r:0deg">Cloud &amp; DevOps</span>
         </div>
         <h3 id="p1-title" class="work-title">Cloud-Native App on Azure Kubernetes Service</h3>
@@ -753,10 +753,43 @@
       </div>
     </article>
 
-    <article class="work work-rev" aria-labelledby="p2-title">
+    <article class="work work-rev" aria-labelledby="p5-title">
       <div class="work-text">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="work-num">02 / 04</span>
+          <span class="work-num">02 / 05</span>
+          <span class="pill" style="--r:0deg">Security Monitoring</span>
+        </div>
+        <h3 id="p5-title" class="work-title">SentinelOps: Home SOC Lab</h3>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl" data-i18n="p5.desc">Home SOC lab on one laptop: Wazuh (SIEM), Suricata (IDS) and file integrity monitoring watch an Ubuntu web server on an isolated network, with a Kali Linux VM as the attacker.</p>
+        <ul class="work-bullets"><li><span class="work-bullet" aria-hidden="true">→</span><span data-i18n="p5.b1">Simulated 4 attack scenarios mapped to MITRE ATT&amp;CK, found 5 detection gaps and closed 3 with a log source fix and 4 custom Wazuh rules.</span></li><li><span class="work-bullet" aria-hidden="true">→</span><span data-i18n="p5.b2">Raised the highest alert level for a repeated web scan from 3 to 15, tested every rule live with positive and negative cases, and wrote an incident report with a timeline.</span></li></ul>
+        <dl class="work-spec">
+          <div><dt data-i18n="works.domain">Domain</dt><dd>Detection Engineering</dd></div>
+          <div><dt data-i18n="works.context">Context</dt><dd data-i18n="ctx.solo">Solo project</dd></div>
+          <div class="spec-src"><dt data-i18n="works.source">Source</dt><dd><a class="underline decoration-2 underline-offset-4 hover:text-signal" href="https://github.com/rajaaavx/SentinelOps" rel="noopener noreferrer" target="_blank">GitHub ↗</a></dd></div>
+        </dl>
+        <ul class="stack-list" aria-label="Tech stack" data-i18n-aria="aria.stack"><li class="tech">Wazuh</li><li class="tech">Suricata</li><li class="tech">Docker</li><li class="tech">Kali Linux</li><li class="tech">VirtualBox</li><li class="tech">MITRE ATT&amp;CK</li></ul>
+        <div class="flex flex-wrap gap-3 pt-2"><a class="btn-outline" href="https://github.com/rajaaavx/SentinelOps" rel="noopener noreferrer" target="_blank"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span data-i18n="works.repo">View Repository</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </div>
+      <div class="work-visual" aria-hidden="true">
+        <div class="term">
+          <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span class="term-file">~/projects/sentinelops.yaml</span></div>
+<pre class="term-body"><span class="t-prompt">$</span> cat sentinelops.yaml
+<span class="t-key">siem</span><span class="t-dim">: </span><span>wazuh 4.14.11 (docker)</span>
+<span class="t-key">ids</span><span class="t-dim">: </span><span>suricata 7.0.3, 53,677 rules</span>
+<span class="t-key">attack_scenarios</span><span class="t-dim">: </span><span>4 (mitre att&amp;ck)</span>
+<span class="t-key">detection_gaps</span><span class="t-dim">: </span><span>5 found, 3 closed</span>
+<span class="t-key">custom_rules</span><span class="t-dim">: </span><span>4, tested live</span>
+<span class="t-key">web_scan_max_level</span><span class="t-dim">: </span><span>3 -&gt; 15</span>
+<span class="t-key">repo</span><span class="t-dim">: </span><span>github.com/rajaaavx/SentinelOps</span>
+<span class="t-prompt">$</span> <span class="t-cursor"></span></pre>
+        </div>
+      </div>
+    </article>
+
+    <article class="work" aria-labelledby="p2-title">
+      <div class="work-text">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="work-num">03 / 05</span>
           <span class="pill" style="--r:0deg">Network Security</span>
         </div>
         <h3 id="p2-title" class="work-title">SecureChat: Multi-Client Encrypted Chat Server</h3>
@@ -786,10 +819,10 @@
       </div>
     </article>
 
-    <article class="work" aria-labelledby="p3-title">
+    <article class="work work-rev" aria-labelledby="p3-title">
       <div class="work-text">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="work-num">03 / 04</span>
+          <span class="work-num">04 / 05</span>
           <span class="pill" style="--r:0deg">Networking</span>
         </div>
         <h3 id="p3-title" class="work-title">Multi-Floor Campus Network (BINUS Syahdan)</h3>
@@ -818,10 +851,10 @@
       </div>
     </article>
 
-    <article class="work work-rev" aria-labelledby="p4-title">
+    <article class="work" aria-labelledby="p4-title">
       <div class="work-text">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="work-num">04 / 04</span>
+          <span class="work-num">05 / 05</span>
           <span class="pill" style="--r:0deg">Network Tooling</span>
         </div>
         <h3 id="p4-title" class="work-title">Network Health Checker</h3>
@@ -1362,6 +1395,9 @@
         'p3.b2': 'Planned VLSM addressing (/27 labs, /28 staff, /29 classrooms) behind NAT and sized the edge router for about 1,750 concurrent users.',
         'p4.desc': 'Python CLI that reports host UP/DOWN status and ICMP latency, then exports the results to CSV.',
         'p4.b1': 'Core logic covered with unit tests.', 'p4.b2': 'Documented limitations such as hosts that block ICMP.',
+        'p5.desc': 'Home SOC lab on one laptop: Wazuh (SIEM), Suricata (IDS) and file integrity monitoring watch an Ubuntu web server on an isolated network, with a Kali Linux VM as the attacker.',
+        'p5.b1': 'Simulated 4 attack scenarios mapped to MITRE ATT&CK, found 5 detection gaps and closed 3 with a log source fix and 4 custom Wazuh rules.',
+        'p5.b2': 'Raised the highest alert level for a repeated web scan from 3 to 15, tested every rule live with positive and negative cases, and wrote an incident report with a timeline.',
         'journey.idx': 'Journey', 'journey.title': 'My Journey',
         'journey.sub': 'Committees, community projects, and education — from campus events to the classroom.',
         'journey.cert': 'View certificate',
@@ -1440,6 +1476,9 @@
         'p3.b2': 'Merencanakan pengalamatan VLSM (/27 lab, /28 staf, /29 kelas) di belakang NAT dan menghitung kapasitas edge router untuk sekitar 1.750 user bersamaan.',
         'p4.desc': 'CLI Python yang melaporkan status host UP/DOWN dan latency ICMP, lalu mengekspor hasilnya ke CSV.',
         'p4.b1': 'Logika inti dilengkapi unit test.', 'p4.b2': 'Keterbatasan didokumentasikan, misalnya host yang memblokir ICMP.',
+        'p5.desc': 'Lab SOC rumahan di satu laptop: Wazuh (SIEM), Suricata (IDS), dan file integrity monitoring memantau web server Ubuntu di jaringan terisolasi, dengan VM Kali Linux sebagai penyerang.',
+        'p5.b1': 'Menyimulasikan 4 skenario serangan yang dipetakan ke MITRE ATT&CK, menemukan 5 celah deteksi, dan menutup 3 di antaranya lewat perbaikan sumber log dan 4 custom rule Wazuh.',
+        'p5.b2': 'Menaikkan level alert tertinggi untuk web scan yang diulang dari 3 ke 15, menguji setiap rule secara live dengan kasus positif dan negatif, dan menulis incident report lengkap dengan timeline.',
         'journey.idx': 'Perjalanan', 'journey.title': 'Perjalanan Saya',
         'journey.sub': 'Kepanitiaan, proyek komunitas, dan pendidikan — dari acara kampus hingga ruang kelas.',
         'journey.cert': 'Lihat sertifikat',
