@@ -49,11 +49,11 @@
   section[id]{scroll-margin-top:4rem;}
   :focus-visible{outline:2px solid rgb(var(--c-signal));outline-offset:3px;}
   /* ===== Stage 2: navigation ===== */
-  /* One solid bar, away while the hero name is on screen; the name then carries on in the bar.
+  /* One solid bar: comes in when scrolling down past the hero name, leaves when scrolling up.
      The line under the links is a reading position: it runs from the first link to the last as the page is read. */
   .bar{position:fixed;top:12px;left:50%;z-index:50;width:min(100% - 24px,1184px);height:60px;display:flex;align-items:stretch;border:2px solid rgb(var(--c-on-surface));border-radius:16px;background:rgb(var(--c-surface));color:rgb(var(--c-on-surface));overflow:hidden;box-shadow:0 0 0 2px rgb(var(--c-surface));transform:translateX(-50%);font-family:"Space Grotesk",sans-serif;}
   .motion-ok .bar{transition:transform .45s cubic-bezier(.2,.8,.2,1);}
-  .bar.is-away:not(:focus-within){transform:translate(-50%,calc(-100% - 24px));}
+  .bar.is-away:not(:has(:focus-visible)){transform:translate(-50%,calc(-100% - 24px));}
   .bar :focus-visible{outline-offset:-4px;}
   .bar-home{display:flex;align-items:center;gap:12px;padding:0 18px;margin-right:auto;font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap;}
   .bar-home svg{height:26px;width:auto;flex:none;}
@@ -1542,14 +1542,16 @@
     /* --- active section in nav: last section whose top passed 35% of the viewport --- */
     var links = document.querySelectorAll('.nav-link');
     var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
-    var ticking = false, bar = document.getElementById('site-header'), heroName = document.getElementById('hero-name');
+    var ticking = false, bar = document.getElementById('site-header'), heroName = document.getElementById('hero-name'), lastY = 0, goingDown = true;
     function markActive() {
       ticking = false;
       var line = window.innerHeight * 0.35, current = sections.length ? sections[0].id : '';
       sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && sections.length) current = sections[sections.length - 1].id;
       links.forEach(function (l) { l.setAttribute('aria-current', String(l.getAttribute('href') === '#' + current)); });
-      bar.classList.toggle('is-away', heroName.getBoundingClientRect().bottom > 0);
+      var y = window.scrollY;
+      if (Math.abs(y - lastY) > 4) { goingDown = y > lastY; lastY = y; }             // ignore tiny jitters
+      bar.classList.toggle('is-away', !goingDown || heroName.getBoundingClientRect().bottom > 0);   // shown while scrolling down, away while scrolling up
       var i = sections.findIndex(function (s) { return s.id === current; }), b = sections[i].getBoundingClientRect();
       var part = Math.max(0, Math.min(1, (line - b.top) / b.height));
       if (i === sections.length - 1) part = Math.max(part, 1 - (document.documentElement.scrollHeight - window.innerHeight - window.scrollY) / b.height);
