@@ -78,8 +78,9 @@ Light-mode signal is darkened to `#15803D` so green text keeps ≥ 4.5:1 contras
 Vanilla IntersectionObserver + CSS only: reveal-on-scroll, hero name line rise, timeline line draw,
 card hover lift, live clock. Everything is disabled under `prefers-reduced-motion`.
 
-**Mascots:** two pixel routers follow the scroll, greet each other at the footer, then roam there.
-The mouse scares them off; a tap makes them jump (four quick taps: dizzy). Faces: normal, happy, scared, sleep, dizzy.
+**Mascots:** two pixel routers roam the bottom edge of every section and pick random things to do (walk, dash, hop, dance, sleep, chat, chase).
+They meet to say "Let's connect!" at Contact and at the very end. The mouse scares them off; a tap makes them jump (4 quick taps: dizzy, 7: angry).
+Faces: normal, happy, scared, sleep, dizzy, love, star, wink, angry, sad, think. Lines and activities live in the mascots block of `index.html`.
 Under `prefers-reduced-motion` they only change face and speak.
 
 ## Accessibility
