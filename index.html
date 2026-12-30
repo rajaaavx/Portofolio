@@ -80,8 +80,10 @@
   .live-dot{position:relative;width:8px;height:8px;border-radius:9999px;background:rgb(var(--c-signal));flex:none;}
   .live-dot::after{content:"";position:absolute;inset:-4px;border-radius:9999px;border:2px solid rgb(var(--c-signal));opacity:0;animation:livePulse 2s ease-out infinite;}
   @keyframes livePulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+  .hero{min-height:calc(100svh - 64px);}
+  @media (min-width:768px){.hero{min-height:calc(100svh - 72px);}}
   .hero-name{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;color:rgb(var(--c-on-surface));font-size:clamp(48px,16.5vw,76px);margin-left:-.04em;}
-  @media (min-width:640px){.hero-name{font-size:clamp(60px,10.6vw,140px);}}
+  @media (min-width:640px){.hero-name{font-size:max(60px,min(12vw,18.5svh,164px));}}
   .hero-pills{display:flex;flex-wrap:wrap;gap:10px 12px;}
   .pill{display:inline-flex;align-items:center;padding:7px 14px;border:1.5px solid rgb(var(--c-on-surface));border-radius:9999px;background:rgb(var(--c-surface));color:rgb(var(--c-on-surface));font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:3px 3px 0 0 rgb(var(--shadow-ink));transform:rotate(var(--r,0deg));transition:transform .2s ease,box-shadow .2s ease;}
   .pill{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease;}
@@ -607,7 +609,7 @@
 <main id="main" tabindex="-1" class="w-full pt-16 md:pt-[72px] bg-surface flex-1 max-w-7xl mx-auto px-margin md:px-margin-lg"><div class="flex flex-col w-full">
 <!-- HERO -->
 <section class="hero relative flex flex-col pt-8 md:pt-10" aria-labelledby="hero-name">
-  <div class="flex-1 flex flex-col gap-6 md:gap-7 pb-8 md:pb-10">
+  <div class="flex-1 flex flex-col justify-between gap-6 md:gap-7 pb-8 md:pb-10">
     <span class="eyebrow w-fit"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Network Technology &amp; Cloud Student</span></span>
 
     <ul class="hero-pills" aria-label="Focus areas" data-i18n-aria="aria.focus">
@@ -653,7 +655,7 @@
 </section>
 
 <!-- SECTION: ABOUT (bento) -->
-<section class="pt-8 pb-20 md:pt-10 md:pb-28" id="about" aria-labelledby="about-title">
+<section class="py-20 md:py-28" id="about" aria-labelledby="about-title">
   <div class="sec-head">
     <span class="sec-idx">01 // <span data-i18n="about.idx">About</span></span>
     <h2 id="about-title" class="sec-title" data-i18n="about.title">About Me</h2>
