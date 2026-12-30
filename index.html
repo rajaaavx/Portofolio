@@ -1598,25 +1598,26 @@
       if (!root.classList.contains('motion-ok')) return;
       var sec = form.closest('section'), o = sec.getBoundingClientRect(), icon = sendBtn.querySelector('svg'), mail = sec.querySelector('.email-link');
       function box(el) { var b = el.getBoundingClientRect(); return { x: b.left - o.left, y: b.top - o.top, w: b.width, h: b.height }; }
-      var b = box(icon), m = box(mail), W = o.width, S = [b.x + b.w / 2, b.y + b.h / 2], E = [m.x + m.w, m.y + m.h], pts;
-      var small = W < 900;                                        // form sits under the email instead of beside it
+      function ease(v) { v = Math.max(0, Math.min(1, v)); return v * v * v * (v * (6 * v - 15) + 10); }
+      var b = box(icon), m = box(mail), W = o.width, S = [b.x + b.w / 2, b.y + b.h / 2], E = [m.x + m.w, m.y + m.h];
+      var small = W < 900, c1, c2, loop = 0;    // small: the form sits under the email instead of beside it
       if (sent) {
-        var dy = S[1] - E[1];
-        pts = small
-          ? [[1, 1], [W * 0.88, 0.86], [W * 0.84, 0.6], [W * 0.5, 0.5], [W * 0.28, 0.44], [W * 0.2, 0.39], [W * 0.3, 0.35], [W * 0.4, 0.4], [W * 0.3, 0.47], [W * 0.12, 0.36], [W * 0.2, 0.16], [0, 0]]
-              .map(function (q, n, all) { return n === 0 ? S : n === all.length - 1 ? E : [q[0], E[1] + q[1] * dy]; })
-          : [[1, 1], [1.1, .86], [1.09, .52], [1.11, .13], [1.045, -.23], [.88, -.335], [.75, -.3], [.6, -.12], [.49, -.055], [.41, -.055], [.36, -.12], [.405, -.225], [.447, -.13], [.4, .01], [.21, .07], [.06, .03], [0, 0]]
-              .map(function (q) { return [E[0] + q[0] * (S[0] - E[0]), E[1] + q[1] * dy]; });
+        var dx = S[0] - E[0], dy = S[1] - E[1];
+        c1 = small ? [W * 1.15, E[1] + dy * 0.6] : [E[0] + dx * 1.35, E[1] - dy * 0.9];
+        c2 = small ? [-W * 0.25, E[1] + dy * 0.4] : [E[0] + dx * 0.7, E[1] + dy * 0.2];
+        loop = small ? 44 : 66;
       } else {
-        var right = Math.min(1, (W - 8 - S[0]) / 213), endX = Math.max(small ? 90 : 120, S[0] - 720), left = (S[0] - endX) / 720, up = small ? 0.7 : 1;
-        var ground = Math.min(S[1] + 60, o.height - 16, Math.max(S[1] + 20, window.innerHeight - o.top - 16));
-        pts = [[0, 0], [120, -12], [195, -72], [213, -162], [175, -247], [70, -247], [-100, -212], [-330, -132], [-530, -62]]
-          .map(function (q) { return [S[0] + q[0] * (q[0] > 0 ? right : left), S[1] + q[1] * up]; }).concat([[endX, ground]]);
+        var right = Math.min(1, (W - 24 - S[0]) / 190), left = Math.min(1, (S[0] - 110) / 720), up = small ? 0.7 : 1;
+        E = [S[0] - 720 * left, Math.min(S[1] + 60, o.height - 16, Math.max(S[1] + 20, window.innerHeight - o.top - 16))];
+        c1 = [S[0] + 520 * right, S[1] - 330 * up]; c2 = [S[0] - 150 * left, S[1] - 420 * up];
       }
-      var d = 'M' + S;                                            // smooth curve through the points
-      for (var n = 0; n < pts.length - 1; n++) {
-        var p0 = pts[n - 1] || pts[n], p1 = pts[n], p2 = pts[n + 1], p3 = pts[n + 2] || p2;
-        d += 'C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(function (v) { return v.toFixed(1); }).join(' ');
+      /* one bezier that nearly pauses at its middle while a circle is eased in for the loop, so there is no corner anywhere */
+      function bez(t, i) { var r = 1 - t; return r * r * r * S[i] + 3 * r * r * t * c1[i] + 3 * r * t * t * c2[i] + t * t * t * E[i]; }
+      var fx = bez(0.51, 0) - bez(0.49, 0), fy = bez(0.51, 1) - bez(0.49, 1), fl = Math.hypot(fx, fy), d = '';
+      fx /= fl; fy /= fl;
+      for (var n = 0; n <= 240; n++) {
+        var a = 2 * Math.PI * ease((n / 240 - 0.3) / 0.4), ahead = loop * Math.sin(a), side = loop * (1 - Math.cos(a)), at = n / 240 + (loop ? 0.95 : 0) * Math.sin(2 * Math.PI * n / 240) / (2 * Math.PI);
+        d += (n ? 'L' : 'M') + (bez(at, 0) + ahead * fx - side * fy).toFixed(2) + ' ' + (bez(at, 1) + ahead * fy + side * fx).toFixed(2);
       }
       var NS = 'http://www.w3.org/2000/svg', sky = document.createElementNS(NS, 'svg');
       sky.setAttribute('class', 'plane-sky' + (sent ? '' : ' crash')); sky.setAttribute('aria-hidden', 'true');
@@ -1624,7 +1625,7 @@
         '<path class="trail" d="' + d + '" mask="url(#plane-mask)"/>' +
         '<g><path d="M22 2 15 22 11 13 2 9z" fill="rgb(var(--c-on-surface))" stroke="rgb(var(--c-on-surface))" stroke-linejoin="round"/><path d="M22 2 11 13" stroke="rgb(var(--c-surface))" stroke-width="1.6"/></g>';
       sec.appendChild(sky); icon.style.visibility = 'hidden';
-      var ink = sky.querySelector('mask path'), plane = sky.querySelector('g'), len = ink.getTotalLength(), ms = sent ? 2600 : 1900, t0 = performance.now(), landed = 0;
+      var ink = sky.querySelector('mask path'), plane = sky.querySelector('g'), len = ink.getTotalLength(), ms = sent ? 3000 : 2300, t0 = performance.now(), landed = 0;
       ink.setAttribute('stroke-dasharray', len);
       function add(cls, path) {
         var el = document.createElementNS(NS, 'path');
@@ -1637,15 +1638,16 @@
         add('burst', rays);
       }
       function put(x, y, deg, size) { plane.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + deg + ') scale(' + size + ') translate(-12 -12)'); }
-      function heading(l) { var p = ink.getPointAtLength(Math.max(0, l - 1)), q = ink.getPointAtLength(Math.min(len, l + 1)); return Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 45; }   // the icon points up-right
+      function heading(l) { var p = ink.getPointAtLength(Math.max(0, l - 7)), q = ink.getPointAtLength(Math.min(len, l + 7)); return Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 45; }   // the icon points up-right
       function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
       function finish(wait) { setTimeout(function () { sky.style.opacity = 0; icon.style.visibility = ''; setTimeout(function () { sky.remove(); }, 600); }, wait); }
       requestAnimationFrame(function step(now) {
         var t = Math.max(0, now - t0), u = t / ms;
         if (u < 1) {
-          var v = sent ? 0.5 * u + 0.5 * u * u * (3 - 2 * u) : 0.6 * u + 0.4 * u * u, l = len * v, p = ink.getPointAtLength(l);
+          var v = sent ? 0.35 * u + 0.65 * u * u * (3 - 2 * u) : u + 0.05 * Math.sin(2 * Math.PI * u);   // failing: hangs at the top, then dives
+          var l = len * v, p = ink.getPointAtLength(l), sway = sent ? 0 : 9 * Math.sin(u * 22) * ease((u - 0.45) / 0.3);
           ink.setAttribute('stroke-dashoffset', len - l);
-          put(p.x, p.y, heading(l), 0.67 + 1.1 * Math.min(1, u * 6) - (sent ? 0.9 * Math.max(0, u - 0.9) * 10 : 0));
+          put(p.x, p.y, (heading(l) + sway) * ease(u * 7), 0.67 + 1.1 * ease(u * 4) - (sent ? 1.2 * ease((u - 0.86) / 0.14) : 0));
           return requestAnimationFrame(step);
         }
         ink.setAttribute('stroke-dashoffset', 0);
@@ -1656,13 +1658,11 @@
             'C' + (cx - rx * 0.96) + ' ' + (cy - ry * 1.25) + ' ' + (cx + rx * 0.9) + ' ' + (cy - ry * 1.4) + ' ' + (cx + rx) + ' ' + (cy - ry * 0.05) + 'C' + (cx + rx * 1.02) + ' ' + (cy + ry * 0.7) + ' ' + (cx + rx * 0.7) + ' ' + (cy + ry * 1.05) + ' ' + (cx + rx * 0.45) + ' ' + (cy + ry * 1.12));
           return finish(2200);
         }
-        var e = t - ms, hops = [[0, 320, 46, 34], [320, 220, 28, 14]], gx = pts[pts.length - 1][0], gy = pts[pts.length - 1][1], base = heading(len);   // start, length, distance, height
-        if (!landed) { landed = 1; burst(gx, gy, 34); replay(formStatus, 'shake'); }
-        if (landed === 1 && e >= 320) { landed = 2; burst(gx - 46, gy, 20); }
-        var h = e < 320 ? hops[0] : hops[1], w = Math.min(1, (e - h[0]) / h[1]), from = h === hops[0] ? 0 : 46;
-        put(gx - from - h[2] * w, gy - h[3] * 4 * w * (1 - w), base - (h === hops[0] ? 300 * w : 300 + 75 * w), 1.77);
-        if (e < 540) return requestAnimationFrame(step);
-        finish(1100);
+        var e = Math.min(1, (t - ms) / 1000), out = 1 - Math.pow(1 - e, 3), rest = heading(len);
+        if (!landed) { landed = 1; burst(E[0], E[1], 34); replay(formStatus, 'shake'); }
+        put(E[0] - 80 * out, E[1] - 34 * Math.pow(1 - e, 2) * Math.abs(Math.sin(e * Math.PI * 2.5)), rest + (237 - (rest + 360) % 360) * out, 1.77);   // skids, bounces lower each time, ends lying flat
+        if (e < 1) return requestAnimationFrame(step);
+        finish(900);
       });
     }
     form.addEventListener('submit', async function (e) {
