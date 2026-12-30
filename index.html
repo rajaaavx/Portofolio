@@ -317,21 +317,9 @@
   .cert-action-ink:hover{box-shadow:3px 3px 0 0 rgb(var(--c-signal));}
   /* ===== Entrance intro (curtain) — runs on every load/refresh when motion is allowed ===== */
   #intro{display:none;}
-  .motion-ok #intro{display:block;position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;background:rgb(var(--c-surface));
-    animation:introBg 0s linear .72s forwards, introDone 0s linear 1.85s forwards;}
-  @keyframes introBg{to{background:transparent}}
-  .intro-panel{position:absolute;left:-10%;width:120%;top:0;height:100%;background:rgb(var(--c-on-surface));
-    animation:introRise .72s cubic-bezier(.76,0,.24,1) forwards, introExit .72s cubic-bezier(.76,0,.24,1) 1.12s forwards;
-    transform:translateY(100%);border-radius:50% 50% 0 0 / 22% 22% 0 0;}
-  .intro-mark{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:introMark 1.05s ease .36s forwards;}
-  .intro-mark .im{display:block;font-size:104px;color:rgb(var(--c-surface));}
-  .intro-mark .im-logo{display:block;width:auto;height:clamp(96px,16vw,168px);}
-  .intro-mark .im.glitching .im-logo{animation:glitchJitter .3s steps(1) infinite;filter:drop-shadow(-6px 0 0 rgb(var(--c-signal))) drop-shadow(5px 0 0 rgb(var(--c-surface)/.45));}
-  .intro-mark .im.glitch-out{animation:imOut .32s steps(4) forwards;}
-  @keyframes imOut{0%{transform:none;clip-path:inset(0)}25%{transform:translateX(-.04em) skewX(-8deg);clip-path:inset(20% 0 40% 0)}50%{transform:translateX(.05em);clip-path:inset(60% 0 5% 0)}75%{transform:translateX(-.02em);clip-path:inset(0 0 70% 0)}100%{opacity:0;clip-path:inset(50% 0 50% 0)}}
-  @keyframes introRise{0%{transform:translateY(100%);border-radius:50% 50% 0 0 / 22% 22% 0 0}100%{transform:translateY(0);border-radius:0}}
-  @keyframes introExit{0%{transform:translateY(0);border-radius:0}100%{transform:translateY(-100%);border-radius:0 0 50% 50% / 0 0 22% 22%}}
-  @keyframes introMark{0%{opacity:0;transform:translateY(10px)}18%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+  .motion-ok #intro{display:block;position:fixed;inset:0;z-index:400;pointer-events:none;overflow:hidden;background:rgb(var(--c-on-surface));
+    animation:introDone 0s linear 4s forwards;}  /* safety net: the script removes it at 2.85s */
+  #intro canvas{display:block;width:100%;height:100%;}
   @keyframes introDone{to{visibility:hidden}}
   @keyframes nameReveal{
     from{opacity:0;transform:translateY(10px);-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;}
@@ -344,9 +332,9 @@
   @keyframes heroLine{from{opacity:0;transform:translateY(55%);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-10% -5% -10% -5%)}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pillIn{from{opacity:0;transform:translateY(14px) rotate(0deg) scale(.92)}to{opacity:1;transform:rotate(var(--r,0deg))}}
-  .motion-ok #site-header{animation:fadeDown .6s ease backwards 1.45s;}
+  .motion-ok #site-header{animation:fadeDown .6s ease backwards 2.55s;}
   /* name: glitch flicker while the letters scramble (JS), then settles */
-  .motion-ok .hero-name>span{display:block;animation:glitchIn .5s steps(1) backwards 1.35s;}
+  .motion-ok .hero-name>span{display:block;animation:glitchIn .5s steps(1) backwards 2.45s;}
   @keyframes glitchIn{0%{opacity:0}20%{opacity:1}30%{opacity:.15}45%{opacity:1}55%{opacity:.4}65%,100%{opacity:1}}
   .hero-name.glitching .g-txt{white-space:nowrap;}
   .hero-name.glitching>span{animation:glitchJitter .42s steps(1) infinite;text-shadow:-.035em 0 0 rgb(var(--c-signal)),.03em 0 0 rgb(var(--c-on-surface)/.35);}
@@ -371,7 +359,7 @@
   .glitch-wait{opacity:0;}
   .glitchy{animation:glitchJitter .38s steps(1) infinite;text-shadow:-2px 0 0 rgb(var(--c-signal)),2px 0 0 rgb(var(--c-on-surface)/.3);}
   .glitch-flash{animation:glitchFlash .3s steps(2) 1;}
-  .motion-ok .status-strip{animation:fadeUp .7s ease backwards 2.15s;}
+  .motion-ok .status-strip{animation:fadeUp .7s ease backwards 3.25s;}
   /* timeline draw: ::before = faint track, ::after = ink line scaled by scroll progress */
   .motion-ok .timeline::before{background:rgb(var(--c-on-surface)/.15);}
   .motion-ok .timeline::after{content:"";position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));transform-origin:top;transform:scaleY(var(--tl,0));}
@@ -499,7 +487,7 @@
   }}};
 </script>
 </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
-<div id="intro" aria-hidden="true"><div class="intro-panel"><span class="intro-mark"><span class="im"><svg class="im-logo" viewBox="0 0 370 462" fill="currentColor" aria-hidden="true"><path d="M152.5 0L217.5 0L355.5 183L275.5 183L185 62L94.5 183L14.5 183zM0 211L100 211L185 307L270 211L370 211L241.5 343L358.5 462L266 462L185 379L104 462L11.5 462L128.5 343z"/></svg></span></span></div></div>
+<div id="intro" aria-hidden="true" data-logo="M152.5 0L217.5 0L355.5 183L275.5 183L185 62L94.5 183L14.5 183zM0 211L100 211L185 307L270 211L370 211L241.5 343L358.5 462L266 462L185 379L104 462L11.5 462L128.5 343z"><canvas></canvas></div>
 <a class="skip-link" href="#main" data-i18n="aria.skip">Skip to content</a>
 <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-md border-b-2 border-on-surface transition-colors">
   <div class="h-16 md:h-[72px] max-w-7xl mx-auto px-4 md:px-margin-lg flex items-center justify-between gap-4">
@@ -1694,7 +1682,7 @@
       var el = document.getElementById('gpa-num'); if (!el) return;
       var target = parseFloat(el.getAttribute('data-target')) || 0;
       if (!root.classList.contains('motion-ok') || !('IntersectionObserver' in window)) return;
-      var INTRO_END = 2250, raf = null, wait = null, inView = false;
+      var INTRO_END = 3350, raf = null, wait = null, inView = false;
       el.textContent = '0.00';
       function run() {
         cancelAnimationFrame(raf);
@@ -1755,17 +1743,101 @@
     /* --- hero entrance: glitching name + pills that fall with simple physics --- */
     (function () {
       if (!root.classList.contains('motion-ok')) return;
-      var START = 1350;                                    // ms after navigation, i.e. as the curtain clears
-      var since = function () { return performance.now(); };
+      var START = 2450;                                    // ms after navigation, i.e. as the curtain clears
+      var T0 = performance.now(), since = function () { return performance.now() - T0; };
 
-      /* intro logo: glitch in, settle, glitch out as the curtain lifts */
-      var im = document.querySelector('#intro .im');
-      if (im) {
-        [[400, 'add'], [940, 'remove'], [1000, 'add'], [1120, 'remove']].forEach(function (s) {
-          setTimeout(function () { im.classList[s[1]]('glitching'); }, Math.max(0, s[0] - since()));
-        });
-        setTimeout(function () { im.classList.add('glitch-out'); }, Math.max(0, 1120 - since()));
-      }
+      /* intro: a tornado of characters is pulled into the logo, glitches, then the screen tears open.
+         Drawn on one canvas; every frame depends only on the time t (seconds). */
+      (function () {
+        var box = document.getElementById('intro'), cv = box && box.querySelector('canvas'), ctx = cv && cv.getContext('2d');
+        if (!ctx) { if (box) box.style.display = 'none'; return; }
+        var PULL = .95, LOCK = 1.6, TEAR = 2.25, END = 2.85;
+        var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        cv.width = W * dpr; cv.height = H * dpr;
+        var css = getComputedStyle(root);
+        function color(name) { return 'rgb(' + css.getPropertyValue(name).trim().split(/\s+/).join(',') + ')'; }
+        var BG = color('--c-on-surface'), FG = color('--c-surface'), GREEN = root.classList.contains('dark') ? '#15803D' : '#22C55E';   // the intro ground is inverted, so is its green
+        var logo = new Path2D(box.getAttribute('data-logo')), LW = 370, LH = 462;
+        var size = Math.max(130, Math.min(240, Math.min(W, H) * .34)), k = size / LH, lx = (W - LW * k) / 2, ly = (H - size) / 2;
+        function clamp(v) { return Math.max(0, Math.min(1, v)); }
+        function rand(a, b) { return a + Math.random() * (b - a); }
+
+        var GLYPHS = '01<>/\\{}[]#$%&*+=;:ABCDEFx', ps = [], n = Math.round(Math.max(320, Math.min(820, W * H / 1500)));
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        while (ps.length < n) {
+          var px = rand(0, LW), py = rand(0, LH);
+          if (!ctx.isPointInPath(logo, px, py)) continue;
+          ps.push({ x: lx + px * k, y: ly + py * k, a: rand(0, 6.283), u: Math.random(), r: rand(.8, 1.15), late: rand(0, .28),
+            c: GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), green: Math.random() < .22 });
+        }
+        var strips = [];
+        for (var y = 0; y < H;) { var h = rand(H * .03, H * .11); strips.push({ y: y, h: Math.min(h, H - y), d: strips.length % 2 ? 1 : -1, late: rand(0, .16) }); y += h; }
+
+        function tornado(t) {
+          var grow = 1 - Math.pow(1 - clamp(t / .55), 3), wide = Math.min(W * .46, H * .62);
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ps.forEach(function (p) {
+            var u = (p.u + t * .22) % 1, a = p.a + t * (13 - 7 * u), R = wide * (.04 + .96 * Math.pow(u, 2.1)) * p.r * grow, z = Math.sin(a);
+            var x = W / 2 + Math.sin(u * 5 + t * 4) * wide * .13 * (1 - u * .4) + Math.cos(a) * R;
+            var y = H * (1.02 - 1.06 * u) + z * R * .2;
+            var q = clamp((t - PULL - p.late) / (LOCK - PULL - .28)); q = q * q * (3 - 2 * q);
+            var s = (9 + 9 * u + 5 * z) * (1 - q) + 7 * q;
+            ctx.globalAlpha = Math.max(clamp(Math.min(u, 1 - u) * 7) * (.55 + .45 * z) * grow, q);
+            ctx.fillStyle = p.green ? GREEN : FG;
+            ctx.font = '600 ' + Math.max(6, Math.round(s)) + 'px "JetBrains Mono",monospace';
+            ctx.fillText(p.c, x + (p.x - x) * q, y + (p.y - y) * q);
+          });
+          ctx.globalAlpha = 1;
+        }
+        function mark(dx, fill) { ctx.save(); ctx.translate(lx + dx, ly); ctx.scale(k, k); ctx.fillStyle = fill; ctx.fill(logo); ctx.restore(); }
+        function glitchLogo(g) {
+          if (g < .02) { mark(0, FG); return; }
+          for (var y = ly; y < ly + size;) {                     // cut into bands, each shifted on its own
+            var h = rand(size * .04, size * .2), dx = Math.random() < .3 + g * .6 ? rand(-1, 1) * size * .5 * g : 0;
+            ctx.save(); ctx.beginPath(); ctx.rect(0, y, W, h + .5); ctx.clip();
+            mark(dx - size * .07 * g, GREEN); mark(dx, FG); ctx.restore();
+            y += h;
+          }
+          for (var i = 0; i < 16 * g; i++) {
+            ctx.fillStyle = Math.random() < .4 ? GREEN : FG; ctx.globalAlpha = rand(.2, .8);
+            ctx.fillRect(rand(-.1, 1) * W, rand(0, H), rand(.04, .3) * W * g, rand(1, 5));
+          }
+          ctx.globalAlpha = 1;
+        }
+        function shockwave(t) {
+          [0, .1].forEach(function (late, i) {
+            var q = clamp((t - LOCK - late) / .6); if (!q || q === 1) return;
+            var r = size * .4 + Math.max(W, H) * (1 - Math.pow(1 - q, 3));
+            ctx.globalAlpha = 1 - q; ctx.strokeStyle = i ? FG : GREEN; ctx.lineWidth = i ? 2 : 5;
+            ctx.beginPath(); ctx.moveTo(W / 2, H / 2 - r); ctx.lineTo(W / 2 + r * .8, H / 2); ctx.lineTo(W / 2, H / 2 + r); ctx.lineTo(W / 2 - r * .8, H / 2); ctx.closePath(); ctx.stroke();
+          });
+          ctx.globalAlpha = 1;
+        }
+        var still = null;
+        function tear(t) {
+          if (!still) { still = document.createElement('canvas'); still.width = cv.width; still.height = cv.height; ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H); mark(0, FG); still.getContext('2d').drawImage(cv, 0, 0); }
+          box.style.background = 'transparent';
+          ctx.clearRect(0, 0, W, H);
+          strips.forEach(function (s) {
+            var q = clamp((t - TEAR - s.late) / (END - TEAR - .16)), dx = s.d * W * 1.02 * q * q * q;
+            ctx.drawImage(still, 0, s.y * dpr, cv.width, s.h * dpr, dx, s.y, W, s.h + .5);
+            if (q) { ctx.fillStyle = GREEN; ctx.fillRect(s.d > 0 ? dx - 6 : dx + W, s.y, 6, s.h); }
+          });
+        }
+        (function frame() {
+          var t = since() / 1000;
+          if (t >= END) { box.style.display = 'none'; return; }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (t >= TEAR) tear(t);
+          else {
+            ctx.globalAlpha = t < LOCK ? .38 : 1;                  // older frames fade out as motion trails
+            ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+            if (t < LOCK) tornado(t);
+            else { shockwave(t); glitchLogo(Math.max(1 - (t - LOCK) / .38, t > TEAR - .1 ? .5 : 0)); }
+          }
+          requestAnimationFrame(frame);
+        })();
+      })();
 
       /* name glitch: scramble every letter, then lock them in left to right */
       var h1 = document.getElementById('hero-name');
