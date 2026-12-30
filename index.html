@@ -224,6 +224,8 @@
     background-size:40px 40px;background-position:center top;
     -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 45%,transparent 100%);}
   .journey{isolation:isolate;}
+  #journey-title span{padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(rgb(var(--c-on-surface)/.13),rgb(var(--c-on-surface)/.13)) 0 .9em/100% .16em no-repeat;}   /* shadow bar behind each line */
+  #journey-title + p{font-weight:500;text-wrap:balance;}
   .timeline{position:relative;display:flex;flex-direction:column;gap:56px;padding-left:36px;}
   .timeline::before{content:"";position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));}
   .tl-item{position:relative;display:flex;flex-direction:column;gap:16px;}
@@ -904,8 +906,8 @@
 <section class="journey py-20 md:py-32" id="experience" aria-labelledby="journey-title">
   <div class="sec-head md:items-center md:text-center">
     <span class="sec-idx">03 // <span data-i18n="journey.idx">Journey</span></span>
-    <h2 id="journey-title" class="sec-title" data-i18n="journey.title">My Journey</h2>
-    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl" data-i18n="journey.sub">Committees, community projects, and education — from campus events to the classroom.</p>
+    <h2 id="journey-title" class="sec-title"><span data-i18n="journey.title">My Journey</span></h2>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl" data-i18n="journey.sub">Milestones of growth: from campus committees and IT support to teaching in the classroom.</p>
   </div>
   <ol class="timeline">
 
@@ -1476,7 +1478,7 @@
         'p5.b1': 'Simulated 4 attack scenarios mapped to MITRE ATT&CK, found 5 detection gaps and closed 3 with a log source fix and 4 custom Wazuh rules.',
         'p5.b2': 'Raised the highest alert level for a repeated web scan from 3 to 15, tested every rule live with positive and negative cases, and wrote an incident report with a timeline.',
         'journey.idx': 'Journey', 'journey.title': 'My Journey',
-        'journey.sub': 'Committees, community projects, and education — from campus events to the classroom.',
+        'journey.sub': 'Milestones of growth: from campus committees and IT support to teaching in the classroom.',
         'journey.cert': 'View certificate',
         'jc.committee': 'Committee', 'jc.social': 'Social Impact & Education', 'jc.academic': 'Academic',
         'folder.name': 'Event archive', 'folder.hint': 'Open folder', 'folder.pick': 'Pick a photo', 'photo.close': 'Close',
@@ -1565,7 +1567,7 @@
         'p5.b1': 'Menyimulasikan 4 skenario serangan yang dipetakan ke MITRE ATT&CK, menemukan 5 celah deteksi, dan menutup 3 di antaranya lewat perbaikan sumber log dan 4 custom rule Wazuh.',
         'p5.b2': 'Menaikkan level alert tertinggi untuk web scan yang diulang dari 3 ke 15, menguji setiap rule secara live dengan kasus positif dan negatif, dan menulis incident report lengkap dengan timeline.',
         'journey.idx': 'Perjalanan', 'journey.title': 'Perjalanan Saya',
-        'journey.sub': 'Kepanitiaan, proyek komunitas, dan pendidikan — dari acara kampus hingga ruang kelas.',
+        'journey.sub': 'Jejak perkembangan saya: dari kepanitiaan kampus dan IT support hingga mengajar di ruang kelas.',
         'journey.cert': 'Lihat sertifikat',
         'jc.committee': 'Kepanitiaan', 'jc.social': 'Dampak Sosial & Pendidikan', 'jc.academic': 'Akademik',
         'folder.name': 'Arsip acara', 'folder.hint': 'Buka folder', 'folder.pick': 'Pilih foto', 'photo.close': 'Tutup',
