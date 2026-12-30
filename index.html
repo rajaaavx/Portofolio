@@ -1746,7 +1746,7 @@
       var START = 2450;                                    // ms after navigation, i.e. as the curtain clears
       var T0 = performance.now(), since = function () { return performance.now() - T0; };
 
-      /* intro: a tornado of characters is pulled into the logo, glitches, then the screen tears open.
+      /* intro: a spiral of characters winds into the logo, glitches, then the screen tears open.
          Drawn on one canvas; every frame depends only on the time t (seconds). */
       (function () {
         var box = document.getElementById('intro'), cv = box && box.querySelector('canvas'), ctx = cv && cv.getContext('2d');
@@ -1767,24 +1767,22 @@
         while (ps.length < n) {
           var px = rand(0, LW), py = rand(0, LH);
           if (!ctx.isPointInPath(logo, px, py)) continue;
-          ps.push({ x: lx + px * k, y: ly + py * k, a: rand(0, 6.283), u: Math.random(), r: rand(.8, 1.15), late: rand(0, .28),
+          ps.push({ x: lx + px * k, y: ly + py * k, a: ps.length % 3 * 2.094 + rand(-.42, .42), u: Math.random(), late: rand(0, .28),
             c: GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), green: Math.random() < .22 });
         }
         var strips = [];
         for (var y = 0; y < H;) { var h = rand(H * .03, H * .11); strips.push({ y: y, h: Math.min(h, H - y), d: strips.length % 2 ? 1 : -1, late: rand(0, .16) }); y += h; }
 
-        function tornado(t) {
-          var grow = 1 - Math.pow(1 - clamp(t / .55), 3), wide = Math.min(W * .46, H * .62);
+        function spiral(t) {                                      // three arms around the centre, flowing inwards
+          var grow = 1 - Math.pow(1 - clamp(t / .5), 3), reach = Math.min(Math.max(W, H) * .5, Math.min(W, H) * .72);
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ps.forEach(function (p) {
-            var u = (p.u + t * .22) % 1, a = p.a + t * (13 - 7 * u), R = wide * (.04 + .96 * Math.pow(u, 2.1)) * p.r * grow, z = Math.sin(a);
-            var x = W / 2 + Math.sin(u * 5 + t * 4) * wide * .13 * (1 - u * .4) + Math.cos(a) * R;
-            var y = H * (1.02 - 1.06 * u) + z * R * .2;
+            var u = (p.u - t * .28 + 1) % 1, R = reach * (.05 + .95 * u) * (.6 + .4 * grow), a = p.a + u * 5.5 + t * 3.2;
             var q = clamp((t - PULL - p.late) / (LOCK - PULL - .28)); q = q * q * (3 - 2 * q);
-            var s = (9 + 9 * u + 5 * z) * (1 - q) + 7 * q;
-            ctx.globalAlpha = Math.max(clamp(Math.min(u, 1 - u) * 7) * (.55 + .45 * z) * grow, q);
+            var x = W / 2 + Math.cos(a) * R, y = H / 2 + Math.sin(a) * R;
+            ctx.globalAlpha = Math.max(clamp(Math.min(u * 8, (1 - u) * 2.5)) * .85 * grow, q);
             ctx.fillStyle = p.green ? GREEN : FG;
-            ctx.font = '600 ' + Math.max(6, Math.round(s)) + 'px "JetBrains Mono",monospace';
+            ctx.font = '600 ' + Math.round((9 + 6 * u) * (1 - q) + 7 * q) + 'px "JetBrains Mono",monospace';
             ctx.fillText(p.c, x + (p.x - x) * q, y + (p.y - y) * q);
           });
           ctx.globalAlpha = 1;
@@ -1832,7 +1830,7 @@
           else {
             ctx.globalAlpha = t < LOCK ? .38 : 1;                  // older frames fade out as motion trails
             ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-            if (t < LOCK) tornado(t);
+            if (t < LOCK) spiral(t);
             else { shockwave(t); glitchLogo(Math.max(1 - (t - LOCK) / .38, t > TEAR - .1 ? .5 : 0)); }
           }
           requestAnimationFrame(frame);
