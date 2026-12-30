@@ -4,6 +4,12 @@
 <meta property="og:title" content="Andreas Tri Dewa Putra // Technical Portfolio">
 <meta property="og:description" content="Computer Science student at BINUS University specializing in Network Technology. Open to internships.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://andreastri-portofolio.vercel.app/">
+<meta property="og:image" content="https://andreastri-portofolio.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Andreas Tri Dewa Putra, Computer Science student at BINUS University, with two pixel router mascots">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Cpath transform='translate(6.75 4.45) scale(.05)' fill='%23FAFAF7' d='M152.5 0L217.5 0L355.5 183L275.5 183L185 62L94.5 183L14.5 183zM0 211L100 211L185 307L270 211L370 211L241.5 343L358.5 462L266 462L185 379L104 462L11.5 462L128.5 343z'/%3E%3C/svg%3E">
@@ -423,7 +429,7 @@
   /* ===== Entrance intro (curtain) — runs on every load/refresh when motion is allowed ===== */
   #intro{display:none;}
   .motion-ok #intro{display:block;position:fixed;inset:0;z-index:400;pointer-events:none;overflow:hidden;background:rgb(var(--c-on-surface));
-    animation:introDone 0s linear 4s forwards;}  /* safety net: the script removes it at 2.65s */
+    animation:introDone 0s linear 3s forwards;}  /* safety net: the script removes it at 1.65s */
   #intro canvas{display:block;width:100%;height:100%;}
   @keyframes introDone{to{visibility:hidden}}
   @keyframes nameReveal{
@@ -462,7 +468,7 @@
   .glitch-wait{opacity:0;}
   .glitchy{animation:glitchJitter .38s steps(1) infinite;text-shadow:-2px 0 0 rgb(var(--c-signal)),2px 0 0 rgb(var(--c-on-surface)/.3);}
   .glitch-flash{animation:glitchFlash .3s steps(2) 1;}
-  .motion-ok .status-strip{animation:fadeUp .7s ease backwards 3.05s;}
+  .motion-ok .status-strip{animation:fadeUp .7s ease backwards 2.05s;}
   /* timeline draw: ::before = faint track, ::after = ink line scaled by scroll progress */
   .motion-ok .timeline::before{background:rgb(var(--c-on-surface)/.15);}
   .motion-ok .timeline::after{content:"";position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));transform-origin:top;transform:scaleY(var(--tl,0));}
@@ -1799,11 +1805,13 @@
       };
       var WALK = 135, DASH = 380, RUN = 210, SCARE = 90, GRAVITY = 1700;
       var W = 0, size = 72, zone = '', running = false, last = 0, mouse = null, grab = null, dragged = false;
-      var contact = document.getElementById('contact');
+      var contact = document.getElementById('contact'), open = document.querySelector('.status-strip .cell');
+      var lo = 0, hush = false;   // left limit, and no idle talk, while "Open to internship" is where they walk
       // parachute: striped pixel canopy, drawn once per mascot
-      var canopy = [[12, 12], [8, 20], [5, 26], [3, 30], [2, 32], [1, 34], [1, 34], [1, 34]].map(function (r, y) {
+      var canopy = [[12, 12], [8, 20], [5, 26], [3, 30], [2, 32], [1, 34], [1, 34], [1, 34]].map(function (r, y, rows) {
         var out = '<rect x="' + r[0] + '" y="' + y + '" width="' + r[1] + '" height="1" fill="#0A0A0A"/>';
-        if (y && y < 7) for (var x = r[0] + 1; x < r[0] + r[1] - 1; x++) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" style="fill:' + (Math.floor((x - 1) / 7) % 2 ? '#FAFAF7' : 'rgb(var(--c-signal))') + '"/>';
+        var up = rows[y - 1];   // colour only what the row above covers, the rest stays outline
+        if (y && y < 7) for (var x = Math.max(r[0] + 1, up[0]); x < Math.min(r[0] + r[1] - 1, up[0] + up[1]); x++) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" style="fill:' + (Math.floor((x - 1) / 7) % 2 ? '#FAFAF7' : 'rgb(var(--c-signal))') + '"/>';
         return out;
       }).join('');
       var CHUTE = '<svg class="m-chute" viewBox="0 0 36 22" shape-rendering="crispEdges"><path d="M2 8L16 22M12 8L17 22M24 8L19 22M34 8L20 22" stroke="#8A8A85" fill="none"/>' + canopy + '</svg>';
@@ -1839,7 +1847,7 @@
       // both walk to x, the left one speaks first, the right one replies
       function gather(x, talk) {
         var order = bots[0].x <= bots[1].x ? bots : [bots[1], bots[0]], gap = W < 768 ? 4 : 12;
-        x = Math.max(150, Math.min(W - 130, x));          // room for both bubbles on a narrow phone
+        x = Math.max(150, lo + size + 12, Math.min(W - 130, x));          // room for both bubbles on a narrow phone
         var m = { talk: talk, order: order, limit: performance.now() + 7000, said: false };
         order.forEach(function (b, i) {
           if (busy(b)) return;
@@ -1868,7 +1876,7 @@
         act(o, 'rescue', 7000, 'scared'); say(o, lines().wait, 900);
         o.braveUntil = now + 7000;
         var side = o.x < b.x ? -1 : 1;
-        if (b.x + side * size < 0 || b.x + side * size > W - size) side = -side;
+        if (b.x + side * size < lo || b.x + side * size > W - size) side = -side;
         o.target = b.x + side * size * 0.9;
       }
       function helpUp(o, b, now) {
@@ -1881,8 +1889,13 @@
         o.next = { at: now + 1800, run: function () { feel(o, 'star', 1000); jump(o, -280); } };
       }
 
+      function keepClear() {
+        var r = open.getBoundingClientRect(), up = window.innerHeight - r.bottom, near = r.top < window.innerHeight && up < size + 50;
+        lo = near && up < size ? r.right + 8 : 0;   // body height: walk only to the right of it
+        hush = near && !lo;                         // phones: it sits just above them, where the bubbles go
+      }
       function measure() {
-        W = stage.clientWidth; size = bots[0].el.offsetWidth || 72;
+        W = stage.clientWidth; size = bots[0].el.offsetWidth || 72; keepClear();
         var vh = window.innerHeight, r = contact && contact.getBoundingClientRect();
         var left = document.documentElement.scrollHeight - vh - window.scrollY;
         var now = left < 40 ? 'end' : (r && r.top < vh * 0.55 && r.bottom > vh * 0.4 ? 'contact' : '');
@@ -1896,7 +1909,7 @@
       }
       function spot(b) {   // somewhere away from the mouse and the other one
         for (var i = 0; i < 8; i++) {
-          var x = 12 + Math.random() * (W - size - 24);
+          var x = lo + 12 + Math.random() * (W - lo - size - 24);
           var nearMouse = mouse && window.innerHeight - mouse.y < SCARE + size && Math.abs(mouse.x - (x + size / 2)) < SCARE + 30;
           if (!nearMouse && Math.abs(x - other(b).x) > size * 1.1 && Math.abs(x - b.x) > size) return x;
         }
@@ -1924,12 +1937,13 @@
         [12, function (b) { gather((b.x + other(b).x + size) / 2, pick(lines().talks)); }, 'pair'],
         [7, function (b) {
           var o = other(b); act(b, 'chase', 3500, 'happy');
-          o.target = b.x < o.x ? W - size - 12 : 12; act(o, 'dash', 3500, 'star');
+          o.target = b.x < o.x ? W - size - 12 : lo + 12; act(o, 'dash', 3500, 'star');
         }, 'pair']
       ];
       function decide(b) {
+        keepClear();
         var free = /rest|walk/.test(other(b).mode) && !other(b).y && !other(b).next;
-        var quiet = performance.now() > other(b).talkUntil;   // one bubble at a time, they would overlap on a phone
+        var quiet = !hush && performance.now() > other(b).talkUntil;   // one bubble at a time, they would overlap on a phone
         var list = ACTS.filter(function (a) { return !a[2] || (quiet && (a[2] === 'talk' || free)); });
         var r = Math.random() * list.reduce(function (n, a) { return n + a[0]; }, 0);
         for (var i = 0; i < list.length - 1 && (r -= list[i][0]) > 0; i++);
@@ -1943,9 +1957,11 @@
         if (!air && b.mode !== 'fallen' && now > b.braveUntil && scared(b)) {
           if (b.mode !== 'flee') { b.mode = 'flee'; b.next = null; say(b, '!', 700); }
           var away = b.x + size / 2 >= mouse.x ? 1 : -1;
-          b.target = Math.max(6, Math.min(W - size - 6, b.x + away * 260)); b.until = now + 450;
+          b.target = Math.max(lo + 6, Math.min(W - size - 6, b.x + away * 260)); b.until = now + 450;
           feel(b, 'scared', 700);
         }
+
+        if (!calm && !air && b.x < lo - 2 && !/dash|flee|fallen|rescue|meet/.test(b.mode)) { act(b, 'dash', 4000, 'star'); b.target = lo + 12 + Math.random() * size * 2; }
 
         if (calm) { if (b.mode !== 'rest' && now > b.until) b.mode = 'rest'; }
         else if (b.mode === 'flee') { want = b.target; top = RUN; }
@@ -2127,8 +2143,9 @@
         wake();
       });
       W = stage.clientWidth; size = bots[0].el.offsetWidth || 72;
-      bots[0].x = W < 768 ? 8 : 24; bots[1].x = W - size - bots[0].x;
-      measure(); wake();
+      measure();
+      bots[0].x = lo + (W < 768 ? 8 : 24); bots[1].x = W - size - (W < 768 ? 8 : 24);
+      wake();
     })();
 
     /* --- GPA counts up from 0.00 to 3.50 — only once the intro is over and the number is fully on screen;
@@ -2137,7 +2154,7 @@
       var el = document.getElementById('gpa-num'); if (!el) return;
       var target = parseFloat(el.getAttribute('data-target')) || 0;
       if (!root.classList.contains('motion-ok') || !('IntersectionObserver' in window)) return;
-      var INTRO_END = 3150, raf = null, wait = null, inView = false;
+      var INTRO_END = 2150, raf = null, wait = null, inView = false;
       el.textContent = '0.00';
       function run() {
         cancelAnimationFrame(raf);
@@ -2222,15 +2239,15 @@
     /* --- hero entrance: glitching name + pills that fall with simple physics --- */
     (function () {
       if (!root.classList.contains('motion-ok')) return;
-      var START = 2250;                                    // ms after navigation, i.e. as the curtain clears
+      var START = 1250;                                    // ms after navigation, i.e. as the curtain clears
       var T0 = performance.now(), since = function () { return performance.now() - T0; };
 
-      /* intro: a spiral of characters winds into the logo, glitches, then the screen tears open.
+      /* intro: scattered characters snap together into the logo, it glitches, then the screen tears open.
          Drawn on one canvas; every frame depends only on the time t (seconds). */
       (function () {
         var box = document.getElementById('intro'), cv = box && box.querySelector('canvas'), ctx = cv && cv.getContext('2d');
         if (!ctx) { if (box) box.style.display = 'none'; return; }
-        var PULL = .78, LOCK = 1.4, TEAR = 2.05, END = 2.65;
+        var LOCK = .6, TEAR = 1.15, END = 1.65;
         var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         cv.width = W * dpr; cv.height = H * dpr;
         var css = getComputedStyle(root);
@@ -2246,23 +2263,20 @@
         while (ps.length < n) {
           var px = rand(0, LW), py = rand(0, LH);
           if (!ctx.isPointInPath(logo, px, py)) continue;
-          ps.push({ x: lx + px * k, y: ly + py * k, a: ps.length % 3 * 2.094 + rand(-.42, .42), u: Math.random(), late: rand(0, .28),
+          ps.push({ x: lx + px * k, y: ly + py * k, sx: rand(0, W), sy: rand(0, H), late: rand(0, .15),
             c: GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), green: Math.random() < .22 });
         }
         var strips = [];
         for (var y = 0; y < H;) { var h = rand(H * .03, H * .11); strips.push({ y: y, h: Math.min(h, H - y), d: strips.length % 2 ? 1 : -1, late: rand(0, .16) }); y += h; }
 
-        function spiral(t) {                                      // three arms around the centre, flowing inwards
-          var grow = 1 - Math.pow(1 - clamp(t / .5), 3), reach = Math.min(Math.max(W, H) * .5, Math.min(W, H) * .72);
+        function gather(t) {                                      // from all over the screen straight into the logo
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ps.forEach(function (p) {
-            var u = (p.u - t * .28 + 1) % 1, R = reach * (.05 + .95 * u) * (.6 + .4 * grow), a = p.a + u * 5.5 + t * 3.6;
-            var q = clamp((t - PULL - p.late) / (LOCK - PULL - .28)); q = q * q * (3 - 2 * q);
-            var x = W / 2 + Math.cos(a) * R, y = H / 2 + Math.sin(a) * R;
-            ctx.globalAlpha = Math.max(clamp(Math.min(u * 8, (1 - u) * 2.5)) * .85 * grow, q);
+            var q = clamp((t - p.late) / (LOCK - .15)); q = q * q * (3 - 2 * q);
+            ctx.globalAlpha = clamp(t / .12) * (.5 + .5 * q);
             ctx.fillStyle = p.green ? GREEN : FG;
-            ctx.font = '600 ' + Math.round((9 + 6 * u) * (1 - q) + 7 * q) + 'px "JetBrains Mono",monospace';
-            ctx.fillText(p.c, x + (p.x - x) * q, y + (p.y - y) * q);
+            ctx.font = '600 ' + Math.round(14 - 7 * q) + 'px "JetBrains Mono",monospace';
+            ctx.fillText(p.c, p.sx + (p.x - p.sx) * q, p.sy + (p.y - p.sy) * q);
           });
           ctx.globalAlpha = 1;
         }
@@ -2309,7 +2323,7 @@
           else {
             ctx.globalAlpha = t < LOCK ? .38 : 1;                  // older frames fade out as motion trails
             ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-            if (t < LOCK) spiral(t);
+            if (t < LOCK) gather(t);
             else { shockwave(t); glitchLogo(Math.max(1 - (t - LOCK) / .38, t > TEAR - .1 ? .5 : 0)); }
           }
           requestAnimationFrame(frame);
