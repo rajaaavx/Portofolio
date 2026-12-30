@@ -649,7 +649,8 @@
     .tl-card>div:first-child{margin-bottom:-8px;}
     .tl-role{padding-right:48px;font-size:18px;line-height:1.15;}
     .tl-card p.fold-more{font-size:16px;line-height:1.55;}
-    .folder{--fw:64px;--sx:-46px;z-index:2;justify-self:end;align-self:start;margin:44px 2px 0 0;}   /* right under the +, always in view; the photos fan out to the left */
+    .folder{--fw:64px;--sx:-110px;z-index:2;justify-self:end;align-self:start;margin:44px 2px 0 0;}   /* right under the +, always in view */
+    .folder.open .folder-photo:nth-child(n){transform:translate(calc(var(--px,0%) + var(--sx)),4px) rotate(var(--pr,0deg));}   /* photos slide out sideways: upwards they would cover the + */
     .tl-item:has(.folder) .fold-btn{right:12px;}
     .tl-item:has(.folder) .tl-card>div:nth-child(2){min-height:106px;padding-right:92px;}
     .tl-item:has(.folder) .tl-role{padding-right:0;font-size:min(18px,4.8vw);}
