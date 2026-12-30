@@ -82,46 +82,60 @@
   @keyframes livePulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.4);opacity:0}}
   .hero{min-height:calc(100svh - 64px);}
   @media (min-width:768px){.hero{min-height:calc(100svh - 72px);}}
-  .hero-name{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;color:rgb(var(--c-on-surface));font-size:clamp(48px,16.5vw,76px);margin-left:-.04em;}
-  @media (min-width:640px){.hero-name{font-size:max(60px,min(12vw,18.5svh,164px));}}
+  .hero-name{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;color:rgb(var(--c-on-surface));font-size:21.5vw;margin-left:-.04em;}
+  /* the name always runs edge to edge: three lines on phones, two on tablets, one from 1024px */
+  @media (min-width:640px){.hero-name{font-size:13vw;}}
+  @media (min-width:1024px){.hero-name{display:flex;gap:.2em;white-space:nowrap;font-size:8.35vw;}}
+  .hero-col{width:100%;max-width:1280px;margin-inline:auto;padding-inline:24px;}
+  @media (min-width:768px){.hero-col{padding-inline:48px;}}
   /* first screen: focus cards fall onto the name and can be picked up and thrown (without JS they simply sit above it) */
-  .hero-stage{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;}
+  .hero-main::before{content:"";flex:1;}                       /* spare height: one part above the cards, two below the text */
+  .hero-foot{flex:2 0 auto;align-content:end;}
+  .hero-stage{position:relative;margin-inline:max(20px,2vw);}
   .hero-pills{z-index:2;display:flex;flex-wrap:wrap;gap:10px 12px;margin-bottom:16px;}
-  .motion-ok .hero-stage:not(.is-still){padding-top:200px;}
+  .motion-ok .hero-stage:not(.is-still){padding-top:170px;}
   .motion-ok .hero-stage:not(.is-still) .hero-pills{position:absolute;inset:0 0 auto 0;margin:0;pointer-events:none;}
-  .hero-pills .pill{height:40px;padding:0 16px;font-size:12px;letter-spacing:.04em;white-space:nowrap;}
+  .hero-pills .pill{height:40px;padding:0 16px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;white-space:nowrap;}
   .hero-pills .pill-dot{width:52px;height:52px;padding:0;justify-content:center;}
   .hero-pills .pill-dot svg{width:45%;height:45%;}
   .is-live .pill{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform;transition:background-color .2s ease,color .2s ease;}
   .is-live .is-held{z-index:3;}
   @media (min-width:768px){
     .motion-ok .hero-stage:not(.is-still){padding-top:140px;}
-    .hero-pills .pill{height:52px;padding:0 24px;font-size:15px;border-width:2px;}
+    .hero-pills .pill{height:52px;padding:0 24px;font-size:17px;border-width:2px;}
     .hero-pills .pill-dot{width:68px;height:68px;padding:0;}
+  }
+  @media (min-width:1280px) and (min-height:760px){
+    .hero-pills .pill{height:60px;padding:0 28px;font-size:20px;}
+    .hero-pills .pill-dot{width:82px;height:82px;padding:0;}
   }
   .pill{display:inline-flex;align-items:center;padding:7px 14px;border:1.5px solid rgb(var(--c-on-surface));border-radius:9999px;background:rgb(var(--c-surface));color:rgb(var(--c-on-surface));font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:3px 3px 0 0 rgb(var(--shadow-ink));transform:rotate(var(--r,0deg));transition:transform .2s ease,box-shadow .2s ease;}
   .pill{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease;}
   .pill:hover{transform:rotate(0deg) translate(-1px,-1px);box-shadow:4px 4px 0 0 rgb(var(--c-signal));background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));}
   .pill-ink{background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));}
-  .hero-cmd{display:grid;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.7;color:rgb(var(--c-outline));}
-  .hero-cmd>*{grid-area:1/1;}
-  .hero-cmd b{color:rgb(var(--c-on-surface));font-weight:600;}
+  .hero-cmd{display:grid;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.75;--torch:130px;}
+  /* almost invisible on its own; the pointer is a torch that lights only the letters around it (--mx / --my set by JS) */
+  .hero-cmd>*{grid-area:1/1;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle var(--torch) at var(--mx,-999px) var(--my,-999px),rgb(var(--c-on-surface)) 25%,transparent),linear-gradient(rgb(var(--c-on-surface)/.2),rgb(var(--c-on-surface)/.2));}
+  .hero-cmd b{color:rgb(var(--c-on-surface)/.14);font-weight:700;}
   .hero-cmd .ghost{visibility:hidden;}
-  @media (min-width:768px){.hero-cmd{font-size:13px;}}
+  @media (min-width:768px){.hero-cmd{font-size:14px;}}
   .btn-outline{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:9999px;border:2px solid rgb(var(--c-on-surface));background:rgb(var(--c-surface));color:rgb(var(--c-on-surface));font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;box-shadow:3px 3px 0 0 rgb(var(--shadow-ink));transition:transform .15s ease,box-shadow .15s ease;}
   .btn-outline:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 0 rgb(var(--shadow-ink));}
   .btn-outline:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 rgb(var(--shadow-ink));}
   .hero .btn-ink{height:44px;}
-  .status-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid rgb(var(--c-on-surface));border-radius:16px;overflow:hidden;background:rgb(var(--c-surface));margin-bottom:8px;}
+  .status-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:2px solid rgb(var(--c-on-surface));background:rgb(var(--c-surface));}
   .status-strip .cell{display:flex;align-items:center;gap:8px;min-height:56px;padding:12px 16px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--c-on-surface));}
   .status-strip .cell:nth-child(odd){border-right:2px solid rgb(var(--c-on-surface));}
   .status-strip .cell:nth-child(-n+2){border-bottom:2px solid rgb(var(--c-on-surface));}
   @media (min-width:1024px){
-    .status-strip{grid-template-columns:repeat(4,minmax(0,1fr));}
-    .status-strip .cell{font-size:12px;padding:14px 20px;min-height:64px;}
+    .status-strip{grid-template-columns:auto 1fr 1fr auto;}
+    .status-strip .cell{padding:14px 20px;min-height:64px;}
+    .status-strip .cell:first-child{padding-left:96px;}      /* room for the mascots standing in the corners */
+    .status-strip .cell:last-child{padding-right:96px;}
     .status-strip .cell:nth-child(-n+2){border-bottom:0;}
     .status-strip .cell:not(:last-child){border-right:2px solid rgb(var(--c-on-surface));}
   }
+  @media (min-width:1280px){.status-strip .cell{font-size:12px;}}
   /* ===== Stage 4: section heads + About bento ===== */
   .sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;}
   @media (min-width:768px){.sec-head{margin-bottom:56px;}}
@@ -624,22 +638,18 @@
     </div>
   </div>
 
-<main id="main" tabindex="-1" class="w-full pt-16 md:pt-[72px] bg-surface flex-1 max-w-7xl mx-auto px-margin md:px-margin-lg"><div class="flex flex-col w-full">
+<main id="main" tabindex="-1" class="w-full pt-16 md:pt-[72px] bg-surface flex-1">
 <!-- HERO -->
-<section class="hero relative flex flex-col pt-8 md:pt-10" aria-labelledby="hero-name">
-  <div class="flex-1 flex flex-col gap-6 md:gap-[clamp(28px,5svh,56px)] pb-8 md:pb-10">
+<section class="hero relative flex flex-col" aria-labelledby="hero-name">
+  <div class="hero-main flex-1 flex flex-col gap-6 md:gap-[clamp(20px,3.6svh,40px)] pb-8 md:pb-[clamp(24px,4svh,44px)]">
     <div class="hero-stage">
     <ul class="hero-pills" aria-label="Focus areas" data-i18n-aria="aria.focus">
-      <li class="pill" style="--r:-3deg">Networking</li>
       <li class="pill pill-ink pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></li>
       <li class="pill" style="--r:2deg">Cloud Infrastructure</li>
       <li class="pill pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg></li>
       <li class="pill pill-ink" style="--r:-1.5deg">Cybersecurity</li>
-      <li class="pill" style="--r:3deg">Network Automation</li>
       <li class="pill pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></li>
-      <li class="pill" style="--r:-2deg">System Programming</li>
-      <li class="pill" style="--r:2deg">Linux</li>
-      <li class="pill pill-ink" style="--r:-3deg">Docker</li>
+      <li class="pill" style="--r:-3deg">DevOps</li>
       <li class="pill" style="--r:1.5deg">Azure</li>
     </ul>
 
@@ -649,9 +659,9 @@
     </h1>
     </div>
 
-    <p class="hero-cmd" aria-hidden="true"><span><span><b>$ whoami</b> andreas_tri_dewa_putra · cs_student(network_technology) · binus_university · west_jakarta </span><span class="hidden md:inline"><b>$ ls ~/projects</b> cloud-native-app-aks · sentinelops-home-soc-lab · securechat · campus-network-binus-syahdan · network-health-checker </span><span><b>$ cat stack.txt</b> azure · cisco · docker · linux · go · python </span><span><b>$ echo $STATUS</b> open_to_internship(cloud, cybersecurity)</span></span></p>
+    <p class="hero-cmd hero-col" aria-hidden="true"><span><span><b>$ whoami</b> andreas_tri_dewa_putra · cs_student(network_technology) · binus_university · west_jakarta </span><span class="hidden md:inline"><b>$ ls ~/projects</b> cloud-native-app-aks · sentinelops-home-soc-lab · securechat · campus-network-binus-syahdan · network-health-checker </span><span><b>$ cat stack.txt</b> azure · cisco · docker · linux · go · python </span><span><b>$ echo $STATUS</b> open_to_internship(cloud, cybersecurity)</span></span></p>
 
-    <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+    <div class="hero-col hero-foot grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
       <div class="lg:col-span-7 flex flex-col gap-3">
         <p class="font-display font-semibold text-[19px] md:text-[22px] leading-snug tracking-[-0.01em] text-on-surface" data-i18n="hero.role">Computer Science Student at BINUS University specializing in Network Technology</p>
       </div>
@@ -678,6 +688,7 @@
   </dl>
 </section>
 
+<div class="flex flex-col w-full max-w-7xl mx-auto px-margin md:px-margin-lg">
 <!-- SECTION: ABOUT (bento) -->
 <section class="py-20 md:py-28" id="about" aria-labelledby="about-title">
   <div class="sec-head">
@@ -1834,6 +1845,15 @@
       document.documentElement.addEventListener('mouseleave', function () { ring.classList.remove('on'); });
     })();
 
+    /* --- torch: the pointer lights up the terminal text on the first screen --- */
+    (function () {
+      var hero = document.querySelector('.hero'), txt = hero.querySelector('.hero-cmd');
+      function light(e) { var b = txt.getBoundingClientRect(), s = parseFloat(getComputedStyle(txt).paddingLeft); txt.style.setProperty('--mx', (e.clientX - b.left - s) + 'px'); txt.style.setProperty('--my', (e.clientY - b.top) + 'px'); }
+      hero.addEventListener('pointermove', light);
+      hero.addEventListener('pointerdown', light);               // a tap does the same on phones
+      hero.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { txt.style.removeProperty('--mx'); txt.style.removeProperty('--my'); } });
+    })();
+
     /* --- hero entrance: glitching name + pills that fall with simple physics --- */
     (function () {
       if (!root.classList.contains('motion-ok')) return;
@@ -2019,7 +2039,7 @@
         document.head.appendChild(lib);
 
         function play() {
-          var M = window.Matter, engine = M.Engine.create(), STEP = 1000 / 60, fixed = [], grab = null, W = 0;
+          var M = window.Matter, engine = M.Engine.create(), STEP = 1000 / 60, fixed = [], grab = null, W = 0, sky = 0;
           var running = false, visible = true, calm = 0, last = 0, acc = 0;
           engine.gravity.y = 1.5;
           stage.classList.add('is-live');
@@ -2035,10 +2055,10 @@
           function buildFloor() {                                 // every line of the name is a step, as wide as its letters
             var o = stage.getBoundingClientRect(), lines = [];
             parts.forEach(function (el) {
-              var b = el.getBoundingClientRect(), top = b.top - o.top + b.height * .2226, right = b.right - o.left, l = lines[lines.length - 1];   // .2226: gap above the capitals in Space Grotesk
+              var b = el.getBoundingClientRect(), top = b.top - o.top + b.height * .2226 - Math.min(20, b.height * .1), right = b.right - o.left, l = lines[lines.length - 1];   // .2226: gap above the capitals in Space Grotesk; cards rest a little above the letters
               if (l && Math.abs(l.top - top) < 4) l.right = Math.max(l.right, right); else lines.push({ top: top, right: right });
             });
-            M.Composite.remove(engine.world, fixed); fixed = []; W = o.width;
+            M.Composite.remove(engine.world, fixed); fixed = []; W = o.width; sky = o.top + window.scrollY;
             var base = lines[lines.length - 1].top;
             lines.forEach(function (l) { if (l.top < base) wall(-200, l.top, l.right, base + 200); });
             wall(-400, base, W + 400, base + 400);
@@ -2046,7 +2066,7 @@
             M.Composite.add(engine.world, fixed);
           }
           function toss(b, i) {
-            M.Body.setPosition(b, { x: Math.max(b.w / 2, Math.min(W - b.w / 2, W * (i + .5) / bodies.length)), y: -120 - Math.random() * 60 - i % 3 * 90 });
+            M.Body.setPosition(b, { x: Math.max(b.w / 2, Math.min(W - b.w / 2, W * (i + .5) / bodies.length)), y: -sky - 60 - Math.random() * 60 - i % 3 * 90 });
             M.Body.setAngle(b, (Math.random() - .5) * .9);
             M.Body.setVelocity(b, { x: 0, y: 0 }); M.Body.setAngularVelocity(b, (Math.random() - .5) * .06);
           }
