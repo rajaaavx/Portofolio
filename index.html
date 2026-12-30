@@ -493,12 +493,19 @@
   @media (min-width:768px){.mascot{width:72px;bottom:8px;}}
   .mascot{left:0;}
   .mascot-r .mascot-svg{transform:scaleX(-1);}
-  .mascot-svg{display:block;width:100%;transform-origin:50% 100%;height:auto;overflow:visible;filter:drop-shadow(1.5px 0 0 #FAFAF7) drop-shadow(-1.5px 0 0 #FAFAF7) drop-shadow(0 1.5px 0 #FAFAF7) drop-shadow(0 -1.5px 0 #FAFAF7);}
+  .mascot-svg{display:block;width:100%;transform-origin:50% 100%;height:auto;overflow:visible;}
+  .mascot-svg,.m-chute{filter:drop-shadow(1.5px 0 0 #FAFAF7) drop-shadow(-1.5px 0 0 #FAFAF7) drop-shadow(0 1.5px 0 #FAFAF7) drop-shadow(0 -1.5px 0 #FAFAF7);}
   .mascot-svg g{transform-box:fill-box;}
   .m-face{display:none;}
   .mascot[data-mood="normal"] .f-normal,.mascot[data-mood="happy"] .f-happy,.mascot[data-mood="scared"] .f-scared,.mascot[data-mood="sleep"] .f-sleep,.mascot[data-mood="dizzy"] .f-dizzy,
   .mascot[data-mood="love"] .f-love,.mascot[data-mood="star"] .f-star,.mascot[data-mood="wink"] .f-wink,.mascot[data-mood="angry"] .f-angry,.mascot[data-mood="sad"] .f-sad,.mascot[data-mood="think"] .f-think{display:inline;}
   .mascot.airborne .m-shadow{display:none;}
+  .m-chute{position:absolute;left:-35%;bottom:78%;width:170%;height:auto;overflow:visible;visibility:hidden;transform:scale(.2);transform-origin:50% 100%;}
+  .mascot.chute-open .m-chute{visibility:visible;transform:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1);}
+  .mascot.chute-fail .m-chute{visibility:visible;animation:chuteFlap .16s steps(1) infinite;}
+  @keyframes chuteFlap{0%{transform:rotate(-9deg) scale(.22,.9)}50%{transform:rotate(9deg) scale(.3,.8)}}
+  .mascot:is(.chute-open,.chute-fail,.fallen) .m-arcs,.mascot.fallen .m-shadow{display:none;}
+  .mascot:is(.chute-open,.chute-fail) .bubble{margin-bottom:88%;}
   .bot-held body{user-select:none;}
   /* idle: wifi signal pulses, eyes blink */
   .m-arc{opacity:.15;animation:arcPulse 1.8s steps(1) infinite;}
@@ -1777,7 +1784,7 @@
           chat: ['Need Wi-Fi?', '200 OK', 'Nice to see you!', 'Tap me!', 'Throw me!', 'Psst, scroll!'],
           talks: [['Ping!', 'Pong!', 'happy', 'happy'], ['SYN', 'SYN-ACK', 'wink', 'happy'], ['Trust me!', 'Zero trust.', 'wink', 'think'],
             ['Password?', 'Nice try!', 'think', 'angry'], ['High five!', 'Yeah!', 'star', 'star'], ['I like you', 'Aww!', 'love', 'love']],
-          held: ['Waaa!', 'Put me down!', 'I can fly!'],
+          held: ['Waaa!', 'Put me down!', 'I can fly!'], glide: 'Weeee~', landed: 'Nice landing!', oops: 'Uh-oh!', ouch: 'Ouch...', wait: 'Hold on!', help: 'I got you!', thanks: 'Thanks!',
           tag: 'Tag!', sing: 'La la la~', think: 'Hmm...', sneeze: 'Achoo!', lost: 'No signal...', found: 'I am back!', dizzy: 'So dizzy...', angry: 'Hey, enough!'
         },
         id: {
@@ -1786,18 +1793,26 @@
           chat: ['Butuh Wi-Fi?', '200 OK', 'Senang ketemu kamu!', 'Coba tap aku!', 'Lempar aku!', 'Psst, scroll!'],
           talks: [['Ping!', 'Pong!', 'happy', 'happy'], ['SYN', 'SYN-ACK', 'wink', 'happy'], ['Percaya deh!', 'Zero trust.', 'wink', 'think'],
             ['Password?', 'Enak aja!', 'think', 'angry'], ['Tos dulu!', 'Yeay!', 'star', 'star'], ['Suka kamu', 'Aww!', 'love', 'love']],
-          held: ['Waaa!', 'Turunin aku!', 'Aku terbang!'],
+          held: ['Waaa!', 'Turunin aku!', 'Aku terbang!'], glide: 'Wiiii~', landed: 'Mendarat mulus!', oops: 'Eh, kok?!', ouch: 'Aduh...', wait: 'Tunggu!', help: 'Aku bantu!', thanks: 'Makasih!',
           tag: 'Kena!', sing: 'La la la~', think: 'Hmm...', sneeze: 'Hatchii!', lost: 'Sinyal hilang...', found: 'Balik lagi!', dizzy: 'Pusing...', angry: 'Udah dong!'
         }
       };
-      var WALK = 75, DASH = 300, RUN = 150, SCARE = 90, GRAVITY = 1700;
+      var WALK = 135, DASH = 380, RUN = 210, SCARE = 90, GRAVITY = 1700;
       var W = 0, size = 72, zone = '', running = false, last = 0, mouse = null, grab = null, dragged = false;
       var contact = document.getElementById('contact');
+      // parachute: striped pixel canopy, drawn once per mascot
+      var canopy = [[12, 12], [8, 20], [5, 26], [3, 30], [2, 32], [1, 34], [1, 34], [1, 34]].map(function (r, y) {
+        var out = '<rect x="' + r[0] + '" y="' + y + '" width="' + r[1] + '" height="1" fill="#0A0A0A"/>';
+        if (y && y < 7) for (var x = r[0] + 1; x < r[0] + r[1] - 1; x++) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" style="fill:' + (Math.floor((x - 1) / 7) % 2 ? '#FAFAF7' : 'rgb(var(--c-signal))') + '"/>';
+        return out;
+      }).join('');
+      var CHUTE = '<svg class="m-chute" viewBox="0 0 36 22" shape-rendering="crispEdges"><path d="M2 8L16 22M12 8L17 22M24 8L19 22M34 8L20 22" stroke="#8A8A85" fill="none"/>' + canopy + '</svg>';
       var bots = ['.mascot-l', '.mascot-r'].map(function (sel, i) {
         var el = stage.querySelector(sel);
+        el.insertAdjacentHTML('beforeend', CHUTE);
         return { el: el, svg: el.querySelector('svg'), look: el.querySelector('.m-look'), bubble: el.querySelector('.bubble'), text: el.querySelector('.bubble span'),
           x: 0, v: 0, y: 0, vy: 0, spin: 0, spinV: 0, squash: 0, face: i ? -1 : 1, target: 0,
-          mode: 'rest', mood: 'normal', until: 0, talkUntil: 0, moodUntil: 0, braveUntil: 0, taps: 0, tapAt: 0, next: null, meet: null };
+          mode: 'rest', mood: 'normal', until: 0, talkUntil: 0, moodUntil: 0, braveUntil: 0, taps: 0, tapAt: 0, next: null, meet: null, chute: '', shaken: false, hits: 0 };
       });
       function other(b) { return bots[b === bots[0] ? 1 : 0]; }
       function lines() { return SAY[root.lang === 'id' ? 'id' : 'en']; }
@@ -1810,11 +1825,11 @@
         b.text.textContent = text; b.talkUntil = performance.now() + ms;
       }
       function act(b, mode, ms, mood, text) {
-        b.mode = mode; b.until = performance.now() + ms; b.next = null; b.meet = null;
+        b.mode = mode; b.until = performance.now() + ms; b.next = null; b.meet = null; b.chute = '';
         if (mood) feel(b, mood, ms);
         if (text) say(b, text, ms);
       }
-      function busy(b) { return b.mode === 'held' || b.mode === 'thrown'; }
+      function busy(b) { return /held|thrown|fallen|rescue/.test(b.mode); }
       function jump(b, vy, flip) {
         if (calm) return;
         b.vy = vy; b.y = Math.min(b.y, -0.1); b.spin = 0;
@@ -1842,6 +1857,28 @@
           if (!calm) b.face = i ? -1 : 1;
           b.next = { at: now + 100 + i * 750, run: function () { say(b, m.talk[i], 2500 - i * 300, calm ? undefined : !!i); feel(b, m.talk[2 + i], 2500); if (i) jump(b, -260); } };
         });
+      }
+
+      // the parachute failed: lie there until the other one comes running
+      function crash(b, now) {
+        var o = other(b);
+        act(b, 'fallen', 7000, 'dizzy'); say(b, lines().ouch, 1800);
+        b.braveUntil = now + 7000; b.v = 0;
+        if (busy(o)) return;
+        act(o, 'rescue', 7000, 'scared'); say(o, lines().wait, 900);
+        o.braveUntil = now + 7000;
+        var side = o.x < b.x ? -1 : 1;
+        if (b.x + side * size < 0 || b.x + side * size > W - size) side = -side;
+        o.target = b.x + side * size * 0.9;
+      }
+      function helpUp(o, b, now) {
+        var right = o.x > b.x;
+        act(o, 'wave', 2600, 'happy'); say(o, lines().help, 1100, right); o.face = right ? -1 : 1;
+        b.next = { at: now + 1000, run: function () {
+          act(b, 'rest', 2000, 'love'); say(b, lines().thanks, 1700, !right); b.face = right ? 1 : -1;
+          b.braveUntil = performance.now() + 1000; jump(b, -320);
+        } };
+        o.next = { at: now + 1800, run: function () { feel(o, 'star', 1000); jump(o, -280); } };
       }
 
       function measure() {
@@ -1903,7 +1940,7 @@
         if (b.mode === 'held') return;   // the pointer moves it
         if (b.next && now > b.next.at) { var run = b.next.run; b.next = null; run(); }
         var air = b.y < 0 || b.vy !== 0, top = WALK, want = null;
-        if (!air && now > b.braveUntil && scared(b)) {
+        if (!air && b.mode !== 'fallen' && now > b.braveUntil && scared(b)) {
           if (b.mode !== 'flee') { b.mode = 'flee'; b.next = null; say(b, '!', 700); }
           var away = b.x + size / 2 >= mouse.x ? 1 : -1;
           b.target = Math.max(6, Math.min(W - size - 6, b.x + away * 260)); b.until = now + 450;
@@ -1915,7 +1952,12 @@
         else if (b.mode === 'walk') want = b.target;
         else if (b.mode === 'dash') { want = b.target; top = DASH; }
         else if (b.mode === 'meet') { want = b.target; top = Math.max(DASH, Math.abs(want - b.x) * 1.2); }
-        else if (b.mode === 'hop') { want = b.target; top = 130; if (!air) jump(b, -240); }
+        else if (b.mode === 'hop') { want = b.target; top = 200; if (!air) jump(b, -240); }
+        else if (b.mode === 'rescue') {
+          want = b.target; top = DASH * 1.2;
+          if (other(b).mode !== 'fallen') { act(b, 'rest', 500); want = null; }
+          else if (Math.abs(want - b.x) < 6) { helpUp(b, other(b), now); want = null; b.v = 0; }
+        }
         else if (b.mode === 'dance') { if (!air) { b.face = -b.face; jump(b, -170); } }
         else if (b.mode === 'chase') {
           want = other(b).x; top = DASH * 0.92;
@@ -1932,6 +1974,13 @@
         else if (!calm && b.mode === 'rest' && !air && !b.next && now > b.until) decide(b);
 
         if (b.mode === 'thrown') {
+          if (!b.chute && b.vy > 140 && b.y < -170) {   // high enough and falling: pull the cord, one in three fails
+            b.chute = Math.random() < 0.67 ? 'open' : 'fail';
+            say(b, b.chute === 'open' ? lines().glide : lines().oops, 1600);
+            feel(b, b.shaken ? 'dizzy' : b.chute === 'open' ? 'happy' : 'scared', 9000);
+            if (b.chute === 'open') { b.spin = ((b.spin % 360) + 540) % 360 - 180; b.spinV = 0; }
+          }
+          if (b.chute === 'open') { b.v *= 1 - Math.min(1, dt * 1.5); b.spin *= 1 - Math.min(1, dt * 7); }
           b.x += b.v * dt;
           if (b.x < 0 || b.x > W - size) { b.x = Math.max(0, Math.min(W - size, b.x)); b.v *= -0.65; b.spinV *= -1; b.hits++; }
           if (b.y < ceiling()) { b.y = ceiling(); b.vy = Math.abs(b.vy) * 0.5; b.hits++; }
@@ -1945,13 +1994,17 @@
         if (want !== null && Math.abs(b.v) > 12) b.face = b.v > 0 ? 1 : -1;
 
         if (air) {
-          b.vy += GRAVITY * dt; b.y += b.vy * dt; b.spin += b.spinV * dt;
-          if (b.y >= 0 && b.vy > 260 && b.mode === 'thrown') { b.y = -0.1; b.vy *= -0.5; b.v *= 0.7; b.spinV *= 0.6; b.hits++; }
+          b.vy += (b.chute === 'open' ? (150 - b.vy) * 6 : GRAVITY) * dt; b.y += b.vy * dt; b.spin += b.spinV * dt;
+          if (b.y >= 0 && b.vy > 260 && b.mode === 'thrown' && b.chute !== 'fail') { b.y = -0.1; b.vy *= -0.5; b.v *= 0.7; b.spinV *= 0.6; b.hits++; }
           else if (b.y >= 0 && b.vy > 0) {
             if (b.mode === 'thrown') {
-              var hard = b.hits > 2;
-              act(b, 'rest', hard ? 2400 : 1300, hard ? 'dizzy' : 'star', hard ? lines().dizzy : pick(lines().tap));
-              b.braveUntil = now + 1500; b.v = 0;
+              var glided = b.chute === 'open', hard = b.shaken || (!glided && b.hits > 2);
+              if (b.chute === 'fail') crash(b, now);
+              else {
+                act(b, 'rest', hard ? 2400 : 1500, hard ? 'dizzy' : 'star', hard ? lines().dizzy : glided ? lines().landed : pick(lines().tap));
+                b.braveUntil = now + 1500; b.v = 0;
+              }
+              b.shaken = false;
             }
             b.y = 0; b.vy = 0; b.spin = 0; b.spinV = 0; b.squash = 1;
           }
@@ -1964,7 +2017,7 @@
         b.el.style.transform = 'translate(' + (b.x + (cornered ? (Math.floor(now / 50) % 2 ? 1.5 : -1.5) : 0)).toFixed(1) + 'px,' + b.y.toFixed(1) + 'px)';
         // stretch on the way up, squash on landing; spin turns around the middle of the body
         var sq = b.squash ? 0.28 * Math.sin(b.squash * Math.PI) : (air ? -Math.min(0.14, Math.abs(b.vy) / 4500) : 0);
-        var turn = b.spin + (b.mode === 'dance' ? 9 * Math.sin(now / 130) : held ? 7 * Math.sin(now / 90) : 0);
+        var turn = b.spin + (b.mode === 'dance' ? 9 * Math.sin(now / 130) : held ? 7 * Math.sin(now / 90) : b.chute === 'open' ? 9 * Math.sin(now / 320) : b.mode === 'fallen' ? 90 : 0);
         b.svg.style.transform = 'scale(' + (b.face * (1 + sq)).toFixed(3) + ',' + (1 - sq).toFixed(3) + ') translateY(-50%) rotate(' + turn.toFixed(1) + 'deg) translateY(50%)';
         var gaze = mouse ? mouse.x - (b.x + size / 2) : 0;
         b.look.style.transform = Math.abs(gaze) > 40 ? 'translateX(' + (Math.sign(gaze) * b.face) + 'px)' : '';
@@ -1972,6 +2025,7 @@
         var c = b.el.classList;
         c.toggle('walking', moving); c.toggle('running', moving && (held || Math.abs(b.v) > 140)); c.toggle('airborne', air);
         c.toggle('waving', b.mode === 'wave' || b.mode === 'dance' || held); c.toggle('talking', now < b.talkUntil);
+        c.toggle('fallen', b.mode === 'fallen'); c.toggle('chute-open', b.chute === 'open'); c.toggle('chute-fail', b.chute === 'fail');
       }
 
       function frame(now) {
@@ -2005,8 +2059,9 @@
         if (!grab) return;
         var b = grab.b, g = grab, still = performance.now() - g.t > 90; grab = null;   // held still before letting go: just drop it
         root.classList.remove('bot-held');
+        b.moodUntil = 0;
         if (!dragged) { act(b, 'rest', 700); if (g.touch) poke(b); return; }   // touch sends no click after preventDefault
-        act(b, 'thrown', 9000, 'scared');
+        act(b, 'thrown', 9000, b.shaken ? 'dizzy' : 'scared');
         b.v = still ? 0 : Math.max(-1700, Math.min(1700, g.vx));
         b.vy = still ? 0 : Math.max(-1700, Math.min(1700, g.vy));
         b.y = Math.min(b.y, -0.1); b.spin = 0; b.spinV = b.v * 0.6; b.hits = 0;
@@ -2020,8 +2075,8 @@
         if (e.target.closest && e.target.closest(e.pointerType === 'mouse' ? 'input,textarea,select' : 'a,button,label,input,textarea,select')) return;
         var b = under(e);
         if (!b) return;
-        grab = { b: b, id: e.pointerId, touch: e.pointerType !== 'mouse', x0: e.clientX, y0: e.clientY, dx: b.x - e.clientX, dy: b.y - e.clientY, px: e.clientX, py: e.clientY, vx: 0, vy: 0, t: performance.now() };
-        b.mode = 'held'; b.next = null; b.meet = null; b.v = 0; b.vy = 0; b.spin = 0; b.spinV = 0;
+        grab = { b: b, id: e.pointerId, touch: e.pointerType !== 'mouse', x0: e.clientX, y0: e.clientY, dx: b.x - e.clientX, dy: b.y - e.clientY, px: e.clientX, py: e.clientY, vx: 0, vy: 0, t: performance.now(), shakes: [], turn: [{ p: e.clientX, d: 1 }, { p: e.clientY, d: 1 }] };
+        b.mode = 'held'; b.chute = ''; b.shaken = false; b.next = null; b.meet = null; b.v = 0; b.vy = 0; b.spin = 0; b.spinV = 0;
         wake();
       });
       document.addEventListener('touchstart', function (e) { if (grab && grab.touch) e.preventDefault(); }, { passive: false });   // dragging a mascot must not scroll
@@ -2037,7 +2092,15 @@
             g.vx += ((e.clientX - g.px) / dt - g.vx) * 0.5; g.vy += ((e.clientY - g.py) / dt - g.vy) * 0.5;
             b.x = Math.max(0, Math.min(W - size, e.clientX + g.dx)); b.y = Math.max(ceiling(), Math.min(0, e.clientY + g.dy));
             b.bubble.className = 'bubble ' + (b.x + size / 2 < W / 2 ? 'bubble-r' : 'bubble-l');
-            feel(b, 'scared', 400);
+            // shaking = five changes of direction, each over 30px, within 1.2s
+            [e.clientX, e.clientY].forEach(function (c, i) {
+              var t = g.turn[i];
+              if ((c - t.p) * t.d > 0) t.p = c;
+              else if (Math.abs(c - t.p) > 30) { t.d *= -1; t.p = c; g.shakes.push(now); }
+            });
+            g.shakes = g.shakes.filter(function (t) { return now - t < 1200; });
+            if (g.shakes.length >= 5 && !b.shaken) { b.shaken = true; say(b, lines().dizzy, 1800); }
+            feel(b, b.shaken ? 'dizzy' : 'scared', 60000);
           }
           g.px = e.clientX; g.py = e.clientY; g.t = now;
         }

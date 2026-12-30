@@ -80,6 +80,7 @@ card hover lift, live clock. Everything is disabled under `prefers-reduced-motio
 
 **Mascots:** two pixel routers roam the bottom edge of every section and pick random things to do (walk, dash, hop, dance, sleep, chat, chase).
 They meet to say "Let's connect!" at Contact and at the very end. The mouse scares them off; a tap makes them jump (4 quick taps: dizzy, 7: angry); drag and let go to throw them.
+Shaking one makes it dizzy. High throws end under a parachute; one in three fails, and the other mascot runs over to help.
 Faces: normal, happy, scared, sleep, dizzy, love, star, wink, angry, sad, think. Lines and activities live in the mascots block of `index.html`.
 Under `prefers-reduced-motion` they only change face and speak.
 
