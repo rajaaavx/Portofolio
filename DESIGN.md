@@ -78,6 +78,10 @@ Light-mode signal is darkened to `#15803D` so green text keeps ≥ 4.5:1 contras
 Vanilla IntersectionObserver + CSS only: reveal-on-scroll, hero name line rise, timeline line draw,
 card hover lift, live clock. Everything is disabled under `prefers-reduced-motion`.
 
+**Mascots:** two pixel routers follow the scroll, greet each other at the footer, then roam there.
+The mouse scares them off; a tap makes them jump (four quick taps: dizzy). Faces: normal, happy, scared, sleep, dizzy.
+Under `prefers-reduced-motion` they only change face and speak.
+
 ## Accessibility
 
 - Focus ring: 2px signal, 3px offset, on every interactive element.
