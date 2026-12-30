@@ -583,6 +583,7 @@
     .sec-idx,.sec-head p,.certs p.max-w-md,.hero-cmd{display:none;}   /* they repeat the heading, or decorate it */
     .status-strip .cell:nth-child(even){display:none;}                 /* status and city stay; campus and date go */
     .status-strip .cell:nth-child(n){border-bottom:0;}
+    .status-strip{margin-bottom:68px;}                                  /* the mascots walk underneath it */
     .status-strip .cell:nth-child(3){border-right:0;}
     /* + / − in the corner; the whole closed entry is the target */
     .fold-btn{display:grid;place-items:center;width:44px;height:44px;color:inherit;}
@@ -2007,7 +2008,7 @@
           var nearMouse = mouse && window.innerHeight - mouse.y < SCARE + size && Math.abs(mouse.x - (x + size / 2)) < SCARE + 30;
           if (!nearMouse && Math.abs(x - other(b).x) > size * 1.1 && Math.abs(x - b.x) > size) return x;
         }
-        return b.x;
+        return mouse || W - lo > size * 5 ? b.x : x;   // too narrow to keep apart (short phones): pass each other instead of freezing
       }
 
       // [weight, what to do, 'talk' = opens a bubble, 'pair' = needs the other one too]
