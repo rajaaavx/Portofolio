@@ -82,27 +82,34 @@
   @keyframes livePulse{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.4);opacity:0}}
   .hero{min-height:calc(100svh - 64px);}
   @media (min-width:768px){.hero{min-height:calc(100svh - 72px);}}
-  .hero-name{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;color:rgb(var(--c-on-surface));font-size:21.5vw;margin-left:-.04em;}
+  .hero-name{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;color:rgb(var(--c-on-surface));font-size:21.5vw;margin-left:-.04em;text-shadow:0 .05em 0 rgb(var(--c-outline-variant)),0 .11em .1em rgb(var(--c-on-surface)/.2);}
   /* the name always runs edge to edge: three lines on phones, two on tablets, one from 1024px */
   @media (min-width:640px){.hero-name{font-size:13vw;}}
   @media (min-width:1024px){.hero-name{display:flex;gap:.2em;white-space:nowrap;font-size:8.35vw;}}
+  .hero-name .g-txt{white-space:nowrap;}
   .hero-col{width:100%;max-width:1280px;margin-inline:auto;padding-inline:24px;}
   @media (min-width:768px){.hero-col{padding-inline:48px;}}
   /* first screen: focus cards fall onto the name and can be picked up and thrown (without JS they simply sit above it) */
   .hero-main::before{content:"";flex:1;}                       /* spare height: one part above the cards, two below the text */
-  .hero-foot{flex:2 0 auto;align-content:end;}
+  #site-header .btn-outline{height:40px;border-width:1.5px;box-shadow:none;}
+  .hero-foot{flex:2 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;}
+  .hero-role{font-size:15px;line-height:1.5;color:rgb(var(--c-outline));text-wrap:balance;}
+  .hero-foot :is(.btn-ink,.btn-outline){height:52px;padding:0 16px;letter-spacing:.04em;white-space:nowrap;}
+  @media (max-width:639px){.hero-foot :is(.btn-ink,.btn-outline){padding:0 12px;font-size:min(12px,3.2vw);}.hero-foot .btn-outline svg:last-child{display:none;}}   /* both buttons fit on one row */
+  @media (min-width:768px){.hero-role{font-size:17px;}.hero-foot :is(.btn-ink,.btn-outline){height:58px;padding:0 28px;font-size:14px;letter-spacing:.08em;}}
   .hero-stage{position:relative;margin-inline:max(20px,2vw);}
   .hero-pills{z-index:2;display:flex;flex-wrap:wrap;gap:10px 12px;margin-bottom:16px;}
   .motion-ok .hero-stage:not(.is-still){padding-top:170px;}
   .motion-ok .hero-stage:not(.is-still) .hero-pills{position:absolute;inset:0 0 auto 0;margin:0;pointer-events:none;}
   .hero-pills .pill{height:40px;padding:0 16px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;white-space:nowrap;}
+  .hero-pills .pill:not(:hover,.is-held){background:rgb(var(--c-surface));color:rgb(var(--c-outline));border-color:rgb(var(--c-outline)/.55);box-shadow:2px 2px 0 0 rgb(var(--c-outline-variant));}   /* quiet until touched: the name and the two buttons come first */
   .hero-pills .pill-dot{width:52px;height:52px;padding:0;justify-content:center;}
   .hero-pills .pill-dot svg{width:45%;height:45%;}
   .is-live .pill{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform;transition:background-color .2s ease,color .2s ease;}
   .is-live .is-held{z-index:3;}
   @media (min-width:768px){
     .motion-ok .hero-stage:not(.is-still){padding-top:140px;}
-    .hero-pills .pill{height:52px;padding:0 24px;font-size:17px;border-width:2px;}
+    .hero-pills .pill{height:52px;padding:0 24px;font-size:17px;}
     .hero-pills .pill-dot{width:68px;height:68px;padding:0;}
   }
   @media (min-width:1280px) and (min-height:760px){
@@ -122,20 +129,18 @@
   .btn-outline{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:9999px;border:2px solid rgb(var(--c-on-surface));background:rgb(var(--c-surface));color:rgb(var(--c-on-surface));font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;box-shadow:3px 3px 0 0 rgb(var(--shadow-ink));transition:transform .15s ease,box-shadow .15s ease;}
   .btn-outline:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 0 rgb(var(--shadow-ink));}
   .btn-outline:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 rgb(var(--shadow-ink));}
-  .hero .btn-ink{height:44px;}
-  .status-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:2px solid rgb(var(--c-on-surface));background:rgb(var(--c-surface));}
-  .status-strip .cell{display:flex;align-items:center;gap:8px;min-height:56px;padding:12px 16px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--c-on-surface));}
-  .status-strip .cell:nth-child(odd){border-right:2px solid rgb(var(--c-on-surface));}
-  .status-strip .cell:nth-child(-n+2){border-bottom:2px solid rgb(var(--c-on-surface));}
+  /* quiet facts bar; --k (1 to 0, set while scrolling) draws it in towards the centre */
+  .status-strip{--line:1.5px solid rgb(var(--c-outline)/.45);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:calc(min(100% - 48px,1184px)*var(--k,1));margin:0 auto 20px;border:var(--line);border-radius:18px;overflow:hidden;}
+  .status-strip .cell{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:10px 8px;overflow:hidden;opacity:calc(1 - (1 - var(--k,1))*3);white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgb(var(--c-outline));}
+  @media (max-width:639px){.status-strip .cell{padding:10px 2px;font-size:min(10px,2.55vw);letter-spacing:0;}.status-strip svg{display:none;}}
+  @media (min-width:1024px) and (max-width:1279px){.status-strip .cell{letter-spacing:0;}}
+  .status-strip .cell:nth-child(odd){border-right:var(--line);}
+  .status-strip .cell:nth-child(-n+2){border-bottom:var(--line);}
   @media (min-width:1024px){
-    .status-strip{grid-template-columns:auto 1fr 1fr auto;}
-    .status-strip .cell{padding:14px 20px;min-height:64px;}
-    .status-strip .cell:first-child{padding-left:96px;}      /* room for the mascots standing in the corners */
-    .status-strip .cell:last-child{padding-right:96px;}
+    .status-strip{grid-template-columns:repeat(4,minmax(0,1fr));width:calc(min(100% - 208px,1184px)*var(--k,1));}   /* 208px: the mascots stand in the corners */
     .status-strip .cell:nth-child(-n+2){border-bottom:0;}
-    .status-strip .cell:not(:last-child){border-right:2px solid rgb(var(--c-on-surface));}
+    .status-strip .cell:not(:last-child){border-right:var(--line);}
   }
-  @media (min-width:1280px){.status-strip .cell{font-size:12px;}}
   /* ===== Stage 4: section heads + About bento ===== */
   .sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;}
   @media (min-width:768px){.sec-head{margin-bottom:56px;}}
@@ -607,7 +612,7 @@
         <svg class="w-[18px] h-[18px] dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="w-[18px] h-[18px] hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a class="hidden lg:inline-flex btn-ink" href="assets/Andreas%20Tri%20Dewa%20Putra%20-%20Internship%20CV.pdf" rel="noopener noreferrer" target="_blank">
+      <a class="hidden lg:inline-flex btn-outline" href="assets/Andreas%20Tri%20Dewa%20Putra%20-%20Internship%20CV.pdf" rel="noopener noreferrer" target="_blank">
         <span data-i18n="nav.resume">Resume</span>
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
@@ -644,10 +649,10 @@
   <div class="hero-main flex-1 flex flex-col gap-6 md:gap-[clamp(20px,3.6svh,40px)] pb-8 md:pb-[clamp(24px,4svh,44px)]">
     <div class="hero-stage">
     <ul class="hero-pills" aria-label="Focus areas" data-i18n-aria="aria.focus">
-      <li class="pill pill-ink pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></li>
+      <li class="pill pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></li>
       <li class="pill" style="--r:2deg">Cloud Infrastructure</li>
       <li class="pill pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg></li>
-      <li class="pill pill-ink" style="--r:-1.5deg">Cybersecurity</li>
+      <li class="pill" style="--r:-1.5deg">Cybersecurity</li>
       <li class="pill pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></li>
       <li class="pill" style="--r:-3deg">DevOps</li>
       <li class="pill" style="--r:1.5deg">Azure</li>
@@ -661,11 +666,9 @@
 
     <p class="hero-cmd hero-col" aria-hidden="true"><span><span><b>$ whoami</b> andreas_tri_dewa_putra · cs_student(network_technology) · binus_university · west_jakarta </span><span class="hidden md:inline"><b>$ ls ~/projects</b> cloud-native-app-aks · sentinelops-home-soc-lab · securechat · campus-network-binus-syahdan · network-health-checker </span><span><b>$ cat stack.txt</b> azure · cisco · docker · linux · go · python </span><span><b>$ echo $STATUS</b> open_to_internship(cloud, cybersecurity)</span></span></p>
 
-    <div class="hero-col hero-foot grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-      <div class="lg:col-span-7 flex flex-col gap-3">
-        <p class="font-display font-semibold text-[19px] md:text-[22px] leading-snug tracking-[-0.01em] text-on-surface" data-i18n="hero.role">Computer Science Student at BINUS University specializing in Network Technology</p>
-      </div>
-      <div class="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
+    <div class="hero-col hero-foot">
+      <p class="hero-role" data-i18n="hero.role">Computer Science Student at BINUS University specializing in Network Technology</p>
+      <div class="flex flex-wrap justify-center gap-3 md:gap-4">
         <a class="btn-ink" href="assets/Andreas%20Tri%20Dewa%20Putra%20-%20Internship%20CV.pdf" rel="noopener noreferrer" target="_blank">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
           <span data-i18n="hero.cv">View My CV</span>
@@ -1843,6 +1846,21 @@
       document.addEventListener('mousedown', function () { ring.classList.add('down'); });
       document.addEventListener('mouseup', function () { ring.classList.remove('down'); });
       document.documentElement.addEventListener('mouseleave', function () { ring.classList.remove('on'); });
+    })();
+
+    /* --- facts bar: closes in on the centre and fades while About scrolls in --- */
+    (function () {
+      var bar = document.querySelector('.status-strip'), queued = false;
+      if (!root.classList.contains('motion-ok')) return;
+      function draw() {
+        queued = false;
+        var b = bar.getBoundingClientRect(), vh = window.innerHeight, from = Math.min(vh * .9, b.top + window.scrollY);
+        var p = Math.max(0, Math.min(1, (from - b.top) / (vh * .4)));
+        bar.style.setProperty('--k', (1 - .9 * p * p).toFixed(4));
+        bar.style.opacity = p ? Math.min(1, (1 - p) * 1.8).toFixed(3) : '';
+      }
+      window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+      draw();
     })();
 
     /* --- torch: the pointer lights up the terminal text on the first screen --- */
