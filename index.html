@@ -2065,7 +2065,7 @@
           engine.gravity.y = 1.5;
           stage.classList.add('is-live');
           var bodies = cards.map(function (el) {
-            var w = el.offsetWidth, h = el.offsetHeight, o = { restitution: .42, friction: .3, frictionAir: .012 };
+            var w = el.offsetWidth, h = el.offsetHeight, o = { restitution: .5, friction: .6, frictionStatic: 1.2, frictionAir: .01 };
             var b = w === h ? M.Bodies.circle(0, 0, w / 2, o) : M.Bodies.rectangle(0, 0, w, h, Object.assign(o, { chamfer: { radius: h / 2 - 1 } }));
             b.w = w; b.h = h; b.over = false; b.seen = { x: 0, y: 0, a: 0 };
             return b;
@@ -2086,10 +2086,12 @@
             wall(-400, -6000, 0, base); wall(W, -6000, W + 400, base);
             M.Composite.add(engine.world, fixed);
           }
-          function toss(b, i) {
-            M.Body.setPosition(b, { x: Math.max(b.w / 2, Math.min(W - b.w / 2, W * (i + .5) / bodies.length)), y: -sky - 60 - Math.random() * 60 - i % 3 * 90 });
-            M.Body.setAngle(b, (Math.random() - .5) * .9);
-            M.Body.setVelocity(b, { x: 0, y: 0 }); M.Body.setAngularVelocity(b, (Math.random() - .5) * .06);
+          function toss(b, i) {                                   // thrown in from both sides so they crash into each other over the name
+            var side = i % 2 ? 1 : -1, reach = Math.min(W * .3, 460), x = W / 2 + side * reach * (.75 + Math.random() * .4);
+            M.Body.setPosition(b, { x: Math.max(b.w / 2, Math.min(W - b.w / 2, x)), y: -sky - 60 - Math.random() * 40 - (i >> 1) * 110 });
+            M.Body.setAngle(b, (Math.random() - .5) * 2.6);
+            M.Body.setVelocity(b, { x: -side * reach / (30 + Math.random() * 14), y: 4 + Math.random() * 4 });
+            M.Body.setAngularVelocity(b, (Math.random() - .5) * .3);
           }
           function frame(now) {
             acc += Math.min(50, now - last); last = now;
