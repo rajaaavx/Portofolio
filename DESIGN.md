@@ -65,7 +65,7 @@ Light-mode signal is darkened to `#15803D` so green text keeps ≥ 4.5:1 contras
 
 ## Components (planned)
 
-- **Nav** — fixed, paper/95 + blur, 1px bottom hairline; logo, anchors, EN/ID + theme toggles, CV button; mobile menu.
+- **Nav** — one solid paper bar (no blur), 2px ink border, 16px radius; hidden until the hero name has scrolled away. Name, anchors in Space Grotesk sentence case, a reading-position line under the anchors, EN/ID + theme, ink CV cell; mobile menu.
 - **Pill** — mono label, rounded-full, 1.5px ink border, `shadow-hard-sm`.
 - **Button** — solid ink or outline; mono uppercase label; hard shadow.
 - **Bento card** — 2px ink border, radius xl, `shadow-hard`; About grid: bio, photo, education (big GPA), stack, focus.
