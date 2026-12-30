@@ -72,6 +72,7 @@ Light-mode signal is darkened to `#15803D` so green text keeps ≥ 4.5:1 contras
 - **Status strip** — row of bordered cells: live dot + "Open to internship", BINUS · Network Technology, North Jakarta, ID, today's date.
 - **Project row** — category pill, huge title, description, spec row (type · domain · repo), tech chips; terminal-style panel instead of screenshots.
 - **Timeline** — center line (left line on mobile), outlined year numerals, alternating cards.
+- **Phones (< 768px)** — photo and education share a row; projects and Journey entries show a summary with a Details button; Journey entries have no box; certificates swipe sideways.
 
 ## Motion
 

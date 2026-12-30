@@ -575,6 +575,84 @@
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
   }
+  /* ===== Phones: the same content in a shorter page. Projects and Journey fold, certificates swipe sideways ===== */
+  .fold-btn{display:none;}
+  @media (max-width:767.98px){
+    #about,#projects,#experience,#contact{padding-top:56px;padding-bottom:56px;}
+    .sec-head{margin-bottom:28px;}
+    #contact .grid{gap:36px;}
+    #contact .grid>div{gap:32px;}
+    .contact-form{gap:18px;padding:20px 16px;}
+    .field textarea{min-height:110px;}
+    /* About: photo and education share a row */
+    .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .bento-bio,.bento-stack,.bento-focus{grid-column:span 2;}
+    .bento .card-brut{padding:18px;gap:14px;border-radius:16px;}
+    .bento .bento-photo{padding:0;aspect-ratio:auto;min-height:250px;}
+    .bento-bio>.chip-mono,.photo-cta,.bento-edu .icon-tile,.bento-edu .edu-rows>div:last-child{display:none;}   /* status is already in the hero strip */
+    .bento-bio h3{font-size:26px;}
+    .bento-bio p{font-size:15px;line-height:1.55;}
+    .photo-bar{left:8px;right:8px;bottom:8px;padding:9px 12px;border-radius:10px;}
+    .bento-edu h3{font-size:18px;}
+    .bento-edu .edu-rows{font-size:11px;justify-content:flex-start;}
+    .edu-rows>div{flex-direction:column;gap:1px;}
+    .edu-rows dd{text-align:left;}
+    #gpa-num{font-size:40px;}
+    .bento-edu>div:last-child{flex-wrap:wrap;gap:6px;padding-top:12px;}
+    .bento-stack>div:first-of-type{padding-bottom:12px;}
+    .bento-stack .icon-tile{display:none;}
+    .bento-stack .stack-groups{gap:14px;}
+    .bento-stack .stack-label{margin-bottom:7px;}
+    .bento-stack .stack-list{gap:6px;}
+    .bento-stack .tech{padding:4px 9px;}
+    .bento-stack .tech svg{display:none;}
+    .bento-focus{padding:18px;gap:14px;border-radius:16px;}
+    .bento-focus h3{font-size:24px;}
+    .bento-focus p{font-size:15px;line-height:1.45;}
+    .focus-list{gap:0;}
+    .focus-link{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 14px;padding:12px 0;border:0;border-top:1.5px solid rgb(250 250 247/.25);border-radius:0;}
+    .focus-link svg{grid-row:1/span 2;margin-top:2px;}
+    .focus-link:hover{background:none;color:inherit;}
+    /* folded: title, a short summary and the buttons; the rest opens underneath */
+    .fold-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px;border:2px solid rgb(var(--c-on-surface));border-radius:9999px;background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+    .fold-btn::after{content:"+";font-size:16px;line-height:1;}
+    .fold-btn[aria-expanded="true"]::after{content:"\2212";}
+    .fold-btn>:last-child,.fold-btn[aria-expanded="true"]>:first-child{display:none;}
+    .fold-btn[aria-expanded="true"]>:last-child{display:inline;}
+    .fold:not(.fold-open) :is(.work-bullets,.work-spec,.work-visual,.stack-list,.cert-link),.fold:not(.fold-open)>.work-visual{display:none;}
+    .fold:not(.fold-open) .fold-sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
+    .fold :is(.work-bullets,.work-spec,.stack-list,.cert-link){order:1;}
+    .work{gap:20px;padding:24px 0;}
+    .work-text{gap:12px;}
+    .work-title{font-size:26px;line-height:1;}
+    .work .fold-sum,.sec-head p,.certs p.max-w-md{font-size:15px;line-height:1.5;}
+    .work .btn-outline{padding:0 14px;font-size:11px;letter-spacing:.04em;white-space:nowrap;}
+    .work .btn-outline svg:last-child{display:none;}
+    .work .fold-row{gap:8px;padding-top:4px;}
+    .term{box-shadow:4px 4px 0 0 rgb(var(--shadow-ink));}
+    .term-body{padding:16px;font-size:12px;line-height:1.7;}
+    .timeline{gap:28px;padding-left:30px;}
+    .tl-node{left:-30px;}
+    .tl-item{gap:12px;}
+    .tl-num{font-size:44px;}
+    .folder{--fw:64px;--sx:-34px;margin-left:auto;margin-right:20px;}   /* --sx: the photos fan out to the left, clear of the screen edge */
+    .folder-name{display:none;}
+    .tl-card,.tl-card:hover{padding:0;gap:10px;border:0;border-radius:0;background:none;box-shadow:none;transform:none;}   /* no boxes: entries hang on the line, so it stops reading as a stack of cards */
+    .tl-role{font-size:19px;}
+    .tl-card .fold-sum{font-size:15px;line-height:1.5;}
+    .fold:not(.fold-open) .fold-sum.is-short{-webkit-line-clamp:2;}
+    .tl-card .fold-btn{align-self:flex-start;background:none;color:inherit;border-width:1.5px;}
+    .tl-item:has(.folder) .tl-year{margin-bottom:-14px;}
+    /* certificates: one row, the next card peeks in */
+    .certs{margin-top:48px;padding-top:40px;}
+    .certs>div:first-child{margin-bottom:20px;gap:12px;}
+    .cert-grid{display:flex;gap:14px;margin:0 -24px;padding:2px 24px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;overscroll-behavior-x:contain;scrollbar-width:none;}
+    .cert-grid::-webkit-scrollbar{display:none;}
+    .cert-card{flex:0 0 82%;scroll-snap-align:start;padding:18px;gap:14px;border-radius:16px;box-shadow:4px 4px 0 0 rgb(var(--shadow-ink));}
+    .cert-card>div:first-child{flex-direction:column;align-items:flex-start;gap:8px;}
+    .cert-card .tl-period{text-align:left;}
+    .cert-action{min-height:44px;}
+  }
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script id="tailwind-config">
@@ -1342,7 +1420,7 @@
         'focus.text': "Three parts of DevSecOps, each with something I've built.", 'focus.ops': "A Go + React app on Kubernetes, provisioned with Terraform", 'focus.sec': "A home SOC lab with Wazuh and Suricata", 'focus.cloud': "An Azure network with a database closed to the public", 'focus.infra': "Cloud Infrastructure",
         'works.idx': 'Work', 'works.title': 'Selected<br>Works',
         'works.sub': 'Hands-on builds in cloud infrastructure, network security and campus networking, with numbers from real tests.',
-        'works.domain': 'Domain', 'works.context': 'Context', 'works.source': 'Source', 'works.repo': 'View Repository',
+        'works.domain': 'Domain', 'works.context': 'Context', 'works.source': 'Source', 'works.repo': 'View Repository', 'fold.more': 'Details', 'fold.less': 'Show less',
         'ctx.lab': 'Academic lab', 'ctx.course': 'Coursework', 'ctx.labex': 'Lab exercises',
         'ctx.team6': '6-person team', 'ctx.solo': 'Solo project', 'ctx.public': 'Public repo',
         'p1.desc': 'Provisioned 15 Azure resources with Terraform: a VNet with separate AKS and database subnets, a 2-node AKS cluster spread across availability zones, a container registry and MySQL.',
@@ -1427,7 +1505,7 @@
         'focus.text': "Tiga bagian DevSecOps, masing-masing dengan project yang sudah saya bangun.", 'focus.ops': "Aplikasi Go + React di Kubernetes, disiapkan dengan Terraform", 'focus.sec': "Lab SOC rumahan dengan Wazuh dan Suricata", 'focus.cloud': "Jaringan Azure dengan database yang tertutup dari publik", 'focus.infra': "Infrastruktur Cloud",
         'works.idx': 'Proyek', 'works.title': 'Karya<br>Pilihan',
         'works.sub': 'Proyek nyata di bidang cloud infrastructure, keamanan jaringan, dan jaringan kampus, dengan angka dari pengujian sungguhan.',
-        'works.domain': 'Bidang', 'works.context': 'Konteks', 'works.source': 'Sumber', 'works.repo': 'Lihat Repositori',
+        'works.domain': 'Bidang', 'works.context': 'Konteks', 'works.source': 'Sumber', 'works.repo': 'Lihat Repositori', 'fold.more': 'Detail', 'fold.less': 'Tutup',
         'ctx.lab': 'Praktikum akademik', 'ctx.course': 'Tugas kuliah', 'ctx.labex': 'Latihan lab',
         'ctx.team6': 'Tim 6 orang', 'ctx.solo': 'Proyek solo', 'ctx.public': 'Repo publik',
         'p1.desc': 'Membangun 15 resource Azure dengan Terraform: VNet dengan subnet AKS dan subnet database terpisah, cluster AKS 2 node yang tersebar di beberapa availability zone, container registry, dan MySQL.',
@@ -2599,6 +2677,30 @@
       });
       view.addEventListener('click', function (e) { if (e.target === view) view.close(); });
     })();
+
+    /* --- phones: projects and Journey entries fold; built here so everything stays open without JS --- */
+    document.querySelectorAll('.work, .tl-item:has(.folder) .tl-card').forEach(function (box) {
+      var work = box.classList.contains('work'), text = work ? box.querySelector('.work-text') : box, title = box.querySelector('h3');
+      var row = text.lastElementChild.querySelector('.btn-outline') ? text.lastElementChild : text, btn = document.createElement('button');
+      if (work && row === text) { row = text.appendChild(document.createElement('div')); row.className = 'md:hidden'; }   // the project without a repository link
+      if (work) row.classList.add('fold-row', 'flex', 'flex-wrap');
+      var sum = (work ? title : title.parentElement).nextElementSibling;
+      sum.classList.add('fold-sum'); if (!work) sum.classList.add('is-short');
+      box.classList.add('fold');
+      btn.type = 'button'; btn.className = 'fold-btn';
+      btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-describedby', title.id);
+      btn.innerHTML = '<span data-i18n="fold.more"></span><span data-i18n="fold.less"></span>';
+      btn.addEventListener('click', function () { setFold(box, !box.classList.contains('fold-open')); });
+      row.insertBefore(btn, work ? row.firstChild : null);
+    });
+    function setFold(box, open) {
+      box.classList.toggle('fold-open', open);
+      box.querySelector('.fold-btn').setAttribute('aria-expanded', open);
+      window.dispatchEvent(new Event('scroll'));   // the timeline follows its new length
+    }
+    document.querySelectorAll('.focus-link').forEach(function (a) {
+      a.addEventListener('click', function () { setFold(document.querySelector(a.getAttribute('href')).closest('.fold'), true); });
+    });
 
     /* --- motion: scroll reveal + timeline draw (skipped under reduced motion) --- */
     if (root.classList.contains('motion-ok') && 'IntersectionObserver' in window) {
