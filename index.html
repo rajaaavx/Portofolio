@@ -223,7 +223,7 @@
     background-image:linear-gradient(rgb(var(--c-on-surface)/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--c-on-surface)/.06) 1px,transparent 1px);
     background-size:40px 40px;background-position:center top;
     -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 45%,transparent 100%);}
-  .journey{isolation:isolate;}
+  .journey{isolation:isolate;overflow-x:clip;}
   #journey-title span{--b:rgb(var(--c-on-surface)/.13);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone;   /* shadow bar with round ends behind each line */
     background:radial-gradient(circle at 100% 50%,var(--b) calc(.1em - .5px),transparent .1em) 0 .88em/.1em .2em no-repeat,radial-gradient(circle at 0 50%,var(--b) calc(.1em - .5px),transparent .1em) 100% .88em/.1em .2em no-repeat,linear-gradient(var(--b),var(--b)) 50% .88em/calc(100% - .2em) .2em no-repeat;}
   #journey-title + p{font-weight:500;text-wrap:balance;}
