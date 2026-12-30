@@ -178,14 +178,15 @@
   @media (min-width:1200px){
     .bento{grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;}
     .bento-bio{grid-column:span 8;}
-    .bento-photo{grid-column:span 4;}
+    .bento-photo{grid-column:span 4;min-height:460px;}
     .bento-edu{grid-column:span 4;}
     .bento-stack{grid-column:span 8;}
     .bento-focus{grid-column:span 12;}
   }
   .chip-mono{display:inline-flex;padding:5px 10px;border:1.5px solid rgb(var(--c-on-surface));border-radius:9999px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;color:rgb(var(--c-on-surface));}
   .chip-ink{display:inline-flex;padding:5px 12px;border-radius:9999px;background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;white-space:nowrap;}
-  .bento-photo{padding:0;overflow:hidden;aspect-ratio:4/5;gap:0;margin:0;}
+  .bento-photo{padding:0;overflow:hidden;gap:0;margin:0;}
+  @media (max-width:1199.98px){.bento-photo{aspect-ratio:4/5;}}
   .photo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.92) contrast(1.03);transition:transform .6s ease;}
   @media (hover:hover){.bento-photo:hover .photo-img{transform:scale(1.03);}}
   .photo-bar{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:14px;background:rgba(10,10,10,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid rgba(250,250,247,.18);}
@@ -710,9 +711,10 @@
     <article class="card-brut bento-bio">
       <span class="chip-mono self-start">README.md</span>
       <h3 class="font-display font-bold uppercase text-[28px] md:text-[40px] leading-[1] tracking-[-0.04em] text-on-surface" data-i18n="about.hello">Hi, I'm Andreas Tri Dewa Putra.</h3>
-      <div class="flex flex-col gap-4 text-[17px] md:text-[20px] leading-[1.6] text-on-surface-variant max-w-2xl">
-        <p data-i18n="hero.bio">Computer Science student (Network Technology) at BINUS University. I'm working toward DevSecOps and looking for a cloud or security internship to get there.</p>
-        <p data-i18n="about.proof">I test what I build. In my home SOC lab I ran 4 attack scenarios against my own server, found 5 detection gaps and closed 3 of them.</p>
+      <div class="flex flex-col gap-4 text-[16px] md:text-[17px] leading-[1.6] text-on-surface-variant max-w-2xl">
+        <p data-i18n="hero.bio">I'm a Computer Science student at BINUS University, specializing in Network Technology. I like building things from the network up: a campus network, an encrypted chat server in Go, an app on Azure. Then I work on making them secure.</p>
+        <p data-i18n="about.people">I also enjoy working with people. I led five volunteers teaching math to kindergarten students, and at a campus event for about 2,900 students I did IT support, explaining technical steps in plain language.</p>
+        <p data-i18n="about.next">Next, I want to grow into DevSecOps, starting with a cloud or security internship.</p>
       </div>
       <div class="flex flex-wrap gap-3 pt-2 mt-auto">
         <a class="btn-ink" href="assets/Andreas%20Tri%20Dewa%20Putra%20-%20Internship%20CV.pdf" rel="noopener noreferrer" target="_blank">Resume</a>
@@ -725,7 +727,6 @@
       <figcaption class="photo-bar">
         <span class="flex flex-col leading-tight">
           <span class="font-display font-bold text-[16px] text-paper">@rajaaavx</span>
-          <span class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-paper/70" data-i18n="about.place">West Jakarta</span>
         </span>
         <a class="photo-cta" href="#contact" data-i18n="about.hire">Contact</a>
       </figcaption>
@@ -1311,13 +1312,13 @@
         'nav.menuOpen': 'Open menu', 'nav.menuClose': 'Close menu',
         'nav.themeToDark': 'Switch to dark theme', 'nav.themeToLight': 'Switch to light theme',
         'hero.role': 'Computer Science Student at BINUS University specializing in Network Technology',
-        'hero.bio': "Computer Science student (Network Technology) at BINUS University. I'm working toward DevSecOps and looking for a cloud or security internship to get there.",
+        'hero.bio': "I'm a Computer Science student at BINUS University, specializing in Network Technology. I like building things from the network up: a campus network, an encrypted chat server in Go, an app on Azure. Then I work on making them secure.",
         'hero.cv': 'View My CV', 'hero.github': 'GitHub Profile',
         'strip.statusLabel': 'Status', 'strip.status': 'Open to internship', 'strip.campusLabel': 'Campus',
         'strip.basedLabel': 'Location', 'strip.based': 'Based in', 'strip.city': 'West Jakarta, ID', 'strip.today': 'Today:',
         'about.idx': 'About', 'about.title': 'About Me', 'about.hello': "Hi, I'm Andreas Tri Dewa Putra.",
-        'about.proof': 'I test what I build. In my home SOC lab I ran 4 attack scenarios against my own server, found 5 detection gaps and closed 3 of them.',
-        'about.hire': 'Contact', 'about.place': 'West Jakarta', 'about.photoAlt': 'Portrait of Andreas Tri Dewa Putra',
+        'about.people': 'I also enjoy working with people. I led five volunteers teaching math to kindergarten students, and at a campus event for about 2,900 students I did IT support, explaining technical steps in plain language.', 'about.next': 'Next, I want to grow into DevSecOps, starting with a cloud or security internship.',
+        'about.hire': 'Contact', 'about.photoAlt': 'Portrait of Andreas Tri Dewa Putra',
         'edu.program': 'Computer Science Undergraduate', 'edu.spec': 'Specialization', 'edu.degree': 'Degree',
         'edu.degreeVal': 'Bachelor of Computer Science', 'edu.status': 'Status', 'edu.statusVal': 'Open to Internship',
         'stack.core': 'Core stack', 'stack.lang': 'Languages', 'stack.cloud': 'Cloud & Infrastructure', 'stack.net': 'Networking', 'stack.sec': 'Security',
@@ -1396,13 +1397,13 @@
         'nav.menuOpen': 'Buka menu', 'nav.menuClose': 'Tutup menu',
         'nav.themeToDark': 'Ganti ke tema gelap', 'nav.themeToLight': 'Ganti ke tema terang',
         'hero.role': 'Mahasiswa Computer Science di BINUS University, peminatan Network Technology',
-        'hero.bio': 'Mahasiswa Computer Science (Network Technology) di BINUS University. Saya mengarah ke DevSecOps dan mencari magang di bidang cloud atau security untuk menuju ke sana.',
+        'hero.bio': 'Saya mahasiswa Computer Science di BINUS University dengan peminatan Network Technology. Saya suka membangun sesuatu mulai dari jaringannya: jaringan kampus, server chat terenkripsi dengan Go, sampai aplikasi di Azure. Setelah itu, saya mengerjakan keamanannya.',
         'hero.cv': 'Lihat CV', 'hero.github': 'Profil GitHub',
         'strip.statusLabel': 'Status', 'strip.status': 'Terbuka untuk magang', 'strip.campusLabel': 'Kampus',
         'strip.basedLabel': 'Lokasi', 'strip.based': 'Berbasis di', 'strip.city': 'Jakarta Barat, ID', 'strip.today': 'Hari ini:',
         'about.idx': 'Tentang', 'about.title': 'Tentang Saya', 'about.hello': 'Halo, saya Andreas Tri Dewa Putra.',
-        'about.proof': 'Saya menguji apa yang saya bangun. Di lab SOC rumahan, saya menjalankan 4 skenario serangan ke server saya sendiri, menemukan 5 celah deteksi, dan menutup 3 di antaranya.',
-        'about.hire': 'Kontak', 'about.place': 'Jakarta Barat', 'about.photoAlt': 'Foto Andreas Tri Dewa Putra',
+        'about.people': 'Saya juga senang bekerja dengan orang. Saya pernah memimpin lima relawan mengajar matematika untuk murid TK, dan menjadi IT support di acara kampus dengan sekitar 2.900 mahasiswa, menjelaskan langkah teknis dengan bahasa sederhana.', 'about.next': 'Berikutnya, saya ingin berkembang ke DevSecOps, dimulai dari magang di bidang cloud atau security.',
+        'about.hire': 'Kontak', 'about.photoAlt': 'Foto Andreas Tri Dewa Putra',
         'edu.program': 'Mahasiswa S1 Computer Science', 'edu.spec': 'Peminatan', 'edu.degree': 'Gelar',
         'edu.degreeVal': 'Sarjana Ilmu Komputer', 'edu.status': 'Status', 'edu.statusVal': 'Terbuka untuk Magang',
         'stack.core': 'Stack utama', 'stack.lang': 'Bahasa', 'stack.cloud': 'Cloud & Infrastruktur', 'stack.net': 'Jaringan', 'stack.sec': 'Keamanan',
