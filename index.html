@@ -314,6 +314,7 @@
   .form-status.ok,.form-status.err{padding:12px 14px;border:1px solid rgb(var(--c-on-surface)/.5);border-radius:10px;font-size:14px;font-weight:600;color:rgb(var(--c-on-surface));}
   .form-status.ok{border-color:rgb(var(--c-signal));}
   .form-status a{text-decoration:underline;text-underline-offset:3px;}
+  .plane-sky{position:fixed;inset:0;z-index:60;width:100%;height:100%;overflow:hidden;pointer-events:none;mix-blend-mode:difference;transition:opacity .5s;}
   .contact-form .c-btn{min-height:56px;font-size:16px;text-transform:uppercase;}
   .site-footer{background:#0A0A0A;color:#FAFAF7;border-top:2px solid rgb(250 250 247/.14);overflow:hidden;}
   .dark .site-footer{background:#FAFAF7;color:#0A0A0A;border-top-color:rgb(10 10 10/.14);}
@@ -1580,6 +1581,43 @@
       sc.async = true; sc.onerror = function () { sayForm('err', 'form.noCaptcha', true); };
       document.head.appendChild(sc);
     }, { rootMargin: '600px' }).observe(form);
+    /* the Send icon takes off as a paper plane: loops away when the message is sent, stalls and crashes when it is not */
+    function flyPlane(sent) {
+      var icon = sendBtn.querySelector('svg'), b = icon.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+      if (!root.classList.contains('motion-ok') || b.bottom < 0 || b.top > H) return;
+      var x = b.left + b.width / 2, y = b.top + b.height / 2, k = W < 640 ? 0.65 : 1;
+      var floor = Math.min(H, form.getBoundingClientRect().bottom) - 16;
+      var P = function (dx, dy) { return (x + dx * k).toFixed(1) + ' ' + (y + dy * k).toFixed(1); };
+      var d = sent
+        ? 'M' + P(0, 0) + 'C' + P(170, -30) + ' ' + P(170, -260) + ' ' + P(0, -260) + 'C' + P(-170, -260) + ' ' + P(-170, -60) + ' ' + P(-10, -70) + 'C' + P(200, -83) + ' ' + W * 0.85 + ' ' + H * 0.35 + ' ' + (W + 80) + ' -80'
+        : 'M' + P(0, 0) + 'C' + P(60, -150) + ' ' + P(-40, -250) + ' ' + P(-110, -220) + 'C' + P(-190, -186) + ' ' + P(-170, -80) + ' ' + (x - 175 * k).toFixed(1) + ' ' + floor;
+      var NS = 'http://www.w3.org/2000/svg', sky = document.createElementNS(NS, 'svg');
+      sky.setAttribute('class', 'plane-sky'); sky.setAttribute('aria-hidden', 'true');
+      sky.innerHTML = '<mask id="plane-trail"><path d="' + d + '" fill="none" stroke="#fff" stroke-width="8"/></mask>' +
+        '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".7" mask="url(#plane-trail)"/>' +
+        '<g><path d="M22 2 15 22 11 13 2 9z" fill="#fff" stroke="#fff" stroke-linejoin="round"/><path d="M22 2 11 13" stroke="#000" stroke-width="1.6"/></g>';
+      document.body.appendChild(sky); icon.style.visibility = 'hidden';
+      var trail = sky.querySelector('mask path'), plane = sky.querySelector('g'), len = trail.getTotalLength(), ms = sent ? 2100 : 1500, t0 = performance.now();
+      trail.setAttribute('stroke-dasharray', len);
+      function put(px, py, deg, size) { plane.setAttribute('transform', 'translate(' + px + ' ' + py + ') rotate(' + deg + ') scale(' + size + ') translate(-12 -12)'); }
+      function heading(l) { var p = trail.getPointAtLength(Math.max(0, l - 1)), q = trail.getPointAtLength(Math.min(len, l + 1)); return Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 45; }   // the icon points up-right
+      function end() { sky.style.opacity = 0; icon.style.visibility = ''; setTimeout(function () { sky.remove(); }, 500); }
+      requestAnimationFrame(function step(now) {
+        var u = Math.max(0, (now - t0) / ms), size = 0.67 + 1.1 * Math.min(1, u * 4);
+        if (u < 1) {
+          var v = sent ? 0.35 * u + 0.65 * u * u : (u < 0.5 ? 0.45 * (1 - Math.pow(1 - 2 * u, 2)) : 0.45 + 0.55 * Math.pow(2 * u - 1, 2));
+          var l = len * v, p = trail.getPointAtLength(l);
+          trail.setAttribute('stroke-dashoffset', len - l);
+          put(p.x, p.y, heading(l), size);
+        } else if (!sent && u < 2) {                              // hits the floor, hops once, tips over
+          var h = (u - 1) * 2, hop = h < 1 ? 26 * k * 4 * h * (1 - h) : 0, q = trail.getPointAtLength(len);
+          var tip = Math.min(1, h);
+          trail.setAttribute('stroke-dashoffset', 0);
+          put(q.x - 26 * k * tip, q.y - hop, heading(len) + 70 * tip, size);
+        } else { end(); return; }
+        requestAnimationFrame(step);
+      });
+    }
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (sendBtn.disabled) return;
@@ -1594,10 +1632,10 @@
         });
         var out = await res.json();
         if (!res.ok || !out.success) throw new Error(out.message || 'HTTP ' + res.status);
-        form.reset(); sayForm('ok', 'form.ok');
+        form.reset(); sayForm('ok', 'form.ok'); flyPlane(true);
       } catch (err) {
         console.warn('Contact form:', err);
-        sayForm('err', 'form.err', true);
+        sayForm('err', 'form.err', true); flyPlane(false);
       }
       label.textContent = t('form.submit');
       hcaptcha.reset(captchaId);                                  // each verification works once, so Send stays locked until the next one
