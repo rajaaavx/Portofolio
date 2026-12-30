@@ -499,6 +499,7 @@
   .mascot[data-mood="normal"] .f-normal,.mascot[data-mood="happy"] .f-happy,.mascot[data-mood="scared"] .f-scared,.mascot[data-mood="sleep"] .f-sleep,.mascot[data-mood="dizzy"] .f-dizzy,
   .mascot[data-mood="love"] .f-love,.mascot[data-mood="star"] .f-star,.mascot[data-mood="wink"] .f-wink,.mascot[data-mood="angry"] .f-angry,.mascot[data-mood="sad"] .f-sad,.mascot[data-mood="think"] .f-think{display:inline;}
   .mascot.airborne .m-shadow{display:none;}
+  .bot-held body{user-select:none;}
   /* idle: wifi signal pulses, eyes blink */
   .m-arc{opacity:.15;animation:arcPulse 1.8s steps(1) infinite;}
   .m-arc2{animation-delay:.3s}.m-arc3{animation-delay:.6s}
@@ -544,7 +545,7 @@
   /* ===== Custom cursor: pixel arrow / pixel hand + follower ring (fine pointers only) ===== */
   @media (hover:hover) and (pointer:fine){
     html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='15' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='15' width='1' height='1' fill='%23FAFAF7'/%3E%3C/svg%3E") 1 1, auto;}
-    a,button,[role="button"],label,summary,.lang-btn,.tech,.pill{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='9' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='12' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3C/svg%3E") 9 1, pointer;}
+    a,button,[role="button"],label,summary,.lang-btn,.tech,.pill,.bot-hover,.bot-hover *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='9' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='12' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3C/svg%3E") 9 1, pointer;}
     input,textarea,[contenteditable]{cursor:text;}
   }
   .cursor-ring{display:none;}
@@ -1761,7 +1762,8 @@
 
     /* --- mascots: two routers that live along the bottom edge and pick random things to do.
            They meet up to say "Let's connect!" at Contact and at the very end of the page.
-           The mouse scares them off, a tap makes them jump. Taps are read from the document,
+           The mouse scares them off, but slowly enough to catch: a tap makes them jump, a drag throws them.
+           Presses are read from the document,
            so a mascot standing on a link never blocks it. --- */
     (function () {
       var stage = document.getElementById('mascots');
@@ -1772,22 +1774,24 @@
         en: {
           connect: ["Let's connect!", 'Okayy!', 'happy', 'star'],
           tap: ['Wheee!', 'Got me!', 'Ping: 1 ms', 'Again!', 'Hey, hi!'],
-          chat: ['Need Wi-Fi?', '200 OK', 'Nice to see you!', 'Tap me!', 'Psst, scroll!'],
+          chat: ['Need Wi-Fi?', '200 OK', 'Nice to see you!', 'Tap me!', 'Throw me!', 'Psst, scroll!'],
           talks: [['Ping!', 'Pong!', 'happy', 'happy'], ['SYN', 'SYN-ACK', 'wink', 'happy'], ['Trust me!', 'Zero trust.', 'wink', 'think'],
             ['Password?', 'Nice try!', 'think', 'angry'], ['High five!', 'Yeah!', 'star', 'star'], ['I like you', 'Aww!', 'love', 'love']],
+          held: ['Waaa!', 'Put me down!', 'I can fly!'],
           tag: 'Tag!', sing: 'La la la~', think: 'Hmm...', sneeze: 'Achoo!', lost: 'No signal...', found: 'I am back!', dizzy: 'So dizzy...', angry: 'Hey, enough!'
         },
         id: {
           connect: ['Yuk, connect!', 'Okee!', 'happy', 'star'],
           tap: ['Wiii!', 'Yah, ketangkep!', 'Ping: 1 ms', 'Lagi!', 'Eh, halo!'],
-          chat: ['Butuh Wi-Fi?', '200 OK', 'Senang ketemu kamu!', 'Coba tap aku!', 'Psst, scroll!'],
+          chat: ['Butuh Wi-Fi?', '200 OK', 'Senang ketemu kamu!', 'Coba tap aku!', 'Lempar aku!', 'Psst, scroll!'],
           talks: [['Ping!', 'Pong!', 'happy', 'happy'], ['SYN', 'SYN-ACK', 'wink', 'happy'], ['Percaya deh!', 'Zero trust.', 'wink', 'think'],
             ['Password?', 'Enak aja!', 'think', 'angry'], ['Tos dulu!', 'Yeay!', 'star', 'star'], ['Suka kamu', 'Aww!', 'love', 'love']],
+          held: ['Waaa!', 'Turunin aku!', 'Aku terbang!'],
           tag: 'Kena!', sing: 'La la la~', think: 'Hmm...', sneeze: 'Hatchii!', lost: 'Sinyal hilang...', found: 'Balik lagi!', dizzy: 'Pusing...', angry: 'Udah dong!'
         }
       };
-      var WALK = 75, DASH = 300, RUN = 380, SCARE = 130, GRAVITY = 1700;
-      var W = 0, size = 72, zone = '', running = false, last = 0, mouse = null;
+      var WALK = 75, DASH = 300, RUN = 150, SCARE = 90, GRAVITY = 1700;
+      var W = 0, size = 72, zone = '', running = false, last = 0, mouse = null, grab = null, dragged = false;
       var contact = document.getElementById('contact');
       var bots = ['.mascot-l', '.mascot-r'].map(function (sel, i) {
         var el = stage.querySelector(sel);
@@ -1810,6 +1814,7 @@
         if (mood) feel(b, mood, ms);
         if (text) say(b, text, ms);
       }
+      function busy(b) { return b.mode === 'held' || b.mode === 'thrown'; }
       function jump(b, vy, flip) {
         if (calm) return;
         b.vy = vy; b.y = Math.min(b.y, -0.1); b.spin = 0;
@@ -1822,6 +1827,7 @@
         x = Math.max(150, Math.min(W - 130, x));          // room for both bubbles on a narrow phone
         var m = { talk: talk, order: order, limit: performance.now() + 7000, said: false };
         order.forEach(function (b, i) {
+          if (busy(b)) return;
           act(b, 'meet', 7000);
           b.meet = m; b.target = i ? x + gap / 2 : x - gap / 2 - size;
         });
@@ -1894,6 +1900,7 @@
       }
 
       function step(b, dt, now) {
+        if (b.mode === 'held') return;   // the pointer moves it
         if (b.next && now > b.next.at) { var run = b.next.run; b.next = null; run(); }
         var air = b.y < 0 || b.vy !== 0, top = WALK, want = null;
         if (!air && now > b.braveUntil && scared(b)) {
@@ -1912,7 +1919,8 @@
         else if (b.mode === 'dance') { if (!air) { b.face = -b.face; jump(b, -170); } }
         else if (b.mode === 'chase') {
           want = other(b).x; top = DASH * 0.92;
-          if (Math.abs(want - b.x) < size * 0.9) { act(b, 'rest', 1200, 'happy', lines().tag); act(other(b), 'rest', 1300, 'scared'); jump(other(b), -380); want = null; }
+          if (busy(other(b))) { act(b, 'rest', 1200, 'scared'); want = null; }
+          else if (Math.abs(want - b.x) < size * 0.9) { act(b, 'rest', 1200, 'happy', lines().tag); act(other(b), 'rest', 1300, 'scared'); jump(other(b), -380); want = null; }
         }
         var there = calm || (want !== null && Math.abs(want - b.x) < 4 && Math.abs(b.v) < 30);
         if (b.mode === 'meet') {
@@ -1923,7 +1931,11 @@
         } else if (!calm && b.mode !== 'rest' && !air && (there || now > b.until)) act(b, 'rest', b.mode === 'flee' ? 900 : 250 + Math.random() * 900);
         else if (!calm && b.mode === 'rest' && !air && !b.next && now > b.until) decide(b);
 
-        if (!calm) {
+        if (b.mode === 'thrown') {
+          b.x += b.v * dt;
+          if (b.x < 0 || b.x > W - size) { b.x = Math.max(0, Math.min(W - size, b.x)); b.v *= -0.65; b.spinV *= -1; b.hits++; }
+          if (b.y < ceiling()) { b.y = ceiling(); b.vy = Math.abs(b.vy) * 0.5; b.hits++; }
+        } else if (!calm) {
           var d = want === null ? 0 : want - b.x;
           var goal = Math.abs(d) < 1.5 ? 0 : Math.sign(d) * Math.min(top, Math.abs(d) * 6);
           b.v += (goal - b.v) * Math.min(1, dt * (want === null ? 8 : 24));   // 24 = 4 x 6: arrives without overshooting
@@ -1934,34 +1946,42 @@
 
         if (air) {
           b.vy += GRAVITY * dt; b.y += b.vy * dt; b.spin += b.spinV * dt;
-          if (b.y >= 0 && b.vy > 0) { b.y = 0; b.vy = 0; b.spin = 0; b.spinV = 0; b.squash = 1; }
+          if (b.y >= 0 && b.vy > 260 && b.mode === 'thrown') { b.y = -0.1; b.vy *= -0.5; b.v *= 0.7; b.spinV *= 0.6; b.hits++; }
+          else if (b.y >= 0 && b.vy > 0) {
+            if (b.mode === 'thrown') {
+              var hard = b.hits > 2;
+              act(b, 'rest', hard ? 2400 : 1300, hard ? 'dizzy' : 'star', hard ? lines().dizzy : pick(lines().tap));
+              b.braveUntil = now + 1500; b.v = 0;
+            }
+            b.y = 0; b.vy = 0; b.spin = 0; b.spinV = 0; b.squash = 1;
+          }
         } else b.squash = Math.max(0, b.squash - dt * 5);
       }
 
       function draw(b, now) {
-        var air = b.y < 0, moving = Math.abs(b.v) > 12 && !air, cornered = b.mode === 'flee' && !moving && !air;
+        var air = b.y < 0, held = b.mode === 'held', moving = held || (Math.abs(b.v) > 12 && !air), cornered = b.mode === 'flee' && !moving && !air;
         if (now > b.moodUntil) b.mood = 'normal';
         b.el.style.transform = 'translate(' + (b.x + (cornered ? (Math.floor(now / 50) % 2 ? 1.5 : -1.5) : 0)).toFixed(1) + 'px,' + b.y.toFixed(1) + 'px)';
         // stretch on the way up, squash on landing; spin turns around the middle of the body
         var sq = b.squash ? 0.28 * Math.sin(b.squash * Math.PI) : (air ? -Math.min(0.14, Math.abs(b.vy) / 4500) : 0);
-        var turn = b.spin + (b.mode === 'dance' ? 9 * Math.sin(now / 130) : 0);
+        var turn = b.spin + (b.mode === 'dance' ? 9 * Math.sin(now / 130) : held ? 7 * Math.sin(now / 90) : 0);
         b.svg.style.transform = 'scale(' + (b.face * (1 + sq)).toFixed(3) + ',' + (1 - sq).toFixed(3) + ') translateY(-50%) rotate(' + turn.toFixed(1) + 'deg) translateY(50%)';
         var gaze = mouse ? mouse.x - (b.x + size / 2) : 0;
         b.look.style.transform = Math.abs(gaze) > 40 ? 'translateX(' + (Math.sign(gaze) * b.face) + 'px)' : '';
         if (b.el.dataset.mood !== b.mood) b.el.dataset.mood = b.mood;
         var c = b.el.classList;
-        c.toggle('walking', moving); c.toggle('running', moving && Math.abs(b.v) > 150); c.toggle('airborne', air);
-        c.toggle('waving', b.mode === 'wave' || b.mode === 'dance'); c.toggle('talking', now < b.talkUntil);
+        c.toggle('walking', moving); c.toggle('running', moving && (held || Math.abs(b.v) > 140)); c.toggle('airborne', air);
+        c.toggle('waving', b.mode === 'wave' || b.mode === 'dance' || held); c.toggle('talking', now < b.talkUntil);
       }
 
       function frame(now) {
-        var dt = Math.min(0.04, Math.max(0, (now - last) / 1000)), busy = !calm; last = now;
+        var dt = Math.min(0.04, Math.max(0, (now - last) / 1000)), more = !calm; last = now;
         bots.forEach(function (b) { step(b, dt, now); });
         bots.forEach(function (b) {
           draw(b, now);
-          if (b.mode !== 'rest' || b.next || now < b.talkUntil || now < b.moodUntil) busy = true;
+          if (b.mode !== 'rest' || b.next || now < b.talkUntil || now < b.moodUntil) more = true;
         });
-        if (busy) requestAnimationFrame(frame); else running = false;
+        if (more) requestAnimationFrame(frame); else running = false;
       }
 
       function poke(b) {
@@ -1974,16 +1994,68 @@
         wake();
       }
 
+      function ceiling() { return size + 16 - window.innerHeight; }
+      function under(e) {
+        return bots.filter(function (b) {
+          var r = b.el.getBoundingClientRect();
+          return r.width && e.clientX > r.left - 6 && e.clientX < r.right + 6 && e.clientY > r.top - 6 && e.clientY < r.bottom + 6;
+        })[0];
+      }
+      function release() {
+        if (!grab) return;
+        var b = grab.b, g = grab, still = performance.now() - g.t > 90; grab = null;   // held still before letting go: just drop it
+        root.classList.remove('bot-held');
+        if (!dragged) { act(b, 'rest', 700); if (g.touch) poke(b); return; }   // touch sends no click after preventDefault
+        act(b, 'thrown', 9000, 'scared');
+        b.v = still ? 0 : Math.max(-1700, Math.min(1700, g.vx));
+        b.vy = still ? 0 : Math.max(-1700, Math.min(1700, g.vy));
+        b.y = Math.min(b.y, -0.1); b.spin = 0; b.spinV = b.v * 0.6; b.hits = 0;
+        wake();
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        dragged = false;
+        if (calm || grab || e.button) return;
+        // fields stay usable under a mascot; on touch so do links, a tap there cannot do both
+        if (e.target.closest && e.target.closest(e.pointerType === 'mouse' ? 'input,textarea,select' : 'a,button,label,input,textarea,select')) return;
+        var b = under(e);
+        if (!b) return;
+        grab = { b: b, id: e.pointerId, touch: e.pointerType !== 'mouse', x0: e.clientX, y0: e.clientY, dx: b.x - e.clientX, dy: b.y - e.clientY, px: e.clientX, py: e.clientY, vx: 0, vy: 0, t: performance.now() };
+        b.mode = 'held'; b.next = null; b.meet = null; b.v = 0; b.vy = 0; b.spin = 0; b.spinV = 0;
+        wake();
+      });
+      document.addEventListener('touchstart', function (e) { if (grab && grab.touch) e.preventDefault(); }, { passive: false });   // dragging a mascot must not scroll
+      document.addEventListener('mousedown', function (e) { if (grab) e.preventDefault(); });                                     // nor select text
+      document.addEventListener('dragstart', function (e) { if (grab) e.preventDefault(); });
+      document.addEventListener('pointermove', function (e) {
+        if (grab && e.pointerId === grab.id) {
+          var g = grab, b = g.b, now = performance.now(), dt = Math.max(4, now - g.t) / 1000;
+          if (!dragged && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) > 6) {
+            dragged = true; root.classList.add('bot-held'); say(b, pick(lines().held), 1500);
+          }
+          if (dragged) {
+            g.vx += ((e.clientX - g.px) / dt - g.vx) * 0.5; g.vy += ((e.clientY - g.py) / dt - g.vy) * 0.5;
+            b.x = Math.max(0, Math.min(W - size, e.clientX + g.dx)); b.y = Math.max(ceiling(), Math.min(0, e.clientY + g.dy));
+            b.bubble.className = 'bubble ' + (b.x + size / 2 < W / 2 ? 'bubble-r' : 'bubble-l');
+            feel(b, 'scared', 400);
+          }
+          g.px = e.clientX; g.py = e.clientY; g.t = now;
+        }
+        if (e.pointerType === 'mouse') {
+          mouse = { x: e.clientX, y: e.clientY }; wake();
+          root.classList.toggle('bot-hover', !calm && !!(grab || under(e)));
+        }
+      }, { passive: true });
+      ['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function (e) { if (grab && e.pointerId === grab.id) release(); }); });
+      window.addEventListener('blur', release);
+      window.addEventListener('click', function (e) {   // a throw that ends on a link must not open it
+        if (dragged) { dragged = false; e.preventDefault(); e.stopPropagation(); }
+      }, true);
       document.addEventListener('click', function (e) {
         if (!e.clientX && !e.clientY) return;   // keyboard "clicks" carry no position
-        for (var i = 0; i < bots.length; i++) {
-          var r = bots[i].el.getBoundingClientRect();
-          if (r.width && e.clientX > r.left - 6 && e.clientX < r.right + 6 && e.clientY > r.top - 6 && e.clientY < r.bottom + 6) { poke(bots[i]); return; }
-        }
+        var b = under(e);
+        if (b) poke(b);
       });
-      document.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'mouse') { mouse = { x: e.clientX, y: e.clientY }; wake(); }
-      }, { passive: true });
       root.addEventListener('mouseleave', function () { mouse = null; wake(); });
       window.addEventListener('scroll', measure, { passive: true });
       window.addEventListener('resize', function () {
