@@ -84,12 +84,30 @@
   @media (min-width:768px){.hero{min-height:calc(100svh - 72px);}}
   .hero-name{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.055em;line-height:.88;color:rgb(var(--c-on-surface));font-size:clamp(48px,16.5vw,76px);margin-left:-.04em;}
   @media (min-width:640px){.hero-name{font-size:max(60px,min(12vw,18.5svh,164px));}}
-  .hero-pills{display:flex;flex-wrap:wrap;gap:10px 12px;}
+  /* first screen: focus cards fall onto the name and can be picked up and thrown (without JS they simply sit above it) */
+  .hero-stage{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;}
+  .hero-pills{z-index:2;display:flex;flex-wrap:wrap;gap:10px 12px;margin-bottom:16px;}
+  .motion-ok .hero-stage:not(.is-still){padding-top:200px;}
+  .motion-ok .hero-stage:not(.is-still) .hero-pills{position:absolute;inset:0 0 auto 0;margin:0;pointer-events:none;}
+  .hero-pills .pill{height:40px;padding:0 16px;font-size:12px;letter-spacing:.04em;white-space:nowrap;}
+  .hero-pills .pill-dot{width:52px;height:52px;padding:0;justify-content:center;}
+  .hero-pills .pill-dot svg{width:45%;height:45%;}
+  .is-live .pill{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform;transition:background-color .2s ease,color .2s ease;}
+  .is-live .is-held{z-index:3;}
+  @media (min-width:768px){
+    .motion-ok .hero-stage:not(.is-still){padding-top:140px;}
+    .hero-pills .pill{height:52px;padding:0 24px;font-size:15px;border-width:2px;}
+    .hero-pills .pill-dot{width:68px;height:68px;padding:0;}
+  }
   .pill{display:inline-flex;align-items:center;padding:7px 14px;border:1.5px solid rgb(var(--c-on-surface));border-radius:9999px;background:rgb(var(--c-surface));color:rgb(var(--c-on-surface));font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:3px 3px 0 0 rgb(var(--shadow-ink));transform:rotate(var(--r,0deg));transition:transform .2s ease,box-shadow .2s ease;}
   .pill{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease;}
   .pill:hover{transform:rotate(0deg) translate(-1px,-1px);box-shadow:4px 4px 0 0 rgb(var(--c-signal));background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));}
   .pill-ink{background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));}
-  .hero-cmd{font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.7;color:rgb(var(--c-outline));max-width:62ch;}
+  .hero-cmd{display:grid;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.7;color:rgb(var(--c-outline));}
+  .hero-cmd>*{grid-area:1/1;}
+  .hero-cmd b{color:rgb(var(--c-on-surface));font-weight:600;}
+  .hero-cmd .ghost{visibility:hidden;}
+  @media (min-width:768px){.hero-cmd{font-size:13px;}}
   .btn-outline{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:9999px;border:2px solid rgb(var(--c-on-surface));background:rgb(var(--c-surface));color:rgb(var(--c-on-surface));font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;box-shadow:3px 3px 0 0 rgb(var(--shadow-ink));transition:transform .15s ease,box-shadow .15s ease;}
   .btn-outline:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 0 rgb(var(--shadow-ink));}
   .btn-outline:active{transform:translate(2px,2px);box-shadow:1px 1px 0 0 rgb(var(--shadow-ink));}
@@ -389,7 +407,7 @@
   .hero-name.glitch-done>span{animation:glitchFlash .35s steps(2) 1;}
   .motion-ok .hero-name.entered>span{animation:none;}
   @keyframes glitchFlash{0%{text-shadow:-.05em 0 0 rgb(var(--c-signal));transform:translateX(.02em)}100%{text-shadow:none;transform:none}}
-  /* pills + eyebrow fall in with JS physics; hidden until their drop starts */
+  /* cards and buttons fall in with JS physics; hidden until their drop starts */
   .drop-ready .drop-item{opacity:0;}
   .drop-item.dropping{opacity:1;will-change:transform;transition:none!important;animation:none!important;}
   /* whoami typing caret, generic text glitch, and wait states (driven by JS) */
@@ -609,23 +627,29 @@
 <main id="main" tabindex="-1" class="w-full pt-16 md:pt-[72px] bg-surface flex-1 max-w-7xl mx-auto px-margin md:px-margin-lg"><div class="flex flex-col w-full">
 <!-- HERO -->
 <section class="hero relative flex flex-col pt-8 md:pt-10" aria-labelledby="hero-name">
-  <div class="flex-1 flex flex-col justify-between gap-6 md:gap-7 pb-8 md:pb-10">
-    <span class="eyebrow w-fit"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Network Technology &amp; Cloud Student</span></span>
-
+  <div class="flex-1 flex flex-col gap-6 md:gap-[clamp(28px,5svh,56px)] pb-8 md:pb-10">
+    <div class="hero-stage">
     <ul class="hero-pills" aria-label="Focus areas" data-i18n-aria="aria.focus">
       <li class="pill" style="--r:-3deg">Networking</li>
+      <li class="pill pill-ink pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></li>
       <li class="pill" style="--r:2deg">Cloud Infrastructure</li>
-      <li class="pill" style="--r:-1.5deg">Cybersecurity</li>
+      <li class="pill pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg></li>
+      <li class="pill pill-ink" style="--r:-1.5deg">Cybersecurity</li>
       <li class="pill" style="--r:3deg">Network Automation</li>
+      <li class="pill pill-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></li>
       <li class="pill" style="--r:-2deg">System Programming</li>
+      <li class="pill" style="--r:2deg">Linux</li>
+      <li class="pill pill-ink" style="--r:-3deg">Docker</li>
+      <li class="pill" style="--r:1.5deg">Azure</li>
     </ul>
 
     <h1 id="hero-name" class="hero-name" aria-label="Andreas Tri Dewa Putra">
       <span class="block" aria-hidden="true"><span class="g-txt">Andreas</span></span>
       <span class="block" aria-hidden="true"><span class="g-txt">Tri Dewa</span><span class="sm:hidden"><br></span><span class="hidden sm:inline"> </span><span class="g-txt">Putra</span></span>
     </h1>
+    </div>
 
-    <p class="hero-cmd" aria-hidden="true">$ whoami --short<br>andreas_tri_dewa_putra · cs_student(network_technology) · stack=[azure, cisco, docker, linux, go, python] · status=open_to_internship</p>
+    <p class="hero-cmd" aria-hidden="true"><span><span><b>$ whoami</b> andreas_tri_dewa_putra · cs_student(network_technology) · binus_university · west_jakarta </span><span class="hidden md:inline"><b>$ ls ~/projects</b> cloud-native-app-aks · sentinelops-home-soc-lab · securechat · campus-network-binus-syahdan · network-health-checker </span><span><b>$ cat stack.txt</b> azure · cisco · docker · linux · go · python </span><span><b>$ echo $STATUS</b> open_to_internship(cloud, cybersecurity)</span></span></p>
 
     <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
       <div class="lg:col-span-7 flex flex-col gap-3">
@@ -1266,7 +1290,6 @@
         'nav.contact': 'Contact', 'nav.resume': 'Resume', 'nav.language': 'Language',
         'nav.menuOpen': 'Open menu', 'nav.menuClose': 'Close menu',
         'nav.themeToDark': 'Switch to dark theme', 'nav.themeToLight': 'Switch to light theme',
-        'hero.eyebrow': 'Network Technology & Cloud Student',
         'hero.role': 'Computer Science Student at BINUS University specializing in Network Technology',
         'hero.bio': 'Computer Science student (Network Technology) at BINUS University looking for a Cloud or Cybersecurity internship. I build and secure infrastructure hands-on: provisioning Azure (AKS, private networking) with Terraform, containerizing apps with Docker and Kubernetes, designing segmented Cisco networks, and writing networking tools in Go and Python.',
         'hero.cv': 'View My CV', 'hero.github': 'GitHub Profile',
@@ -1353,7 +1376,6 @@
         'nav.contact': 'Kontak', 'nav.resume': 'CV', 'nav.language': 'Bahasa',
         'nav.menuOpen': 'Buka menu', 'nav.menuClose': 'Tutup menu',
         'nav.themeToDark': 'Ganti ke tema gelap', 'nav.themeToLight': 'Ganti ke tema terang',
-        'hero.eyebrow': 'Mahasiswa Network Technology & Cloud',
         'hero.role': 'Mahasiswa Computer Science di BINUS University, peminatan Network Technology',
         'hero.bio': 'Mahasiswa Computer Science (Network Technology) di BINUS University yang mencari magang di bidang Cloud atau Cybersecurity. Saya membangun dan mengamankan infrastruktur secara langsung: provisioning Azure (AKS, private networking) dengan Terraform, containerisasi aplikasi dengan Docker dan Kubernetes, merancang jaringan Cisco yang tersegmentasi, dan menulis tool jaringan dengan Go dan Python.',
         'hero.cv': 'Lihat CV', 'hero.github': 'Profil GitHub',
@@ -1948,11 +1970,9 @@
         }, Math.max(0, START - since()));
       }
 
-      /* falling pills: gravity + damped bounce + squash, springy sway and rotation into place */
-      var items = Array.prototype.slice.call(document.querySelectorAll('.hero .eyebrow, .hero-pills .pill'));
-      if (!items.length) return;
       root.classList.add('drop-ready');
-      items.forEach(function (el) { el.classList.add('drop-item'); });
+
+      /* falling buttons: gravity + damped bounce + squash, springy sway and rotation into place */
       function targetRot(el) { var r = parseFloat(getComputedStyle(el).getPropertyValue('--r')); return isNaN(r) ? 0 : r; }
       function drop(el, delay) {
         setTimeout(function () {
@@ -1981,41 +2001,128 @@
           })(since());
         }, delay);
       }
-      var base = Math.max(0, START + 120 - since());
-      items.forEach(function (el, i) { drop(el, base + i * 95 + Math.random() * 60); });
-
-      /* CTA buttons drop in after the pills */
       var btns = Array.prototype.slice.call(document.querySelectorAll('.hero .btn-ink, .hero .btn-outline'));
       btns.forEach(function (el) { el.classList.add('drop-item'); });
       btns.forEach(function (el, i) { drop(el, Math.max(0, START + 1000 - since()) + i * 140); });
 
-      /* $ whoami — typed like a terminal: command typed by hand, output streamed fast */
+      /* focus cards: rigid bodies that land on the letters; drag to pick one up, let go to throw it */
+      (function () {
+        var stage = document.querySelector('.hero-stage'), cards = Array.prototype.slice.call(stage.querySelectorAll('.pill'));
+        cards.forEach(function (el) { el.classList.add('drop-item'); });
+        function showStill() { cards.forEach(function (el) { el.classList.remove('drop-item'); }); }
+        var lib = document.createElement('script');
+        lib.src = 'https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js';
+        lib.integrity = 'sha384-ZRKYEXtLBVeqs9z1WxyeKutCqnkqolS/r1EUWuoUpG4ZKbnRAIXnHhHdnNuiB6CL';
+        lib.crossOrigin = 'anonymous';
+        lib.onerror = function () { stage.classList.add('is-still'); showStill(); };                                  // library unreachable: the cards just sit above the name
+        lib.onload = function () { document.fonts.ready.then(function () { setTimeout(play, Math.max(0, START + 1500 - since())); }); };   // after the name has stopped scrambling
+        document.head.appendChild(lib);
+
+        function play() {
+          var M = window.Matter, engine = M.Engine.create(), STEP = 1000 / 60, fixed = [], grab = null, W = 0;
+          var running = false, visible = true, calm = 0, last = 0, acc = 0;
+          engine.gravity.y = 1.5;
+          stage.classList.add('is-live');
+          var bodies = cards.map(function (el) {
+            var w = el.offsetWidth, h = el.offsetHeight, o = { restitution: .42, friction: .3, frictionAir: .012 };
+            var b = w === h ? M.Bodies.circle(0, 0, w / 2, o) : M.Bodies.rectangle(0, 0, w, h, Object.assign(o, { chamfer: { radius: h / 2 - 1 } }));
+            b.w = w; b.h = h; b.over = false; b.seen = { x: 0, y: 0, a: 0 };
+            return b;
+          });
+          M.Composite.add(engine.world, bodies);
+
+          function wall(x1, y1, x2, y2) { fixed.push(M.Bodies.rectangle((x1 + x2) / 2, (y1 + y2) / 2, x2 - x1, y2 - y1, { isStatic: true, friction: .5 })); }
+          function buildFloor() {                                 // every line of the name is a step, as wide as its letters
+            var o = stage.getBoundingClientRect(), lines = [];
+            parts.forEach(function (el) {
+              var b = el.getBoundingClientRect(), top = b.top - o.top + b.height * .2226, right = b.right - o.left, l = lines[lines.length - 1];   // .2226: gap above the capitals in Space Grotesk
+              if (l && Math.abs(l.top - top) < 4) l.right = Math.max(l.right, right); else lines.push({ top: top, right: right });
+            });
+            M.Composite.remove(engine.world, fixed); fixed = []; W = o.width;
+            var base = lines[lines.length - 1].top;
+            lines.forEach(function (l) { if (l.top < base) wall(-200, l.top, l.right, base + 200); });
+            wall(-400, base, W + 400, base + 400);
+            wall(-400, -6000, 0, base); wall(W, -6000, W + 400, base);
+            M.Composite.add(engine.world, fixed);
+          }
+          function toss(b, i) {
+            M.Body.setPosition(b, { x: Math.max(b.w / 2, Math.min(W - b.w / 2, W * (i + .5) / bodies.length)), y: -120 - Math.random() * 60 - i % 3 * 90 });
+            M.Body.setAngle(b, (Math.random() - .5) * .9);
+            M.Body.setVelocity(b, { x: 0, y: 0 }); M.Body.setAngularVelocity(b, (Math.random() - .5) * .06);
+          }
+          function frame(now) {
+            acc += Math.min(50, now - last); last = now;
+            for (; acc >= STEP; acc -= STEP) {
+              bodies.forEach(function (b, i) {
+                if (b.speed > 38) M.Body.setSpeed(b, 38);
+                if (b.position.y > 3000 || Math.abs(b.position.x) > W + 1500) toss(b, i);
+              });
+              bodies.forEach(function (b) { if (b.w === b.h && !(grab && grab.pin.bodyB === b)) M.Body.setAngularVelocity(b, b.angularVelocity * .97 - Math.sin(b.angle) * .006); });   // round ones roll until their icon is upright
+              M.Engine.update(engine, STEP);
+            }
+            var moved = !!grab;
+            bodies.forEach(function (b, i) {
+              var p = b.position, s = b.seen;
+              if (Math.abs(p.x - s.x) + Math.abs(p.y - s.y) + Math.abs(b.angle - s.a) * 40 > .04) moved = true;
+              b.seen = { x: p.x, y: p.y, a: b.angle };
+              if (b.w !== b.h && Math.abs(Math.cos(b.angle)) > .15) b.over = Math.cos(b.angle) < 0;   // a card lying upside down is drawn turned round, so its text stays readable
+              cards[i].style.transform = 'translate(' + (p.x - b.w / 2).toFixed(2) + 'px,' + (p.y - b.h / 2).toFixed(2) + 'px) rotate(' + (b.angle + (b.over ? Math.PI : 0)).toFixed(4) + 'rad)';
+            });
+            calm = moved ? 0 : calm + 1;
+            running = visible && calm < 60;                       // nothing moves or off screen: stop using the CPU
+            if (running) requestAnimationFrame(frame);
+          }
+          function wake() { calm = 0; if (!running && visible) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+
+          function at(e) { var o = stage.getBoundingClientRect(); return { x: e.clientX - o.left, y: e.clientY - o.top }; }
+          stage.addEventListener('pointerdown', function (e) {
+            var el = e.target.closest('.pill');
+            if (!el || e.button || grab) return;
+            var b = bodies[cards.indexOf(el)], p = at(e);
+            grab = { id: e.pointerId, el: el, pin: M.Constraint.create({ pointA: p, bodyB: b, pointB: { x: p.x - b.position.x, y: p.y - b.position.y }, length: 0, stiffness: .18, damping: .08 }) };
+            M.Composite.add(engine.world, grab.pin);
+            el.setPointerCapture(e.pointerId); el.classList.add('is-held');
+            wake();
+          });
+          stage.addEventListener('pointermove', function (e) { if (grab && e.pointerId === grab.id) grab.pin.pointA = at(e); });
+          function release(e) {
+            if (!grab || e.pointerId !== grab.id) return;
+            M.Composite.remove(engine.world, grab.pin); grab.el.classList.remove('is-held'); grab = null;
+          }
+          stage.addEventListener('pointerup', release);
+          stage.addEventListener('pointercancel', release);
+          stage.addEventListener('lostpointercapture', release);
+
+          new ResizeObserver(function () { buildFloor(); bodies.forEach(toss); showStill(); wake(); }).observe(h1);   // also fires once at the start
+          new IntersectionObserver(function (en) { visible = en[0].isIntersecting; wake(); }).observe(stage);
+        }
+      })();
+
+      /* terminal line under the name: types itself out, waits, starts over */
       var cmd = document.querySelector('.hero-cmd');
       if (cmd) {
-        var lines = cmd.innerHTML.split(/<br\s*\/?>/i).map(function (h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; });
-        cmd.style.minHeight = cmd.offsetHeight + 'px';
-        cmd.textContent = '';
-        var caret = document.createElement('span'); caret.className = 'type-caret';
-        var out = document.createElement('span');
-        cmd.appendChild(out); cmd.appendChild(caret);
-        setTimeout(function () {
-          var li = 0, ci = 0, done = '';
+        var ghost = cmd.firstElementChild, live = document.createElement('span'), caret = document.createElement('span'), cmdSeen = true;
+        ghost.className = 'ghost';                                // keeps the full height so nothing below moves
+        caret.className = 'type-caret'; live.appendChild(caret); cmd.appendChild(live);
+        new IntersectionObserver(function (en) { cmdSeen = en[0].isIntersecting; }).observe(cmd);
+        var typeAll = function () {
+          var queue = [], c = 0, node = null;
+          Array.prototype.forEach.call(ghost.children, function (group) {
+            if (group.getClientRects().length) Array.prototype.forEach.call(group.childNodes, function (x) { queue.push(x); });
+          });
+          live.textContent = ''; live.appendChild(caret);
           (function type() {
-            var line = lines[li];
-            if (ci < line.length) {
-              ci += li === 0 ? 1 : 3;                                   // output streams faster than the typed command
-              out.textContent = done + line.slice(0, ci);
-              setTimeout(type, li === 0 ? 45 + Math.random() * 55 : 14);
-            } else if (li < lines.length - 1) {
-              done += line + '\n'; li++; ci = 0;
-              out.textContent = done;
-              setTimeout(type, 260);
-            } else {
-              setTimeout(function () { caret.classList.add('fade'); cmd.style.minHeight = ''; }, 2200);
-            }
+            if (!cmdSeen) { setTimeout(type, 400); return; }
+            if (!queue.length) { setTimeout(typeAll, 4000); return; }
+            var src = queue[0], text = src.textContent, byHand = src.nodeType === 1;
+            if (!node) { node = byHand ? document.createElement('b') : document.createTextNode(''); live.insertBefore(node, caret); }
+            node.textContent = text.slice(0, ++c);
+            if (c < text.length) { setTimeout(type, byHand ? 55 + Math.random() * 60 : 20); return; }
+            queue.shift(); c = 0; node = null;
+            setTimeout(type, byHand ? 280 : 420);
           })();
-        }, Math.max(0, START + 450 - since()));
-        out.style.whiteSpace = 'pre-wrap';
+        };
+        setTimeout(typeAll, Math.max(0, START + 450 - since()));
       }
 
       /* everything else below the name: scramble-glitch into the real text */
