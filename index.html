@@ -402,7 +402,25 @@
   /* timeline draw: ::before = faint track, ::after = ink line scaled by scroll progress */
   .motion-ok .timeline::before{background:rgb(var(--c-on-surface)/.15);}
   .motion-ok .timeline::after{content:"";position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));transform-origin:top;transform:scaleY(var(--tl,0));}
-  @media (min-width:1024px){.motion-ok .timeline::after{left:50%;transform:translateX(-1px) scaleY(var(--tl,0));}}
+  @media (min-width:1024px){.motion-ok .tl-mark{left:50%;} .motion-ok .timeline::after{left:50%;transform:translateX(-1px) scaleY(var(--tl,0));}}
+  /* the upside-down logo rides the tip of the line; passing a year sets off .tl-hit */
+  .tl-mark{position:absolute;z-index:2;left:10px;top:8px;width:26px;height:32px;margin:-16px 0 0 -13px;pointer-events:none;color:rgb(var(--c-on-surface));will-change:transform;}
+  .tl-mark svg{display:block;width:100%;height:100%;overflow:visible;rotate:180deg;}
+  .tl-mark .under{fill:rgb(var(--c-surface));stroke:rgb(var(--c-surface));stroke-width:70;stroke-linejoin:round;}
+  .tl-mark.hit svg{animation:markHit .6s cubic-bezier(.2,.7,.2,1);}
+  .tl-node::before{content:"";position:absolute;inset:-2px;border-radius:9999px;border:2px solid rgb(var(--c-signal));opacity:0;}
+  .tl-hit .tl-node::before{animation:nodeHit .8s cubic-bezier(.2,.7,.2,1);}
+  .tl-hit .tl-num{animation:yearHit .7s steps(1);}
+  @keyframes markHit{0%{color:rgb(var(--c-signal));scale:1}30%{color:rgb(var(--c-signal));scale:1.45}100%{scale:1}}
+  @keyframes nodeHit{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
+  @keyframes yearHit{
+    0%{color:rgb(var(--c-on-surface));text-shadow:-.06em 0 0 rgb(var(--c-signal));transform:translateX(.03em);clip-path:inset(0 -10% 45% -10%)}
+    14%{color:rgb(var(--c-on-surface));text-shadow:.06em 0 0 rgb(var(--c-signal));transform:translateX(-.03em);clip-path:inset(30% -10% 0 -10%)}
+    28%{color:rgb(var(--c-on-surface));text-shadow:-.03em 0 0 rgb(var(--c-signal));transform:none;clip-path:inset(-10%)}
+    60%{color:transparent;text-shadow:none}
+    72%{color:rgb(var(--c-on-surface))}
+    84%,100%{color:transparent}
+  }
   .motion-ok .tl-node::after{transition:transform .35s cubic-bezier(.2,.7,.2,1);}
   .motion-ok .tl-item:not(.tl-on) .tl-node::after{transform:scale(0);}
   /* ===== Mascots: walking pixel routers ===== */
@@ -2157,17 +2175,33 @@
 
       var tl = document.querySelector('.timeline');
       if (tl) {
-        var items = tl.querySelectorAll('.tl-item'), tlTick = false;
-        var drawTimeline = function () {
-          tlTick = false;
-          var r = tl.getBoundingClientRect(), line = window.innerHeight * 0.62;
-          var prog = Math.max(0, Math.min(1, (line - r.top) / r.height));
-          tl.style.setProperty('--tl', prog.toFixed(3));
-          items.forEach(function (it) { it.classList.toggle('tl-on', it.querySelector('.tl-node').getBoundingClientRect().top < line); });
+        var items = tl.querySelectorAll('.tl-item'), mark = document.createElement('li');
+        var cur = null, last = 0, running = false;
+        mark.className = 'tl-mark'; mark.setAttribute('aria-hidden', 'true');
+        mark.innerHTML = '<svg viewBox="0 0 370 462"><path class="under" d="M152 0H218L356 183L370 211L241 343L358 462H12L128 343L0 211L14 183z"/><path fill="currentColor" d="' + document.getElementById('intro').getAttribute('data-logo') + '"/></svg>';
+        tl.appendChild(mark);
+        var replay = function (el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+        var drawTimeline = function (now) {                      // the line eases towards the scroll position, so it trails a little
+          var r = tl.getBoundingClientRect(), len = r.height - 16, first = cur === null;
+          var goal = Math.max(0, Math.min(len, window.innerHeight * 0.62 - r.top - 8));
+          cur = first ? goal : cur + (goal - cur) * (1 - Math.exp(-Math.min(now - last, 50) / 230));
+          last = now;
+          if (Math.abs(goal - cur) < 0.3) cur = goal;
+          tl.style.setProperty('--tl', (Math.max(0, cur - 14) / len).toFixed(4));
+          mark.style.transform = 'translate3d(0,' + cur.toFixed(1) + 'px,0)';
+          items.forEach(function (it) {
+            var n = it.querySelector('.tl-node').getBoundingClientRect(), on = n.top + n.height / 2 - r.top - 8 <= cur;
+            if (on === it.classList.contains('tl-on')) return;
+            it.classList.toggle('tl-on', on);
+            if (!first) { replay(it, 'tl-hit'); replay(mark, 'hit'); }
+          });
+          running = cur !== goal;
+          if (running) requestAnimationFrame(drawTimeline);
         };
-        window.addEventListener('scroll', function () { if (!tlTick) { tlTick = true; requestAnimationFrame(drawTimeline); } }, { passive: true });
-        window.addEventListener('resize', drawTimeline);
-        drawTimeline();
+        var wake = function () { if (!running) { running = true; last = performance.now(); requestAnimationFrame(drawTimeline); } };
+        window.addEventListener('scroll', wake, { passive: true });
+        window.addEventListener('resize', wake);
+        drawTimeline(performance.now());
       }
     }
 
