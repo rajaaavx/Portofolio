@@ -318,7 +318,7 @@
   /* ===== Entrance intro (curtain) — runs on every load/refresh when motion is allowed ===== */
   #intro{display:none;}
   .motion-ok #intro{display:block;position:fixed;inset:0;z-index:400;pointer-events:none;overflow:hidden;background:rgb(var(--c-on-surface));
-    animation:introDone 0s linear 4s forwards;}  /* safety net: the script removes it at 2.85s */
+    animation:introDone 0s linear 4s forwards;}  /* safety net: the script removes it at 2.65s */
   #intro canvas{display:block;width:100%;height:100%;}
   @keyframes introDone{to{visibility:hidden}}
   @keyframes nameReveal{
@@ -332,9 +332,9 @@
   @keyframes heroLine{from{opacity:0;transform:translateY(55%);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-10% -5% -10% -5%)}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pillIn{from{opacity:0;transform:translateY(14px) rotate(0deg) scale(.92)}to{opacity:1;transform:rotate(var(--r,0deg))}}
-  .motion-ok #site-header{animation:fadeDown .6s ease backwards 2.55s;}
+  .motion-ok #site-header{animation:fadeDown .6s ease backwards 2.35s;}
   /* name: glitch flicker while the letters scramble (JS), then settles */
-  .motion-ok .hero-name>span{display:block;animation:glitchIn .5s steps(1) backwards 2.45s;}
+  .motion-ok .hero-name>span{display:block;animation:glitchIn .5s steps(1) backwards 2.25s;}
   @keyframes glitchIn{0%{opacity:0}20%{opacity:1}30%{opacity:.15}45%{opacity:1}55%{opacity:.4}65%,100%{opacity:1}}
   .hero-name.glitching .g-txt{white-space:nowrap;}
   .hero-name.glitching>span{animation:glitchJitter .42s steps(1) infinite;text-shadow:-.035em 0 0 rgb(var(--c-signal)),.03em 0 0 rgb(var(--c-on-surface)/.35);}
@@ -359,7 +359,7 @@
   .glitch-wait{opacity:0;}
   .glitchy{animation:glitchJitter .38s steps(1) infinite;text-shadow:-2px 0 0 rgb(var(--c-signal)),2px 0 0 rgb(var(--c-on-surface)/.3);}
   .glitch-flash{animation:glitchFlash .3s steps(2) 1;}
-  .motion-ok .status-strip{animation:fadeUp .7s ease backwards 3.25s;}
+  .motion-ok .status-strip{animation:fadeUp .7s ease backwards 3.05s;}
   /* timeline draw: ::before = faint track, ::after = ink line scaled by scroll progress */
   .motion-ok .timeline::before{background:rgb(var(--c-on-surface)/.15);}
   .motion-ok .timeline::after{content:"";position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));transform-origin:top;transform:scaleY(var(--tl,0));}
@@ -1682,7 +1682,7 @@
       var el = document.getElementById('gpa-num'); if (!el) return;
       var target = parseFloat(el.getAttribute('data-target')) || 0;
       if (!root.classList.contains('motion-ok') || !('IntersectionObserver' in window)) return;
-      var INTRO_END = 3350, raf = null, wait = null, inView = false;
+      var INTRO_END = 3150, raf = null, wait = null, inView = false;
       el.textContent = '0.00';
       function run() {
         cancelAnimationFrame(raf);
@@ -1743,7 +1743,7 @@
     /* --- hero entrance: glitching name + pills that fall with simple physics --- */
     (function () {
       if (!root.classList.contains('motion-ok')) return;
-      var START = 2450;                                    // ms after navigation, i.e. as the curtain clears
+      var START = 2250;                                    // ms after navigation, i.e. as the curtain clears
       var T0 = performance.now(), since = function () { return performance.now() - T0; };
 
       /* intro: a spiral of characters winds into the logo, glitches, then the screen tears open.
@@ -1751,7 +1751,7 @@
       (function () {
         var box = document.getElementById('intro'), cv = box && box.querySelector('canvas'), ctx = cv && cv.getContext('2d');
         if (!ctx) { if (box) box.style.display = 'none'; return; }
-        var PULL = .95, LOCK = 1.6, TEAR = 2.25, END = 2.85;
+        var PULL = .78, LOCK = 1.4, TEAR = 2.05, END = 2.65;
         var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         cv.width = W * dpr; cv.height = H * dpr;
         var css = getComputedStyle(root);
@@ -1777,7 +1777,7 @@
           var grow = 1 - Math.pow(1 - clamp(t / .5), 3), reach = Math.min(Math.max(W, H) * .5, Math.min(W, H) * .72);
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ps.forEach(function (p) {
-            var u = (p.u - t * .28 + 1) % 1, R = reach * (.05 + .95 * u) * (.6 + .4 * grow), a = p.a + u * 5.5 + t * 3.2;
+            var u = (p.u - t * .28 + 1) % 1, R = reach * (.05 + .95 * u) * (.6 + .4 * grow), a = p.a + u * 5.5 + t * 3.6;
             var q = clamp((t - PULL - p.late) / (LOCK - PULL - .28)); q = q * q * (3 - 2 * q);
             var x = W / 2 + Math.cos(a) * R, y = H / 2 + Math.sin(a) * R;
             ctx.globalAlpha = Math.max(clamp(Math.min(u * 8, (1 - u) * 2.5)) * .85 * grow, q);
