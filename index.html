@@ -6,7 +6,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23FAFAF7' text-anchor='middle'%3EA%3C/text%3E%3Ccircle cx='25' cy='7' r='3' fill='%2322C55E'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Cpath transform='translate(6.75 4.45) scale(.05)' fill='%23FAFAF7' d='M152.5 0L217.5 0L355.5 183L275.5 183L185 62L94.5 183L14.5 183zM0 211L100 211L185 307L270 211L370 211L241.5 343L358.5 462L266 462L185 379L104 462L11.5 462L128.5 343z'/%3E%3C/svg%3E">
 <script>
   /* Boot: stored theme (light default), hide body until ID copy is applied, enable motion if allowed */
   (function(){var r=document.documentElement;
@@ -324,10 +324,9 @@
     animation:introRise .72s cubic-bezier(.76,0,.24,1) forwards, introExit .72s cubic-bezier(.76,0,.24,1) 1.12s forwards;
     transform:translateY(100%);border-radius:50% 50% 0 0 / 22% 22% 0 0;}
   .intro-mark{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:introMark 1.05s ease .36s forwards;}
-  .intro-mark .im{display:inline-flex;align-items:baseline;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(44px,9vw,104px);line-height:1;letter-spacing:-.05em;color:rgb(var(--c-surface));}
-  .intro-mark .im-txt{display:inline-block;min-width:3.1em;text-align:center;}
-  .intro-mark .im-dot{color:rgb(var(--c-signal));}
-  .intro-mark .im.glitching .im-txt{animation:glitchJitter .3s steps(1) infinite;text-shadow:-.05em 0 0 rgb(var(--c-signal)),.04em 0 0 rgb(var(--c-surface)/.45);}
+  .intro-mark .im{display:block;font-size:104px;color:rgb(var(--c-surface));}
+  .intro-mark .im-logo{display:block;width:auto;height:clamp(96px,16vw,168px);}
+  .intro-mark .im.glitching .im-logo{animation:glitchJitter .3s steps(1) infinite;filter:drop-shadow(-6px 0 0 rgb(var(--c-signal))) drop-shadow(5px 0 0 rgb(var(--c-surface)/.45));}
   .intro-mark .im.glitch-out{animation:imOut .32s steps(4) forwards;}
   @keyframes imOut{0%{transform:none;clip-path:inset(0)}25%{transform:translateX(-.04em) skewX(-8deg);clip-path:inset(20% 0 40% 0)}50%{transform:translateX(.05em);clip-path:inset(60% 0 5% 0)}75%{transform:translateX(-.02em);clip-path:inset(0 0 70% 0)}100%{opacity:0;clip-path:inset(50% 0 50% 0)}}
   @keyframes introRise{0%{transform:translateY(100%);border-radius:50% 50% 0 0 / 22% 22% 0 0}100%{transform:translateY(0);border-radius:0}}
@@ -500,13 +499,13 @@
   }}};
 </script>
 </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
-<div id="intro" aria-hidden="true"><div class="intro-panel"><span class="intro-mark"><span class="im"><span class="im-txt">ATDP</span><span class="im-dot">.</span></span></span></div></div>
+<div id="intro" aria-hidden="true"><div class="intro-panel"><span class="intro-mark"><span class="im"><svg class="im-logo" viewBox="0 0 370 462" fill="currentColor" aria-hidden="true"><path d="M152.5 0L217.5 0L355.5 183L275.5 183L185 62L94.5 183L14.5 183zM0 211L100 211L185 307L270 211L370 211L241.5 343L358.5 462L266 462L185 379L104 462L11.5 462L128.5 343z"/></svg></span></span></div></div>
 <a class="skip-link" href="#main" data-i18n="aria.skip">Skip to content</a>
 <header id="site-header" class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-md border-b-2 border-on-surface transition-colors">
   <div class="h-16 md:h-[72px] max-w-7xl mx-auto px-4 md:px-margin-lg flex items-center justify-between gap-4">
     <!-- Logo -->
     <a href="#" class="flex items-center gap-3 group shrink-0" aria-label="Andreas Tri Dewa Putra — back to top" data-i18n-aria="aria.logo">
-      <span class="grid place-items-center w-10 h-10 rounded-lg border-2 border-on-surface bg-surface text-on-surface font-mono text-[12px] font-semibold tracking-tight shadow-hard-sm transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">ATDP</span>
+      <span class="grid place-items-center w-10 h-10 rounded-lg border-2 border-on-surface bg-surface text-on-surface font-mono text-[12px] font-semibold tracking-tight shadow-hard-sm transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"><svg class="h-[22px] w-auto" viewBox="0 0 370 462" fill="currentColor" aria-hidden="true"><path d="M152.5 0L217.5 0L355.5 183L275.5 183L185 62L94.5 183L14.5 183zM0 211L100 211L185 307L270 211L370 211L241.5 343L358.5 462L266 462L185 379L104 462L11.5 462L128.5 343z"/></svg></span>
       <span class="hidden sm:flex flex-col leading-none">
         <span class="font-display font-bold uppercase text-[15px] tracking-[-0.02em] text-on-surface">Andreas TDP</span>
         <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-outline mt-1" data-i18n="nav.tagline">Network &amp; Cloud</span>
@@ -1759,28 +1758,13 @@
       var START = 1350;                                    // ms after navigation, i.e. as the curtain clears
       var since = function () { return performance.now(); };
 
-      /* intro mark "ATDP." — scramble in, lock, glitch out as the curtain lifts */
-      var im = document.querySelector('#intro .im'), imTxt = im && im.querySelector('.im-txt');
-      if (imTxt) {
-        var IM_FINAL = 'ATDP', IM_POOL = 'ABDEHKNOPRSTUXZ#%&$@0123456789';
-        var imRand = function () { var o = ''; for (var i = 0; i < 4; i++) o += IM_POOL.charAt(Math.floor(Math.random() * IM_POOL.length)); return o; };
-        imTxt.textContent = imRand();
-        setTimeout(function () {
-          im.classList.add('glitching');
-          var t0 = since(), last = 0;
-          (function spin() {
-            var now = since();
-            if (now - last > 40) {
-              last = now;
-              var k = Math.min(1, (now - t0 - 160) / 380), lock = Math.max(0, Math.floor(k * 4));
-              imTxt.textContent = IM_FINAL.slice(0, lock) + imRand().slice(lock);
-              if (k >= 1) { imTxt.textContent = IM_FINAL; setTimeout(function () { im.classList.remove('glitching'); }, 120); return; }
-            }
-            requestAnimationFrame(spin);
-          })();
-        }, Math.max(0, 400 - since()));
-        setTimeout(function () { im.classList.add('glitching'); }, Math.max(0, 1000 - since()));       // short burst before leaving
-        setTimeout(function () { im.classList.remove('glitching'); im.classList.add('glitch-out'); }, Math.max(0, 1120 - since()));
+      /* intro logo: glitch in, settle, glitch out as the curtain lifts */
+      var im = document.querySelector('#intro .im');
+      if (im) {
+        [[400, 'add'], [940, 'remove'], [1000, 'add'], [1120, 'remove']].forEach(function (s) {
+          setTimeout(function () { im.classList[s[1]]('glitching'); }, Math.max(0, s[0] - since()));
+        });
+        setTimeout(function () { im.classList.add('glitch-out'); }, Math.max(0, 1120 - since()));
       }
 
       /* name glitch: scramble every letter, then lock them in left to right */
