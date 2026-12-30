@@ -290,23 +290,6 @@
     .tl-item:has(.folder.open) .tl-card,.tl-rev:has(.folder.open) .tl-num{translate:22px 0;}
     .tl-rev:has(.folder.open) .tl-card{translate:-22px 0;}
   }
-  /* ===== Stage 7: repositories ===== */
-  .repo-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;}
-  @media (min-width:768px){.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}}
-  @media (min-width:1200px){.repo-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-  .repo-card{gap:16px;padding:24px;min-height:200px;}
-  .repo-card .repo-link::after{content:"";position:absolute;inset:0;border-radius:18px;}
-  .repo-card:focus-within{box-shadow:9px 9px 0 0 rgb(var(--c-signal));}
-  .repo-card .repo-link:focus-visible{outline:none;}
-  .repo-name{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;letter-spacing:-.01em;color:rgb(var(--c-on-surface));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .repo-arrow{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9999px;border:2px solid rgb(var(--c-on-surface));transition:background-color .2s,color .2s,transform .2s;}
-  @media (hover:hover){.repo-card:hover .repo-arrow{background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));transform:rotate(45deg);}}
-  .repo-desc{font-size:14px;line-height:1.55;color:rgb(var(--c-on-surface-variant));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-  .repo-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:auto;padding-top:14px;border-top:2px solid rgb(var(--c-on-surface)/.12);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:rgb(var(--c-outline));}
-  .lang-dot{width:10px;height:10px;border-radius:9999px;border:1.5px solid rgb(var(--c-on-surface));}
-  .repo-skel{height:200px;border:2px dashed rgb(var(--c-on-surface)/.25);border-radius:20px;background:linear-gradient(90deg,transparent,rgb(var(--c-on-surface)/.06),transparent) 0 0/200% 100% no-repeat;animation:skel 1.4s ease-in-out infinite;}
-  @keyframes skel{0%{background-position:150% 0}100%{background-position:-50% 0}}
-  .repo-empty{grid-column:1/-1;}
   /* ===== Stage 8: contact + footer ===== */
   .contact-title{font-size:clamp(48px,10vw,128px);}
   .contact-head{container-type:inline-size;}
@@ -343,7 +326,6 @@
   .certs-title{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.05em;line-height:.9;font-size:clamp(36px,6vw,64px);color:rgb(var(--c-on-surface));}
   .cert-grid{display:grid;grid-template-columns:1fr;gap:24px;}
   @media (min-width:768px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}}
-  @media (min-width:1200px){.cert-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
   .cert-card{gap:16px;padding:22px;}
   .cert-card .tl-period{text-align:right;}
   .cert-name{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.02em;color:rgb(var(--c-on-surface));}
@@ -478,7 +460,7 @@
   /* ===== Custom cursor: pixel arrow / pixel hand + follower ring (fine pointers only) ===== */
   @media (hover:hover) and (pointer:fine){
     html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='1' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='0' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='15' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='15' width='1' height='1' fill='%23FAFAF7'/%3E%3C/svg%3E") 1 1, auto;}
-    a,button,[role="button"],label,summary,.lang-btn,.social-tile,.copy-btn,.tech,.pill,.repo-card{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='9' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='12' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3C/svg%3E") 9 1, pointer;}
+    a,button,[role="button"],label,summary,.lang-btn,.social-tile,.copy-btn,.tech,.pill{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='0' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='2' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='4' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='5' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='5' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='6' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='6' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='13' y='7' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='7' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='0' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='2' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='8' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='8' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='1' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='9' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='9' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='10' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='14' y='10' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='2' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='11' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='11' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='12' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='13' y='12' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='3' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='13' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='13' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='6' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='7' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='8' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='9' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='10' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='11' y='14' width='1' height='1' fill='%23FAFAF7'/%3E%3Crect x='12' y='14' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='4' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='5' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='6' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='7' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='9' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='10' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='11' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3Crect x='12' y='15' width='1' height='1' fill='%230A0A0A'/%3E%3C/svg%3E") 9 1, pointer;}
     input,textarea,[contenteditable]{cursor:text;}
   }
   .cursor-ring{display:none;}
@@ -562,7 +544,6 @@
       <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
       <a class="nav-link" href="#projects" data-i18n="nav.work">Work</a>
       <a class="nav-link" href="#experience" data-i18n="nav.journey">Journey</a>
-      <a class="nav-link" href="#repositories" data-i18n="nav.repos">Repos</a>
       <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
 
@@ -593,8 +574,7 @@
       <a class="m-link" href="#about"><span class="m-idx">01</span><span data-i18n="nav.about">About</span></a>
       <a class="m-link" href="#projects"><span class="m-idx">02</span><span data-i18n="nav.work">Work</span></a>
       <a class="m-link" href="#experience"><span class="m-idx">03</span><span data-i18n="nav.journey">Journey</span></a>
-      <a class="m-link" href="#repositories"><span class="m-idx">04</span><span data-i18n="nav.repos">Repos</span></a>
-      <a class="m-link" href="#contact"><span class="m-idx">05</span><span data-i18n="nav.contact">Contact</span></a>
+      <a class="m-link" href="#contact"><span class="m-idx">04</span><span data-i18n="nav.contact">Contact</span></a>
     </nav>
     <div class="px-4 py-8 flex flex-wrap items-center gap-3">
       <div class="flex items-center p-1 rounded-full border-2 border-on-surface" role="group" aria-label="Language" data-i18n-aria="nav.language">
@@ -1095,28 +1075,9 @@
         <span class="sec-idx" data-i18n="certs.idx">Credentials</span>
         <h3 class="certs-title" data-i18n="certs.title">Certificates</h3>
       </div>
-      <p class="font-body-md text-body-md text-on-surface-variant max-w-md md:text-right" data-i18n="certs.sub">Courses, language certification, and committee recognition — each links to the original PDF.</p>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-md md:text-right" data-i18n="certs.sub">Language and programming certificates, each linked to its original PDF.</p>
     </div>
     <ul class="cert-grid">
-
-      <li class="card-brut cert-card">
-        <div class="flex items-center justify-between gap-3">
-          <span class="chip-ink" data-i18n="ct.committee">Committee</span>
-          <span class="tl-period">BINUS Entrepreneurship Center</span>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <p class="cert-name">First Year Program (FYP) NEXT – GEE Batch 1</p>
-          <p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="c1.sub">Awarded as Committee Member</p>
-        </div>
-        <dl class="cert-meta">
-          <div><dt data-i18n="certs.issued">Issued</dt><dd data-i18n="c1.date">27 – 29 Jul 2026</dd></div>
-          
-        </dl>
-        <div class="flex flex-wrap gap-2 mt-auto pt-1">
-          <a class="cert-action cert-action-ink" href="certificates/andreas-tri-dewa-putra.pdf" target="_blank" rel="noopener"><span data-i18n="certs.view">View PDF</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          
-        </div>
-      </li>
 
       <li class="card-brut cert-card">
         <div class="flex items-center justify-between gap-3">
@@ -1133,44 +1094,6 @@
         </dl>
         <div class="flex flex-wrap gap-2 mt-auto pt-1">
           <a class="cert-action cert-action-ink" href="certificates/beelingua-2026.pdf" target="_blank" rel="noopener"><span data-i18n="certs.view">View PDF</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          
-        </div>
-      </li>
-
-      <li class="card-brut cert-card">
-        <div class="flex items-center justify-between gap-3">
-          <span class="chip-ink" data-i18n="ct.prog">Programming</span>
-          <span class="tl-period">SoloLearn</span>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <p class="cert-name">C Intermediate</p>
-          <p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="c3.sub">Course certificate</p>
-        </div>
-        <dl class="cert-meta">
-          <div><dt data-i18n="certs.issued">Issued</dt><dd data-i18n="c3.date">26 Mar 2025</dd></div>
-          <div><dt data-i18n="certs.id">Credential ID</dt><dd class="font-mono">CC-BADWGHO0</dd></div>
-        </dl>
-        <div class="flex flex-wrap gap-2 mt-auto pt-1">
-          <a class="cert-action cert-action-ink" href="certificates/sololearn-intermediate-c.pdf" target="_blank" rel="noopener"><span data-i18n="certs.view">View PDF</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          
-        </div>
-      </li>
-
-      <li class="card-brut cert-card">
-        <div class="flex items-center justify-between gap-3">
-          <span class="chip-ink" data-i18n="ct.prog">Programming</span>
-          <span class="tl-period">SoloLearn</span>
-        </div>
-        <div class="flex flex-col gap-1.5">
-          <p class="cert-name">Introduction to C</p>
-          <p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="c3.sub">Course certificate</p>
-        </div>
-        <dl class="cert-meta">
-          <div><dt data-i18n="certs.issued">Issued</dt><dd data-i18n="c4.date">24 Mar 2025</dd></div>
-          <div><dt data-i18n="certs.id">Credential ID</dt><dd class="font-mono">CC-3NIYDQMP</dd></div>
-        </dl>
-        <div class="flex flex-wrap gap-2 mt-auto pt-1">
-          <a class="cert-action cert-action-ink" href="certificates/sololearn-c.pdf" target="_blank" rel="noopener"><span data-i18n="certs.view">View PDF</span><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           
         </div>
       </li>
@@ -1198,35 +1121,11 @@
   </div>
 </section>
 
-<!-- SECTION: REPOSITORIES -->
-<section class="py-20 md:py-28" id="repositories" aria-labelledby="repos-title">
-  <div class="sec-head lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-    <div class="flex flex-col gap-3">
-      <span class="sec-idx">04 // <span data-i18n="repos.idx">Repos</span></span>
-      <h2 id="repos-title" class="sec-title" data-i18n-html="repos.title">GitHub<br>Repositories</h2>
-    </div>
-    <div class="flex flex-col gap-4 lg:items-end max-w-md">
-      <p class="font-body-lg text-body-lg text-on-surface-variant lg:text-right" data-i18n="repos.sub">Stay tuned for upcoming projects — some are still in progress.</p>
-      <a class="btn-outline w-fit" href="https://github.com/rajaaavx" rel="noopener noreferrer" target="_blank">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
-        <span>github.com/rajaaavx</span>
-        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </a>
-    </div>
-  </div>
-  <p id="github-repos-status" class="font-mono text-[12px] uppercase tracking-[0.08em] text-on-surface-variant mb-6 hidden" role="status" aria-live="polite"></p>
-  <div id="github-repos-grid" class="repo-grid" aria-busy="true">
-    <div class="repo-skel" aria-hidden="true"></div><div class="repo-skel" aria-hidden="true"></div>
-    <div class="repo-skel hidden md:block" aria-hidden="true"></div><div class="repo-skel hidden md:block" aria-hidden="true"></div>
-    <p class="sr-only" data-i18n="repos.loading">Loading public repositories…</p>
-  </div>
-</section>
-
 <!-- SECTION: CONTACT -->
 <section class="ink-section pt-20 md:pt-32 pb-16 md:pb-24" id="contact" aria-labelledby="contact-title">
   <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
     <div class="lg:col-span-7 min-w-0 flex flex-col gap-7 contact-head">
-      <span class="sec-idx">05 // <span data-i18n="contact.idx">Contact</span></span>
+      <span class="sec-idx">04 // <span data-i18n="contact.idx">Contact</span></span>
       <h2 id="contact-title" class="sec-title contact-title" data-i18n-html="contact.title">Let's<br>Connect</h2>
       <div class="flex flex-col gap-3 max-w-xl">
         <span class="eyebrow w-fit"><span class="live-dot" aria-hidden="true"></span><span data-i18n="contact.eyebrow">Internship inquiries</span></span>
@@ -1279,150 +1178,6 @@
   </div>
 </section>
 
-<script id="github-repos">
-    /* GitHub repositories (selection logic unchanged) + Discord copy */
-    (function () {
-      var GITHUB_USER = 'rajaaavx';
-      var API_URL = 'https://api.github.com/users/' + GITHUB_USER + '/repos?sort=updated&per_page=100';
-      var MAX_REPOS = 6;
-      // Shown first, in this order; any other public repo follows by most recent push.
-      var PINNED = ['SentinelOps', 'SecureChat', 'BINUS-Syahdan-Network-Topology', 'Network-Health-Checker', 'Smart-Waste-Detection', 'ICPC-problem-solving', 'python-Sciencetific-Learning'];
-      // GitHub descriptions that are missing or still drafts.
-      var DESC = {
-        'SentinelOps': 'Home SOC lab with Wazuh, Suricata and file integrity monitoring. 4 attack scenarios mapped to MITRE ATT&CK, 4 custom detection rules, 1 incident report.',
-        'SecureChat': 'Multi-client chat server in Go with TLS 1.3, bcrypt, login lockout and rate limiting. Load-tested at 2,000 concurrent sessions, 44/44 tests passed.',
-        'Smart-Waste-Detection': 'Waste image classifier (MobileNetV2 transfer learning, Streamlit UI) for 4 categories, built for the BINUS Artificial Intelligence course.'
-      };
-      var lastRepos = null, lastState = 'loading';
-
-      function tr(key, fallback) { return (window.siteT && window.siteT(key)) || fallback; }
-      function curLang() { return document.documentElement.lang === 'id' ? 'id' : 'en'; }
-
-      function escapeHtml(value) {
-        return String(value)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function formatUpdated(iso) {
-        if (!iso) return tr('repos.unknownDate', 'Unknown date');
-        try {
-          return new Date(iso).toLocaleDateString(curLang() === 'id' ? 'id-ID' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
-        } catch (e) {
-          return iso;
-        }
-      }
-
-      function pickRepos(repos) {
-        var list = repos.filter(function (r) { return r && !r.fork; });
-        function rank(r) { var i = PINNED.indexOf(r.name); return i === -1 ? PINNED.length : i; }
-        list.sort(function (a, b) {
-          var diff = rank(a) - rank(b);
-          if (diff !== 0) return diff;
-          return new Date(b.pushed_at) - new Date(a.pushed_at);
-        });
-        return list.slice(0, MAX_REPOS);
-      }
-
-      function langDotStyle(language) {
-        var lang = (language || '').toLowerCase();
-        if (lang === 'go') return 'background:rgb(var(--c-signal));border-color:rgb(var(--c-signal))';
-        if (lang === 'python' || lang === 'jupyter notebook') return 'background:rgb(var(--c-on-surface))';
-        if (lang === 'c++' || lang === 'c') return 'background:rgb(var(--c-outline))';
-        return 'background:transparent';
-      }
-
-      var ARROW = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-      var BOOK = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>';
-
-      function renderCard(repo) {
-        var name = escapeHtml(repo.name || 'repository');
-        var url = escapeHtml(repo.html_url || ('https://github.com/' + GITHUB_USER));
-        var text = DESC[repo.name] || repo.description;
-        var desc = text
-          ? escapeHtml(text)
-          : '<span class="italic text-outline">' + escapeHtml(tr('repos.noDesc', 'No description provided.')) + '</span>';
-        var lang = repo.language ? escapeHtml(repo.language) : escapeHtml(tr('repos.noLang', 'Not specified'));
-        var updated = escapeHtml(formatUpdated(repo.pushed_at || repo.updated_at));
-
-        return (
-          '<article class="card-brut repo-card">' +
-            '<div class="flex items-center justify-between gap-3">' +
-              '<span class="chip-mono">' + escapeHtml(tr('repos.public', 'Public')) + '</span>' +
-              '<span class="repo-arrow" aria-hidden="true">' + ARROW + '</span>' +
-            '</div>' +
-            '<h3 class="flex items-center gap-2 min-w-0 text-on-surface">' + BOOK +
-              '<a class="repo-link repo-name" href="' + url + '" rel="noopener noreferrer" target="_blank">' + name + '</a>' +
-            '</h3>' +
-            '<p class="repo-desc">' + desc + '</p>' +
-            '<div class="repo-meta">' +
-              '<span class="flex items-center gap-2 text-on-surface"><span class="lang-dot" style="' + langDotStyle(repo.language) + '"></span>' + lang + '</span>' +
-              '<span>' + escapeHtml(tr('repos.updated', 'Updated')) + ' ' + updated + '</span>' +
-            '</div>' +
-          '</article>'
-        );
-      }
-
-      function setStatus(message, visible) {
-        var el = document.getElementById('github-repos-status');
-        if (!el) return;
-        el.textContent = message || '';
-        el.classList.toggle('hidden', !visible);
-      }
-
-      function profileLink() {
-        return '<a class="btn-outline w-fit" href="https://github.com/' + escapeHtml(GITHUB_USER) + '" rel="noopener noreferrer" target="_blank">github.com/' + escapeHtml(GITHUB_USER) + ARROW + '</a>';
-      }
-
-      function render() {
-        var grid = document.getElementById('github-repos-grid');
-        if (!grid) return;
-        grid.setAttribute('aria-busy', String(lastState === 'loading'));
-        if (lastState === 'ok') {
-          setStatus('', false);
-          grid.innerHTML = lastRepos.map(renderCard).join('');
-        } else if (lastState === 'empty') {
-          setStatus(tr('repos.emptyStatus', 'No public non-fork repositories found for this account.'), true);
-          grid.innerHTML = '<div class="card-brut repo-empty"><p class="font-body-md text-body-md text-on-surface-variant">' +
-            escapeHtml(tr('repos.empty', 'No repositories to display yet. Visit the profile instead:')) + '</p>' + profileLink() + '</div>';
-        } else if (lastState === 'error') {
-          setStatus(tr('repos.errorStatus', 'Could not load repositories. You can still browse GitHub directly.'), true);
-          grid.innerHTML = '<div class="card-brut repo-empty"><p class="font-body-md text-body-md text-on-surface-variant">' +
-            escapeHtml(tr('repos.error', 'Repository list unavailable (network or rate limit). Open the profile instead:')) + '</p>' + profileLink() + '</div>';
-        }
-      }
-
-      async function loadGitHubRepos() {
-        try {
-          var response = await fetch(API_URL, {
-            headers: { Accept: 'application/vnd.github+json' }
-          });
-          if (!response.ok) {
-            throw new Error('GitHub API returned ' + response.status);
-          }
-          var repos = await response.json();
-          if (!Array.isArray(repos)) {
-            throw new Error('Unexpected API response');
-          }
-          lastRepos = pickRepos(repos);
-          lastState = lastRepos.length ? 'ok' : 'empty';
-        } catch (err) {
-          lastState = 'error';
-          if (typeof console !== 'undefined' && console.warn) {
-            console.warn('GitHub repos fetch failed:', err);
-          }
-        }
-        render();
-      }
-
-      document.addEventListener('site:lang', function () { if (lastState !== 'loading') render(); });
-
-      loadGitHubRepos();
-    })();
-  </script>
 
 </div></main><!-- Mascots: two pixel routers that walk toward each other as you scroll and chat at the end -->
 <div id="mascots" class="mascots" aria-hidden="true">
@@ -1466,7 +1221,7 @@
     var I18N = {
       en: {
         'nav.tagline': 'Network & Cloud', 'nav.about': 'About', 'nav.work': 'Work', 'nav.journey': 'Journey',
-        'nav.repos': 'Repos', 'nav.contact': 'Contact', 'nav.resume': 'Resume', 'nav.language': 'Language',
+        'nav.contact': 'Contact', 'nav.resume': 'Resume', 'nav.language': 'Language',
         'nav.menuOpen': 'Open menu', 'nav.menuClose': 'Close menu',
         'nav.themeToDark': 'Switch to dark theme', 'nav.themeToLight': 'Switch to light theme',
         'hero.eyebrow': 'Network Technology & Cloud Student',
@@ -1524,14 +1279,6 @@
         'j5.desc': 'Provided on-site IT support in a 3-person team for an event with about 2,900 students, fixing login and access issues and explaining technical steps in plain language to people without an IT background.',
         'j4.sub': 'Computer Science — Network Technology',
         'j4.desc': 'Bachelor of Computer Science undergraduate, specializing in Network Technology.',
-        'repos.idx': 'Repos', 'repos.title': 'GitHub<br>Repositories',
-        'repos.sub': 'Stay tuned for upcoming projects — some are still in progress.',
-        'repos.loading': 'Loading public repositories…', 'repos.public': 'Public', 'repos.updated': 'Updated',
-        'repos.noDesc': 'No description provided.', 'repos.noLang': 'Not specified', 'repos.unknownDate': 'Unknown date',
-        'repos.emptyStatus': 'No public non-fork repositories found for this account.',
-        'repos.empty': 'No repositories to display yet. Visit the profile instead:',
-        'repos.errorStatus': 'Could not load repositories. You can still browse GitHub directly.',
-        'repos.error': 'Repository list unavailable (network or rate limit). Open the profile instead:',
         'contact.idx': 'Contact', 'contact.title': "Let's<br>Connect", 'contact.eyebrow': 'Internship inquiries',
         'contact.q': 'Looking for a motivated Network & Infrastructure intern?',
         'contact.text': 'I am enthusiastic about applying my skills in enterprise networking, cloud infrastructure, automation, and systems programming to practical engineering teams. Feel free to connect!',
@@ -1540,12 +1287,10 @@
         'contact.send': 'Send Email', 'contact.elsewhere': 'Find me elsewhere', 'contact.cv': 'Curriculum Vitae', 'contact.cvVal': 'Download PDF',
         'footer.sub': 'Computer Science, BINUS University', 'footer.top': 'Back to top', 'footer.rights': 'All Rights Reserved.',
         'certs.idx': 'Credentials', 'certs.title': 'Certificates',
-        'certs.sub': 'Courses, language certification, and committee recognition — each links to the original PDF.',
+        'certs.sub': 'Language and programming certificates, each linked to its original PDF.',
         'certs.id': 'Credential ID', 'certs.issued': 'Issued', 'certs.view': 'View PDF', 'certs.verify': 'Verify',
-        'ct.committee': 'Committee', 'ct.lang': 'Language', 'ct.prog': 'Programming',
-        'c1.sub': 'Awarded as Committee Member', 'c1.date': '27 – 29 Jul 2026',
+        'ct.lang': 'Language', 'ct.prog': 'Programming',
         'c2.sub': 'Verified certificate', 'c2.date': 'Jul 2026',
-        'c3.sub': 'Course certificate', 'c3.date': '26 Mar 2025', 'c4.date': '24 Mar 2025',
         'c5.sub': 'Valid until 05 Dec 2027', 'c5.date': '05 Dec 2024',
         'meta.title': 'Andreas Tri Dewa Putra // Technical Portfolio',
         'meta.desc': 'Andreas Tri Dewa Putra — Computer Science student at BINUS University (Network Technology), focused on cloud infrastructure, networking, security, automation, and system programming.',
@@ -1555,7 +1300,7 @@
       },
       id: {
         'nav.tagline': 'Jaringan & Cloud', 'nav.about': 'Tentang', 'nav.work': 'Proyek', 'nav.journey': 'Perjalanan',
-        'nav.repos': 'Repositori', 'nav.contact': 'Kontak', 'nav.resume': 'CV', 'nav.language': 'Bahasa',
+        'nav.contact': 'Kontak', 'nav.resume': 'CV', 'nav.language': 'Bahasa',
         'nav.menuOpen': 'Buka menu', 'nav.menuClose': 'Tutup menu',
         'nav.themeToDark': 'Ganti ke tema gelap', 'nav.themeToLight': 'Ganti ke tema terang',
         'hero.eyebrow': 'Mahasiswa Network Technology & Cloud',
@@ -1613,14 +1358,6 @@
         'j5.desc': 'Memberikan IT support di lokasi dalam tim 3 orang untuk acara dengan sekitar 2.900 mahasiswa: mengatasi kendala login dan akses, serta menjelaskan langkah teknis dengan bahasa sederhana kepada orang tanpa latar belakang IT.',
         'j4.sub': 'Computer Science — Network Technology',
         'j4.desc': 'Mahasiswa S1 Ilmu Komputer dengan peminatan Network Technology.',
-        'repos.idx': 'Repositori', 'repos.title': 'Repositori<br>GitHub',
-        'repos.sub': 'Nantikan proyek-proyek berikutnya — beberapa masih dalam pengerjaan.',
-        'repos.loading': 'Memuat repositori publik…', 'repos.public': 'Publik', 'repos.updated': 'Diperbarui',
-        'repos.noDesc': 'Belum ada deskripsi.', 'repos.noLang': 'Tidak disebutkan', 'repos.unknownDate': 'Tanggal tidak diketahui',
-        'repos.emptyStatus': 'Tidak ada repositori publik (non-fork) untuk akun ini.',
-        'repos.empty': 'Belum ada repositori untuk ditampilkan. Kunjungi profilnya:',
-        'repos.errorStatus': 'Repositori gagal dimuat. Kamu tetap bisa membuka GitHub secara langsung.',
-        'repos.error': 'Daftar repositori tidak tersedia (jaringan atau batas akses). Buka profilnya:',
         'contact.idx': 'Kontak', 'contact.title': 'Mari<br>Terhubung', 'contact.eyebrow': 'Pertanyaan magang',
         'contact.q': 'Mencari intern Network & Infrastructure yang termotivasi?',
         'contact.text': 'Saya antusias menerapkan kemampuan di bidang enterprise networking, cloud infrastructure, otomasi, dan systems programming dalam tim engineering yang nyata. Jangan ragu untuk menghubungi saya!',
@@ -1629,12 +1366,10 @@
         'contact.send': 'Kirim Email', 'contact.elsewhere': 'Temukan saya di', 'contact.cv': 'Curriculum Vitae', 'contact.cvVal': 'Unduh PDF',
         'footer.sub': 'Computer Science, BINUS University', 'footer.top': 'Kembali ke atas', 'footer.rights': 'Hak cipta dilindungi.',
         'certs.idx': 'Kredensial', 'certs.title': 'Sertifikat',
-        'certs.sub': 'Kursus, sertifikasi bahasa, dan penghargaan kepanitiaan — masing-masing tertaut ke PDF aslinya.',
+        'certs.sub': 'Sertifikat bahasa dan pemrograman, masing-masing tertaut ke PDF aslinya.',
         'certs.id': 'ID Kredensial', 'certs.issued': 'Terbit', 'certs.view': 'Lihat PDF', 'certs.verify': 'Verifikasi',
-        'ct.committee': 'Kepanitiaan', 'ct.lang': 'Bahasa', 'ct.prog': 'Pemrograman',
-        'c1.sub': 'Diberikan sebagai Anggota Panitia', 'c1.date': '27 – 29 Jul 2026',
+        'ct.lang': 'Bahasa', 'ct.prog': 'Pemrograman',
         'c2.sub': 'Sertifikat terverifikasi', 'c2.date': 'Jul 2026',
-        'c3.sub': 'Sertifikat kursus', 'c3.date': '26 Mar 2025', 'c4.date': '24 Mar 2025',
         'c5.sub': 'Berlaku hingga 05 Des 2027', 'c5.date': '05 Des 2024',
         'meta.title': 'Andreas Tri Dewa Putra // Portofolio Teknis',
         'meta.desc': 'Andreas Tri Dewa Putra — mahasiswa Computer Science di BINUS University (Network Technology) yang berfokus pada cloud infrastructure, networking, keamanan, otomasi, dan system programming.',
@@ -1852,7 +1587,7 @@
       var ring = document.createElement('div');
       ring.className = 'cursor-ring'; ring.setAttribute('aria-hidden', 'true');
       document.body.appendChild(ring);
-      var HOT = 'a, button, [role="button"], .social-tile, .copy-btn, .tech, .pill, .repo-card, .lang-btn';
+      var HOT = 'a, button, [role="button"], .social-tile, .copy-btn, .tech, .pill, .lang-btn';
       var BIG = '.hero-name, .sec-title, .contact-title, .work-title, .tl-num, .certs-title, .footer-mark, #gpa-num';
       var mx = -100, my = -100, rx = -100, ry = -100, running = false;
       function loop() {
@@ -2155,7 +1890,7 @@
 
     /* --- motion: scroll reveal + timeline draw (skipped under reduced motion) --- */
     if (root.classList.contains('motion-ok') && 'IntersectionObserver' in window) {
-      var REVEAL = '.sec-head, .bento > *, .work, .tl-item, .certs > div:first-child, .cert-card, #github-repos-grid, #contact .grid > div, .footer-mark';
+      var REVEAL = '.sec-head, .bento > *, .work, .tl-item, .certs > div:first-child, .cert-card, #contact .grid > div, .footer-mark';
       var targets = Array.prototype.slice.call(document.querySelectorAll(REVEAL)).filter(function (el) {
         return el.getBoundingClientRect().top > window.innerHeight * 0.92;   // leave what is already on screen alone
       });
