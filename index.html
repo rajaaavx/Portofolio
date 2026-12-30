@@ -233,6 +233,27 @@
   .tl-year{position:relative;display:flex;align-items:center;gap:14px;}
   .tl-num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(52px,14vw,72px);line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgb(var(--c-on-surface));}
   .tl-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgb(var(--c-on-surface));color:rgb(var(--c-surface));box-shadow:3px 3px 0 0 rgb(var(--c-signal));}
+  /* event folder: fans its photos out on hover, focus or tap */
+  .folder{--fw:84px;position:relative;isolation:isolate;flex:none;width:var(--fw);}
+  .folder-back,.folder-front{position:absolute;left:0;width:100%;pointer-events:none;background:rgb(var(--c-on-surface));}
+  .folder-back{z-index:1;top:0;height:calc(var(--fw)*.76);border-radius:0 8px 8px 8px;margin-top:8px;}
+  .folder-back::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:36%;height:9px;border-radius:6px 6px 0 0;background:inherit;}
+  .folder-front{z-index:3;top:calc(var(--fw)*.16 + 8px);height:calc(var(--fw)*.6);border-radius:6px 6px 8px 8px;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;}
+  .folder-photos{position:absolute;z-index:2;left:50%;top:14px;width:0;height:0;transition:margin .4s cubic-bezier(.2,.8,.2,1);}
+  .folder-photo{position:absolute;left:calc(var(--fw)*-.72);top:0;width:calc(var(--fw)*1.44);aspect-ratio:4/3;padding:0;border:3px solid rgb(var(--c-surface-lowest));border-radius:6px;overflow:hidden;background:rgb(var(--c-surface-lowest));box-shadow:0 0 0 1.5px rgb(var(--c-on-surface));transform-origin:50% 0;transform:scale(.56);transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+  .folder-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--py,50%);filter:grayscale(1);transition:filter .2s;}
+  .folder-btn{position:relative;z-index:4;display:block;width:100%;padding:calc(var(--fw)*.76 + 18px) 0 0;text-align:center;border-radius:8px;}
+  .folder-name{display:block;margin:0 -14px;font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;line-height:1.3;color:rgb(var(--c-on-surface));}
+  .folder-hint{display:block;margin:2px -14px 0;font-size:12px;line-height:1.3;color:rgb(var(--c-outline));}
+  .folder.open .folder-front{transform:perspective(260px) rotateX(-32deg);box-shadow:0 -1.5px 0 0 rgb(var(--c-surface));}
+  .folder.open{z-index:5;}
+  .folder.open .folder-photo{transform:translate(var(--px,0),calc(var(--fw)*-1)) rotate(var(--pr,0deg));}
+  .folder.open .folder-photo:hover,.folder.open .folder-photo:focus-visible{z-index:1;transform:translate(var(--px,0),calc(var(--fw)*-1.08)) scale(1.06);}
+  .folder-photo:hover img,.folder-photo:focus-visible img{filter:none;}
+  .photo-view{max-width:min(92vw,900px);padding:0;border:2px solid rgb(var(--c-on-surface));border-radius:16px;overflow:hidden;background:rgb(var(--c-surface-lowest));color:rgb(var(--c-on-surface));}
+  .photo-view::backdrop{background:rgb(0 0 0/.75);}
+  .photo-view img{display:block;width:auto;height:auto;max-width:100%;max-height:74vh;margin:0 auto;}
+  .photo-view form{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-top:2px solid rgb(var(--c-on-surface));}
   .tl-card{gap:18px;}
   .tl-period{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgb(var(--c-outline));}
   .tl-role{font-family:"Space Grotesk",sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(20px,2.4vw,26px);line-height:1.08;letter-spacing:-.025em;color:rgb(var(--c-on-surface));}
@@ -250,6 +271,9 @@
     .tl-rev .tl-year{grid-column:2;justify-content:flex-start;flex-direction:row-reverse;}
     .tl-num{font-size:clamp(96px,10vw,152px);-webkit-text-stroke-width:2.5px;}
     .tl-badge{width:56px;height:56px;border-radius:14px;}
+    .folder{--fw:104px;}
+    .tl-year:has(.folder){gap:26px;}
+    .tl-rev .folder.open .folder-photos{margin-left:36px;}
   }
   /* ===== Stage 7: repositories ===== */
   .repo-grid{display:grid;grid-template-columns:1fr;gap:24px;}
@@ -881,9 +905,17 @@
   <ol class="timeline">
 
     <li class="tl-item">
-      <div class="tl-year" aria-hidden="true">
-        <span class="tl-num">2026</span>
-        <span class="tl-badge"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+      <div class="tl-year">
+        <span class="tl-num" aria-hidden="true">2026</span>
+        <div class="folder">
+          <span class="folder-back" aria-hidden="true"></span>
+          <div class="folder-photos" id="j1-photos">
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg"><img src="assets/journey/fyp-2026.webp" width="1200" height="675" alt="First Year Program 2026, BINUS University" data-i18n-alt="j1.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/fyp-2026-certificate.webp" width="1200" height="848" alt="First Year Program 2026 committee certificate" data-i18n-alt="j1.p2" loading="lazy" decoding="async"></button>
+          </div>
+          <span class="folder-front" aria-hidden="true"></span>
+          <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j1-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
+        </div>
       </div>
       <span class="tl-node" aria-hidden="true"></span>
       <article class="card-brut tl-card" aria-labelledby="j1-role">
@@ -905,9 +937,17 @@
     </li>
 
     <li class="tl-item tl-rev">
-      <div class="tl-year" aria-hidden="true">
-        <span class="tl-num">2025</span>
-        <span class="tl-badge"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></span>
+      <div class="tl-year">
+        <span class="tl-num" aria-hidden="true">2025</span>
+        <div class="folder">
+          <span class="folder-back" aria-hidden="true"></span>
+          <div class="folder-photos" id="j2-photos">
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:80%"><img src="assets/journey/bifest-2025.webp" width="1200" height="900" alt="BINUS Festival committee, Nov 2025" data-i18n-alt="j2.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/bifest-2026.webp" width="1200" height="844" alt="BINUS Festival committee, May 2026" data-i18n-alt="j2.p2" loading="lazy" decoding="async"></button>
+          </div>
+          <span class="folder-front" aria-hidden="true"></span>
+          <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j2-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
+        </div>
       </div>
       <span class="tl-node" aria-hidden="true"></span>
       <article class="card-brut tl-card" aria-labelledby="j2-role">
@@ -928,9 +968,17 @@
     </li>
 
     <li class="tl-item">
-      <div class="tl-year" aria-hidden="true">
-        <span class="tl-num">2025</span>
-        <span class="tl-badge"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 3.5 6"/></svg></span>
+      <div class="tl-year">
+        <span class="tl-num" aria-hidden="true">2025</span>
+        <div class="folder">
+          <span class="folder-back" aria-hidden="true"></span>
+          <div class="folder-photos" id="j3-photos">
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:28%"><img src="assets/journey/tfi-class.webp" width="825" height="1100" alt="Teaching number writing at the kindergarten, Oct 2025" data-i18n-alt="j3.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/tfi-group.webp" width="1200" height="900" alt="With the students and teaching team, Oct 2025" data-i18n-alt="j3.p2" loading="lazy" decoding="async"></button>
+          </div>
+          <span class="folder-front" aria-hidden="true"></span>
+          <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j3-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
+        </div>
       </div>
       <span class="tl-node" aria-hidden="true"></span>
       <article class="card-brut tl-card" aria-labelledby="j3-role">
@@ -950,9 +998,17 @@
     </li>
 
     <li class="tl-item tl-rev">
-      <div class="tl-year" aria-hidden="true">
-        <span class="tl-num">2025</span>
-        <span class="tl-badge"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+      <div class="tl-year">
+        <span class="tl-num" aria-hidden="true">2025</span>
+        <div class="folder">
+          <span class="folder-back" aria-hidden="true"></span>
+          <div class="folder-photos" id="j5-photos">
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:85%"><img src="assets/journey/it-support-1.webp" width="1200" height="883" alt="First Year Program 2025 committee" data-i18n-alt="j5.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg;--py:72%"><img src="assets/journey/it-support-2.webp" width="825" height="1100" alt="First Year Program 2025 committee in the BINUS atrium" data-i18n-alt="j5.p2" loading="lazy" decoding="async"></button>
+          </div>
+          <span class="folder-front" aria-hidden="true"></span>
+          <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j5-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
+        </div>
       </div>
       <span class="tl-node" aria-hidden="true"></span>
       <article class="card-brut tl-card" aria-labelledby="j5-role">
@@ -993,6 +1049,11 @@
     </li>
 
   </ol>
+
+  <dialog class="photo-view" id="photo-view" aria-labelledby="photo-cap">
+    <img alt="">
+    <form method="dialog"><p id="photo-cap" class="font-body-sm text-body-sm"></p><button class="btn-ink shrink-0" data-i18n="photo.close">Close</button></form>
+  </dialog>
 
   <!-- Certificates (part of Journey) -->
   <div class="certs" id="certificates">
@@ -1413,6 +1474,11 @@
         'journey.sub': 'Committees, community projects, and education — from campus events to the classroom.',
         'journey.cert': 'View certificate',
         'jc.committee': 'Committee', 'jc.social': 'Social Impact & Education', 'jc.academic': 'Academic',
+        'folder.name': 'Event archive', 'folder.hint': 'Open folder', 'folder.pick': 'Pick a photo', 'photo.close': 'Close',
+        'j1.p1': 'First Year Program 2026, BINUS University', 'j1.p2': 'First Year Program 2026 committee certificate',
+        'j2.p1': 'BINUS Festival committee, Nov 2025', 'j2.p2': 'BINUS Festival committee, May 2026',
+        'j3.p1': 'Teaching number writing at the kindergarten, Oct 2025', 'j3.p2': 'With the students and teaching team, Oct 2025',
+        'j5.p1': 'First Year Program 2025 committee', 'j5.p2': 'First Year Program 2025 committee in the BINUS atrium',
         'j1.role': 'Coordination Committee, BINUS Entrepreneurship Center', 'j1.period': 'Jun – Jul 2026', 'j1.t1': 'Event Coordination',
         'j1.desc': 'Coordinated an event for 3,000+ students, introducing participating businesses to them; delivered opening remarks.',
         'j2.role': 'Data Entry & Event Coordinator, BINUS Festival', 'j2.period': 'Sep 2025 – May 2026', 'j2.t1': 'Attendance Data & Event Logistics',
@@ -1497,6 +1563,11 @@
         'journey.sub': 'Kepanitiaan, proyek komunitas, dan pendidikan — dari acara kampus hingga ruang kelas.',
         'journey.cert': 'Lihat sertifikat',
         'jc.committee': 'Kepanitiaan', 'jc.social': 'Dampak Sosial & Pendidikan', 'jc.academic': 'Akademik',
+        'folder.name': 'Arsip acara', 'folder.hint': 'Buka folder', 'folder.pick': 'Pilih foto', 'photo.close': 'Tutup',
+        'j1.p1': 'First Year Program 2026, BINUS University', 'j1.p2': 'Sertifikat panitia First Year Program 2026',
+        'j2.p1': 'Panitia BINUS Festival, Nov 2025', 'j2.p2': 'Panitia BINUS Festival, Mei 2026',
+        'j3.p1': 'Mengajar menulis angka di PAUD, Okt 2025', 'j3.p2': 'Bersama murid dan tim pengajar, Okt 2025',
+        'j5.p1': 'Panitia First Year Program 2025', 'j5.p2': 'Panitia First Year Program 2025 di atrium BINUS',
         'j1.role': 'Panitia Koordinasi, BINUS Entrepreneurship Center', 'j1.period': 'Jun – Jul 2026', 'j1.t1': 'Koordinasi Acara',
         'j1.desc': 'Mengoordinasi acara untuk 3.000+ mahasiswa dan memperkenalkan bisnis peserta kepada mereka; menyampaikan kata sambutan pembuka.',
         'j2.role': 'Data Entry & Koordinator Acara, BINUS Festival', 'j2.period': 'Sep 2025 – Mei 2026', 'j2.t1': 'Data Kehadiran & Logistik Acara',
@@ -2015,6 +2086,38 @@
       var role = document.querySelector('[data-i18n="hero.role"]');
       if (role) glitchText(role, START + 750, 700);
       document.querySelectorAll('.status-strip dd').forEach(function (dd, i) { glitchText(dd, START + 950 + i * 130, 520); });
+    })();
+
+    /* --- journey folders: hover, keyboard focus or a tap opens them; one click on a photo enlarges it --- */
+    (function () {
+      var view = document.getElementById('photo-view'), folders = document.querySelectorAll('.folder');
+      function set(f, open) {
+        var hint = f.querySelector('.folder-hint');
+        clearTimeout(f.closing);
+        f.classList.toggle('open', open);
+        f.querySelector('.folder-btn').setAttribute('aria-expanded', String(open));
+        hint.setAttribute('data-i18n', open ? 'folder.pick' : 'folder.hint'); hint.textContent = t(hint.getAttribute('data-i18n'));
+      }
+      function show(img) {
+        var big = view.querySelector('img');
+        big.src = img.src; big.alt = img.alt; view.querySelector('#photo-cap').textContent = img.alt; view.showModal();
+      }
+      folders.forEach(function (f) {
+        f.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') set(f, true); });
+        f.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') f.closing = setTimeout(set, 180, f, false); });
+        f.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) set(f, true); });
+        f.addEventListener('focusout', function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget) && !view.contains(e.relatedTarget)) set(f, false); });
+        f.querySelector('.folder-btn').addEventListener('click', function () {   // a tap opens; once open it shows the first photo
+          if (f.classList.contains('open')) show(f.querySelector('img')); else set(f, true);
+        });
+        f.querySelectorAll('.folder-photo').forEach(function (b) {
+          b.addEventListener('click', function () { show(b.querySelector('img')); });
+        });
+      });
+      document.addEventListener('pointerdown', function (e) {
+        folders.forEach(function (f) { if (!f.contains(e.target) && !view.contains(e.target)) set(f, false); });
+      });
+      view.addEventListener('click', function (e) { if (e.target === view) view.close(); });
     })();
 
     /* --- motion: scroll reveal + timeline draw (skipped under reduced motion) --- */
