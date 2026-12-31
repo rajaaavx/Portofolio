@@ -76,7 +76,8 @@ Light-mode signal is darkened to `#15803D` so green text keeps ≥ 4.5:1 contras
 
 ## Motion
 
-Vanilla IntersectionObserver + CSS only: reveal-on-scroll, hero name line rise, timeline line draw,
+On load only the hero name glitches: the logo curtain, role, buttons and facts bar just fade, and the cards fall.
+Vanilla IntersectionObserver + CSS only: reveal-on-scroll, timeline line draw,
 card hover lift, live clock. Everything is disabled under `prefers-reduced-motion`.
 
 **Mascots:** two pixel routers roam the bottom edge of every section and pick random things to do (walk, dash, hop, dance, sleep, chat, chase).

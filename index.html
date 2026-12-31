@@ -440,7 +440,7 @@
   .motion-ok [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms);}
   .motion-ok [data-reveal].is-in{opacity:1;transform:none;}
   @keyframes heroLine{from{opacity:0;transform:translateY(55%);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-10% -5% -10% -5%)}}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}}
   @keyframes pillIn{from{opacity:0;transform:translateY(14px) rotate(0deg) scale(.92)}to{opacity:1;transform:rotate(var(--r,0deg))}}
   /* name: glitch flicker while the letters scramble (JS), then settles */
   .motion-ok .hero-name>span{display:block;animation:glitchIn .5s steps(1) backwards 2.25s;}
@@ -459,16 +459,13 @@
   .hero-name.glitch-done>span{animation:glitchFlash .35s steps(2) 1;}
   .motion-ok .hero-name.entered>span{animation:none;}
   @keyframes glitchFlash{0%{text-shadow:-.05em 0 0 rgb(var(--c-signal));transform:translateX(.02em)}100%{text-shadow:none;transform:none}}
-  /* cards and buttons fall in with JS physics; hidden until their drop starts */
+  /* cards fall in with JS physics; hidden until their drop starts */
   .drop-ready .drop-item{opacity:0;}
-  .drop-item.dropping{opacity:1;will-change:transform;transition:none!important;animation:none!important;}
-  /* whoami typing caret, generic text glitch, and wait states (driven by JS) */
+  /* whoami typing caret (driven by JS) */
   .type-caret{display:inline-block;width:.6em;height:1.15em;margin-left:2px;vertical-align:-.2em;background:rgb(var(--c-signal));animation:blink 1s steps(1) infinite;}
   .type-caret.fade{opacity:0;transition:opacity .4s;}
-  .glitch-wait{opacity:0;}
-  .glitchy{animation:glitchJitter .38s steps(1) infinite;text-shadow:-2px 0 0 rgb(var(--c-signal)),2px 0 0 rgb(var(--c-on-surface)/.3);}
-  .glitch-flash{animation:glitchFlash .3s steps(2) 1;}
-  .motion-ok .status-strip{animation:fadeUp .7s ease backwards 2.05s;}
+  .motion-ok .hero-foot{animation:fadeIn .9s ease backwards 1.7s;}
+  .motion-ok .status-strip{animation:fadeIn .9s ease backwards 2s;}
   /* timeline draw: ::before = faint track, ::after = ink line scaled by scroll progress */
   .motion-ok .timeline::before{background:rgb(var(--c-on-surface)/.15);}
   .tl-line{position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));transform-origin:top;transform:scaleY(var(--tl,0));}
@@ -2290,18 +2287,18 @@
       hero.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { txt.style.removeProperty('--mx'); txt.style.removeProperty('--my'); } });
     })();
 
-    /* --- hero entrance: glitching name + pills that fall with simple physics --- */
+    /* --- hero entrance: the name glitches, the cards fall, everything else fades in (CSS) --- */
     (function () {
       if (!root.classList.contains('motion-ok')) return;
       var START = 1250;                                    // ms after navigation, i.e. as the curtain clears
       var T0 = performance.now(), since = function () { return performance.now() - T0; };
 
-      /* intro: scattered characters snap together into the logo, it glitches, then the screen tears open.
+      /* intro: scattered characters snap together into the logo, then the curtain fades out.
          Drawn on one canvas; every frame depends only on the time t (seconds). */
       (function () {
         var box = document.getElementById('intro'), cv = box && box.querySelector('canvas'), ctx = cv && cv.getContext('2d');
         if (!ctx) { if (box) box.style.display = 'none'; return; }
-        var LOCK = .6, TEAR = 1.15, END = 1.65;
+        var LOCK = .6, FADE = 1.15, END = 1.65;
         var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         cv.width = W * dpr; cv.height = H * dpr;
         var css = getComputedStyle(root);
@@ -2320,9 +2317,6 @@
           ps.push({ x: lx + px * k, y: ly + py * k, sx: rand(0, W), sy: rand(0, H), late: rand(0, .15),
             c: GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), green: Math.random() < .22 });
         }
-        var strips = [];
-        for (var y = 0; y < H;) { var h = rand(H * .03, H * .11); strips.push({ y: y, h: Math.min(h, H - y), d: strips.length % 2 ? 1 : -1, late: rand(0, .16) }); y += h; }
-
         function gather(t) {                                      // from all over the screen straight into the logo
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ps.forEach(function (p) {
@@ -2334,21 +2328,7 @@
           });
           ctx.globalAlpha = 1;
         }
-        function mark(dx, fill) { ctx.save(); ctx.translate(lx + dx, ly); ctx.scale(k, k); ctx.fillStyle = fill; ctx.fill(logo); ctx.restore(); }
-        function glitchLogo(g) {
-          if (g < .02) { mark(0, FG); return; }
-          for (var y = ly; y < ly + size;) {                     // cut into bands, each shifted on its own
-            var h = rand(size * .04, size * .2), dx = Math.random() < .3 + g * .6 ? rand(-1, 1) * size * .5 * g : 0;
-            ctx.save(); ctx.beginPath(); ctx.rect(0, y, W, h + .5); ctx.clip();
-            mark(dx - size * .07 * g, GREEN); mark(dx, FG); ctx.restore();
-            y += h;
-          }
-          for (var i = 0; i < 16 * g; i++) {
-            ctx.fillStyle = Math.random() < .4 ? GREEN : FG; ctx.globalAlpha = rand(.2, .8);
-            ctx.fillRect(rand(-.1, 1) * W, rand(0, H), rand(.04, .3) * W * g, rand(1, 5));
-          }
-          ctx.globalAlpha = 1;
-        }
+        function mark() { ctx.save(); ctx.translate(lx, ly); ctx.scale(k, k); ctx.fillStyle = FG; ctx.fill(logo); ctx.restore(); }
         function shockwave(t) {
           [0, .1].forEach(function (late, i) {
             var q = clamp((t - LOCK - late) / .6); if (!q || q === 1) return;
@@ -2358,28 +2338,14 @@
           });
           ctx.globalAlpha = 1;
         }
-        var still = null;
-        function tear(t) {
-          if (!still) { still = document.createElement('canvas'); still.width = cv.width; still.height = cv.height; ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H); mark(0, FG); still.getContext('2d').drawImage(cv, 0, 0); }
-          box.style.background = 'transparent';
-          ctx.clearRect(0, 0, W, H);
-          strips.forEach(function (s) {
-            var q = clamp((t - TEAR - s.late) / (END - TEAR - .16)), dx = s.d * W * 1.02 * q * q * q;
-            ctx.drawImage(still, 0, s.y * dpr, cv.width, s.h * dpr, dx, s.y, W, s.h + .5);
-            if (q) { ctx.fillStyle = GREEN; ctx.fillRect(s.d > 0 ? dx - 6 : dx + W, s.y, 6, s.h); }
-          });
-        }
         (function frame() {
           var t = since() / 1000;
           if (t >= END) { box.style.display = 'none'; return; }
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          if (t >= TEAR) tear(t);
-          else {
-            ctx.globalAlpha = t < LOCK ? .38 : 1;                  // older frames fade out as motion trails
-            ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
-            if (t < LOCK) gather(t);
-            else { shockwave(t); glitchLogo(Math.max(1 - (t - LOCK) / .38, t > TEAR - .1 ? .5 : 0)); }
-          }
+          ctx.globalAlpha = t < LOCK ? .38 : 1;                    // older frames fade out as motion trails
+          ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+          if (t < LOCK) gather(t); else { shockwave(t); mark(); }
+          if (t > FADE) box.style.opacity = 1 - (t - FADE) / (END - FADE);
           requestAnimationFrame(frame);
         })();
       })();
@@ -2424,39 +2390,6 @@
       }
 
       root.classList.add('drop-ready');
-
-      /* falling buttons: gravity + damped bounce + squash, springy sway and rotation into place */
-      function targetRot(el) { var r = parseFloat(getComputedStyle(el).getPropertyValue('--r')); return isNaN(r) ? 0 : r; }
-      function drop(el, delay) {
-        setTimeout(function () {
-          var G = 3200, y = -(220 + Math.random() * 180), vy = 0;
-          var x = (Math.random() - .5) * 60, vx = 0;
-          var tr = targetRot(el), rot = tr + (Math.random() < .5 ? -1 : 1) * (12 + Math.random() * 18), vr = 0;
-          var squash = 0, prev = null, bounces = 0, t0 = since();
-          el.classList.add('dropping');
-          (function frame(ts) {
-            if (prev === null) prev = ts;
-            var dt = Math.min(1 / 30, (ts - prev) / 1000); prev = ts;
-            vy += G * dt; y += vy * dt;
-            if (y > 0) { y = 0; if (Math.abs(vy) > 90 && bounces < 4) { vy = -vy * (bounces ? .32 : .42); squash = Math.min(1, Math.abs(vy) / 900 + .35); vr += (Math.random() - .5) * 140; bounces++; } else vy = 0; }
-            vx += (-90 * x - 11 * vx) * dt; x += vx * dt;                 // spring back to its spot
-            vr += (-70 * (rot - tr) - 9 * vr) * dt; rot += vr * dt;      // spring into its resting tilt
-            squash *= Math.pow(.0015, dt);
-            var sx = 1 + .12 * squash, sy = 1 - .16 * squash;
-            el.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
-            el.style.transformOrigin = '50% 100%';
-            var settled = y === 0 && vy === 0 && Math.abs(x) < .3 && Math.abs(vx) < 2 && Math.abs(rot - tr) < .2 && Math.abs(vr) < 2 && squash < .01;
-            if (settled || since() - t0 > 3200) {
-              el.style.transform = ''; el.style.transformOrigin = ''; el.classList.remove('dropping', 'drop-item');
-              return;
-            }
-            requestAnimationFrame(frame);
-          })(since());
-        }, delay);
-      }
-      var btns = Array.prototype.slice.call(document.querySelectorAll('.hero .btn-ink, .hero .btn-outline'));
-      btns.forEach(function (el) { el.classList.add('drop-item'); });
-      btns.forEach(function (el, i) { drop(el, Math.max(0, START + 1000 - since()) + i * 140); });
 
       /* focus cards: rigid bodies that land on the letters; drag to pick one up, let go to throw it */
       (function () {
@@ -2548,7 +2481,7 @@
           stage.addEventListener('pointercancel', release);
           stage.addEventListener('lostpointercapture', release);
 
-          new ResizeObserver(function () { buildFloor(); bodies.forEach(toss); showStill(); wake(); }).observe(h1);   // also fires once at the start
+          new ResizeObserver(function () { buildFloor(); bodies.forEach(toss); wake(); requestAnimationFrame(showStill); }).observe(h1);   // also fires once at the start
           new IntersectionObserver(function (en) { visible = en[0].isIntersecting; wake(); }).observe(stage);
         }
       })();
@@ -2580,46 +2513,6 @@
         setTimeout(typeAll, Math.max(0, START + 450 - since()));
       }
 
-      /* everything else below the name: scramble-glitch into the real text */
-      var POOL_U = 'ABDEHKNOPRSTUXZ#%&$@0123456789', POOL_L = 'abdehknoprstuxz#%&$@0123456789';
-      function glitchText(el, delay, dur) {
-        el.classList.add('glitch-wait');
-        setTimeout(function () {
-          var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;   // collected now, after translations are applied
-          while ((n = w.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
-          if (!nodes.length) { el.classList.remove('glitch-wait'); return; }
-          var finals = nodes.map(function (x) { return x.nodeValue; });
-          var total = finals.join('').length, t0 = since(), last = 0;
-          var h = el.offsetHeight; el.style.minHeight = h + 'px';
-          el.classList.remove('glitch-wait'); el.classList.add('glitchy');
-          (function tick() {
-            var now = since();
-            if (now - last > 45) {
-              last = now;
-              var k = Math.max(0, Math.min(1, (now - t0 - 180) / dur)), locked = Math.floor(k * total), used = 0;
-              nodes.forEach(function (x, i) {
-                var f = finals[i], keep = Math.max(0, Math.min(f.length, locked - used)), s2 = '';
-                for (var j = 0; j < f.length; j++) {
-                  var ch = f[j];
-                  if (j < keep || /\s|[·:,.()]/.test(ch)) s2 += ch;
-                  else { var pool = ch === ch.toLowerCase() && ch !== ch.toUpperCase() ? POOL_L : POOL_U; s2 += pool.charAt(Math.floor(Math.random() * pool.length)); }
-                }
-                x.nodeValue = s2; used += f.length;
-              });
-              if (k >= 1) {
-                nodes.forEach(function (x, i) { x.nodeValue = finals[i]; });
-                el.classList.remove('glitchy'); el.classList.add('glitch-flash'); el.style.minHeight = '';
-                setTimeout(function () { el.classList.remove('glitch-flash'); }, 320);
-                return;
-              }
-            }
-            requestAnimationFrame(tick);
-          })();
-        }, Math.max(0, delay - since()));
-      }
-      var role = document.querySelector('[data-i18n="hero.role"]');
-      if (role) glitchText(role, START + 750, 700);
-      document.querySelectorAll('.status-strip dd').forEach(function (dd, i) { glitchText(dd, START + 950 + i * 130, 520); });
     })();
 
     /* --- journey folders: hover, keyboard focus or a tap opens them; one click on a photo enlarges it --- */
