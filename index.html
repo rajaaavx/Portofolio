@@ -2713,10 +2713,11 @@
         var drawTimeline = function (now) {                      // the line eases towards the scroll position, so it trails a little
           var r = tl.getBoundingClientRect(), len = r.height - 16, first = cur === null, was = cur;
           var goal = Math.max(0, Math.min(len, window.innerHeight * 0.62 - r.top - 8));
-          cur = first ? goal : cur + (goal - cur) * (1 - Math.exp(-Math.min(now - last, 50) / 230));
+          cur = first ? goal : cur + (goal - cur) * (1 - Math.exp(-Math.max(0, Math.min(now - last, 50)) / 230));
           last = now;
           if (Math.abs(goal - cur) < 0.3) cur = goal;
           running = cur !== goal;
+          if (running) requestAnimationFrame(drawTimeline);       // before the return below: with a coarse clock (iOS) a frame can pass without moving
           if (cur === was && len === seen) return;                // nothing moved: off screen, or already caught up
           seen = len;
           var tops = Array.prototype.map.call(items, function (it) { var n = it.querySelector('.tl-node').getBoundingClientRect(); return n.top + n.height / 2 - r.top - 8; });
@@ -2728,7 +2729,6 @@
             it.classList.toggle('tl-on', on);
             if (!first) { replay(it, 'tl-hit'); replay(mark, 'hit'); }
           });
-          if (running) requestAnimationFrame(drawTimeline);
         };
         var wake = function () { if (!running) { running = true; last = performance.now(); requestAnimationFrame(drawTimeline); } };
         window.addEventListener('scroll', wake, { passive: true });
