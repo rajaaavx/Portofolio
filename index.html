@@ -471,8 +471,8 @@
   .motion-ok .status-strip{animation:fadeUp .7s ease backwards 2.05s;}
   /* timeline draw: ::before = faint track, ::after = ink line scaled by scroll progress */
   .motion-ok .timeline::before{background:rgb(var(--c-on-surface)/.15);}
-  .motion-ok .timeline::after{content:"";position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));transform-origin:top;transform:scaleY(var(--tl,0));}
-  @media (min-width:1024px){.motion-ok .tl-mark{left:50%;} .motion-ok .timeline::after{left:50%;transform:translateX(-1px) scaleY(var(--tl,0));}}
+  .tl-line{position:absolute;top:8px;bottom:8px;left:9px;width:2px;background:rgb(var(--c-on-surface));transform-origin:top;transform:scaleY(var(--tl,0));}
+  @media (min-width:1024px){.motion-ok .tl-mark{left:50%;} .tl-line{left:50%;transform:translateX(-1px) scaleY(var(--tl,0));}}
   /* the upside-down logo rides the tip of the line; passing a year sets off .tl-hit */
   .tl-mark{position:absolute;z-index:2;left:10px;top:8px;width:26px;height:32px;margin:-16px 0 0 -13px;pointer-events:none;color:rgb(var(--c-on-surface));will-change:transform;}
   .tl-mark svg{display:block;width:100%;height:100%;overflow:visible;rotate:180deg;}
@@ -674,53 +674,7 @@
     .field textarea{min-height:110px;}
   }
 </style>
-<script src="https://cdn.tailwindcss.com"></script>
-<script id="tailwind-config">
-  var v=function(n){return 'rgb(var(--c-'+n+') / <alpha-value>)';};
-  tailwind.config={darkMode:"class",theme:{extend:{
-    colors:{
-      "ink":v("ink"),"paper":v("paper"),"signal":v("signal"),
-      "background":v("surface"),"on-background":v("on-surface"),
-      "surface":v("surface"),"surface-dim":v("surface"),"surface-bright":v("surface-lowest"),
-      "surface-container-lowest":v("surface-lowest"),"surface-container-low":v("surface-low"),
-      "surface-container":v("surface-container"),"surface-container-high":v("surface-high"),
-      "surface-container-highest":v("surface-highest"),"surface-variant":v("surface-highest"),
-      "on-surface":v("on-surface"),"on-surface-variant":v("on-surface-variant"),
-      "outline":v("outline"),"outline-variant":v("outline-variant"),
-      "primary":v("primary"),"on-primary":v("on-primary"),
-      "primary-container":v("primary-container"),"on-primary-container":v("on-primary-container"),
-      "secondary":v("secondary"),"tertiary":v("tertiary")
-    },
-    borderRadius:{"sm":"0.25rem","DEFAULT":"0.375rem","lg":"0.5rem","xl":"1.25rem","2xl":"1.5rem","full":"9999px"},
-    boxShadow:{
-      "hard-sm":"3px 3px 0 0 rgb(var(--shadow-ink))",
-      "hard":"6px 6px 0 0 rgb(var(--shadow-ink))",
-      "hard-lg":"9px 9px 0 0 rgb(var(--shadow-ink))"
-    },
-    spacing:{"gutter-sm":"1rem","gutter":"1.5rem","margin":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","margin-sm":"1rem","space-md":"1rem","gutter-lg":"2rem","space-xl":"2.5rem","margin-lg":"3rem","space-lg":"1.5rem"},
-    fontFamily:{
-      "display":["Space Grotesk","system-ui","sans-serif"],"mono":["JetBrains Mono","ui-monospace","monospace"],
-      "headline-xl":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"headline-lg":["Space Grotesk"],"headline-lg-mobile":["Space Grotesk"],
-      "headline-md":["Space Grotesk"],"headline-sm":["Space Grotesk"],
-      "body-lg":["Space Grotesk"],"body-md":["Space Grotesk"],"body-sm":["Space Grotesk"],
-      "label-lg":["JetBrains Mono"],"label-md":["JetBrains Mono"],"label-sm":["JetBrains Mono"]
-    },
-    fontSize:{
-      "headline-xl":["48px",{"lineHeight":"1.05","letterSpacing":"-0.04em","fontWeight":"700"}],
-      "headline-xl-mobile":["32px",{"lineHeight":"1.1","letterSpacing":"-0.03em","fontWeight":"700"}],
-      "headline-lg":["32px",{"lineHeight":"1.15","letterSpacing":"-0.03em","fontWeight":"700"}],
-      "headline-lg-mobile":["24px",{"lineHeight":"1.2","letterSpacing":"-0.02em","fontWeight":"700"}],
-      "headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],
-      "headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],
-      "body-lg":["16px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"400"}],
-      "body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],
-      "body-sm":["14px",{"lineHeight":"21px","letterSpacing":"0em","fontWeight":"400"}],
-      "label-lg":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}],
-      "label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"500"}],
-      "label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"500"}]
-    }
-  }}};
-</script>
+<link href="assets/tailwind.css" rel="stylesheet">
 </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col justify-between">
 <div id="intro" aria-hidden="true" data-logo="M152.5 0L217.5 0L355.5 183L275.5 183L185 62L94.5 183L14.5 183zM0 211L100 211L185 307L270 211L370 211L241.5 343L358.5 462L266 462L185 379L104 462L11.5 462L128.5 343z"><canvas></canvas></div>
 <a class="skip-link" href="#main" data-i18n="aria.skip">Skip to content</a>
@@ -837,7 +791,7 @@
 
     <!-- Photo -->
     <figure class="card-brut bento-photo">
-      <img src="assets/andreas-portrait.webp" width="640" height="800" alt="Portrait of Andreas Tri Dewa Putra" data-i18n-alt="about.photoAlt" class="photo-img" loading="lazy" decoding="async">
+      <img src="assets/andreas-portrait.webp" srcset="assets/andreas-portrait-440.webp 440w, assets/andreas-portrait.webp 640w" sizes="(max-width:767px) 54vw, 640px" width="640" height="800" alt="Portrait of Andreas Tri Dewa Putra" data-i18n-alt="about.photoAlt" class="photo-img" loading="lazy" decoding="async">
       <figcaption class="photo-bar">
         <span class="flex flex-col leading-tight">
           <span class="font-display font-bold text-[16px] text-paper">@rajaaavx</span>
@@ -1100,8 +1054,8 @@
         <div class="folder">
           <span class="folder-back" aria-hidden="true"></span>
           <div class="folder-photos" id="j1-photos">
-            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg"><img src="assets/journey/fyp-2026.webp" width="1200" height="675" alt="First Year Program 2026, BINUS University" data-i18n-alt="j1.p1" loading="lazy" decoding="async"></button>
-            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/fyp-2026-certificate.webp" width="1200" height="848" alt="First Year Program 2026 committee certificate" data-i18n-alt="j1.p2" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg"><img src="assets/journey/fyp-2026.webp" srcset="assets/journey/fyp-2026-480.webp 480w, assets/journey/fyp-2026.webp 1200w" sizes="150px" width="1200" height="675" alt="First Year Program 2026, BINUS University" data-i18n-alt="j1.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/fyp-2026-certificate.webp" srcset="assets/journey/fyp-2026-certificate-480.webp 480w, assets/journey/fyp-2026-certificate.webp 1200w" sizes="150px" width="1200" height="848" alt="First Year Program 2026 committee certificate" data-i18n-alt="j1.p2" loading="lazy" decoding="async"></button>
           </div>
           <span class="folder-front" aria-hidden="true"></span>
           <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j1-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
@@ -1132,8 +1086,8 @@
         <div class="folder">
           <span class="folder-back" aria-hidden="true"></span>
           <div class="folder-photos" id="j2-photos">
-            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:80%"><img src="assets/journey/bifest-2025.webp" width="1200" height="900" alt="BINUS Festival committee, Nov 2025" data-i18n-alt="j2.p1" loading="lazy" decoding="async"></button>
-            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/bifest-2026.webp" width="1200" height="844" alt="BINUS Festival committee, May 2026" data-i18n-alt="j2.p2" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:80%"><img src="assets/journey/bifest-2025.webp" srcset="assets/journey/bifest-2025-480.webp 480w, assets/journey/bifest-2025.webp 1200w" sizes="150px" width="1200" height="900" alt="BINUS Festival committee, Nov 2025" data-i18n-alt="j2.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/bifest-2026.webp" srcset="assets/journey/bifest-2026-480.webp 480w, assets/journey/bifest-2026.webp 1200w" sizes="150px" width="1200" height="844" alt="BINUS Festival committee, May 2026" data-i18n-alt="j2.p2" loading="lazy" decoding="async"></button>
           </div>
           <span class="folder-front" aria-hidden="true"></span>
           <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j2-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
@@ -1163,8 +1117,8 @@
         <div class="folder">
           <span class="folder-back" aria-hidden="true"></span>
           <div class="folder-photos" id="j3-photos">
-            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:28%"><img src="assets/journey/tfi-class.webp" width="825" height="1100" alt="Teaching number writing at the kindergarten, Oct 2025" data-i18n-alt="j3.p1" loading="lazy" decoding="async"></button>
-            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/tfi-group.webp" width="1200" height="900" alt="With the students and teaching team, Oct 2025" data-i18n-alt="j3.p2" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:28%"><img src="assets/journey/tfi-class.webp" srcset="assets/journey/tfi-class-480.webp 480w, assets/journey/tfi-class.webp 825w" sizes="150px" width="825" height="1100" alt="Teaching number writing at the kindergarten, Oct 2025" data-i18n-alt="j3.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg"><img src="assets/journey/tfi-group.webp" srcset="assets/journey/tfi-group-480.webp 480w, assets/journey/tfi-group.webp 1200w" sizes="150px" width="1200" height="900" alt="With the students and teaching team, Oct 2025" data-i18n-alt="j3.p2" loading="lazy" decoding="async"></button>
           </div>
           <span class="folder-front" aria-hidden="true"></span>
           <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j3-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
@@ -1193,8 +1147,8 @@
         <div class="folder">
           <span class="folder-back" aria-hidden="true"></span>
           <div class="folder-photos" id="j5-photos">
-            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:85%"><img src="assets/journey/it-support-1.webp" width="1200" height="883" alt="First Year Program 2025 committee" data-i18n-alt="j5.p1" loading="lazy" decoding="async"></button>
-            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg;--py:72%"><img src="assets/journey/it-support-2.webp" width="825" height="1100" alt="First Year Program 2025 committee in the BINUS atrium" data-i18n-alt="j5.p2" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:-42%;--pr:-7deg;--py:85%"><img src="assets/journey/it-support-1.webp" srcset="assets/journey/it-support-1-480.webp 480w, assets/journey/it-support-1.webp 1200w" sizes="150px" width="1200" height="883" alt="First Year Program 2025 committee" data-i18n-alt="j5.p1" loading="lazy" decoding="async"></button>
+            <button type="button" class="folder-photo" style="--px:42%;--pr:6deg;--py:72%"><img src="assets/journey/it-support-2.webp" srcset="assets/journey/it-support-2-480.webp 480w, assets/journey/it-support-2.webp 825w" sizes="150px" width="825" height="1100" alt="First Year Program 2025 committee in the BINUS atrium" data-i18n-alt="j5.p2" loading="lazy" decoding="async"></button>
           </div>
           <span class="folder-front" aria-hidden="true"></span>
           <button type="button" class="folder-btn" aria-expanded="false" aria-controls="j5-photos"><span class="folder-name" data-i18n="folder.name">Event archive</span><span class="folder-hint" data-i18n="folder.hint">Open folder</span></button>
@@ -1670,7 +1624,7 @@
       var line = window.innerHeight * 0.35, current = sections.length ? sections[0].id : '';
       sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && sections.length) current = sections[sections.length - 1].id;
-      links.forEach(function (l) { l.setAttribute('aria-current', String(l.getAttribute('href') === '#' + current)); });
+      links.forEach(function (l) { var on = String(l.getAttribute('href') === '#' + current); if (l.getAttribute('aria-current') !== on) l.setAttribute('aria-current', on); });
       var y = window.scrollY;
       if (Math.abs(y - lastY) > 4) { goingDown = y > lastY; lastY = y; }             // ignore tiny jitters
       bar.classList.toggle('is-away', !goingDown || heroName.getBoundingClientRect().bottom > 0);   // shown while scrolling down, away while scrolling up
@@ -1678,7 +1632,7 @@
       var part = Math.max(0, Math.min(1, (line - b.top) / b.height));
       if (i === sections.length - 1) part = Math.max(part, 1 - (document.documentElement.scrollHeight - window.innerHeight - window.scrollY) / b.height);
       // starts at .4 so the line always reaches the current link
-      bar.style.setProperty('--read', ((i + .4 + .6 * part) / sections.length).toFixed(4));
+      links[0].parentNode.style.setProperty('--read', ((i + .4 + .6 * part) / sections.length).toFixed(4));
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(markActive); } }, { passive: true });
     window.addEventListener('resize', markActive);
@@ -2312,12 +2266,14 @@
 
     /* --- facts bar: closes in on the centre and fades while About scrolls in --- */
     (function () {
-      var bar = document.querySelector('.status-strip'), queued = false;
+      var bar = document.querySelector('.status-strip'), queued = false, was = 0;
       if (!root.classList.contains('motion-ok')) return;
       function draw() {
         queued = false;
         var b = bar.getBoundingClientRect(), vh = window.innerHeight, from = Math.min(vh * .9, b.top + window.scrollY);
         var p = Math.max(0, Math.min(1, (from - b.top) / (vh * .4)));
+        if (p === was) return;
+        was = p;
         bar.style.setProperty('--k', (1 - .9 * p * p).toFixed(4));
         bar.style.opacity = p ? Math.min(1, (1 - p) * 1.8).toFixed(3) : '';
       }
@@ -2747,27 +2703,31 @@
 
       var tl = document.querySelector('.timeline');
       if (tl) {
-        var items = tl.querySelectorAll('.tl-item'), mark = document.createElement('li');
-        var cur = null, last = 0, running = false;
+        var items = tl.querySelectorAll('.tl-item'), mark = document.createElement('li'), line = document.createElement('li');   // --tl on the line alone: on the list it would restyle every entry per frame
+        var cur = null, last = 0, running = false, seen = 0;
+        line.className = 'tl-line'; line.setAttribute('aria-hidden', 'true');
         mark.className = 'tl-mark'; mark.setAttribute('aria-hidden', 'true');
         mark.innerHTML = '<svg viewBox="0 0 370 462"><path class="under" d="M152 0H218L356 183L370 211L241 343L358 462H12L128 343L0 211L14 183z"/><path fill="currentColor" d="' + document.getElementById('intro').getAttribute('data-logo') + '"/></svg>';
-        tl.appendChild(mark);
+        tl.append(line, mark);
         var replay = function (el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
         var drawTimeline = function (now) {                      // the line eases towards the scroll position, so it trails a little
-          var r = tl.getBoundingClientRect(), len = r.height - 16, first = cur === null;
+          var r = tl.getBoundingClientRect(), len = r.height - 16, first = cur === null, was = cur;
           var goal = Math.max(0, Math.min(len, window.innerHeight * 0.62 - r.top - 8));
           cur = first ? goal : cur + (goal - cur) * (1 - Math.exp(-Math.min(now - last, 50) / 230));
           last = now;
           if (Math.abs(goal - cur) < 0.3) cur = goal;
-          tl.style.setProperty('--tl', (Math.max(0, cur - 14) / len).toFixed(4));
+          running = cur !== goal;
+          if (cur === was && len === seen) return;                // nothing moved: off screen, or already caught up
+          seen = len;
+          var tops = Array.prototype.map.call(items, function (it) { var n = it.querySelector('.tl-node').getBoundingClientRect(); return n.top + n.height / 2 - r.top - 8; });
+          line.style.setProperty('--tl', (Math.max(0, cur - 14) / len).toFixed(4));
           mark.style.transform = 'translate3d(0,' + cur.toFixed(1) + 'px,0)';
-          items.forEach(function (it) {
-            var n = it.querySelector('.tl-node').getBoundingClientRect(), on = n.top + n.height / 2 - r.top - 8 <= cur;
+          items.forEach(function (it, i) {
+            var on = tops[i] <= cur;
             if (on === it.classList.contains('tl-on')) return;
             it.classList.toggle('tl-on', on);
             if (!first) { replay(it, 'tl-hit'); replay(mark, 'hit'); }
           });
-          running = cur !== goal;
           if (running) requestAnimationFrame(drawTimeline);
         };
         var wake = function () { if (!running) { running = true; last = performance.now(); requestAnimationFrame(drawTimeline); } };
